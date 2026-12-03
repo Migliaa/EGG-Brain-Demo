@@ -178,6 +178,17 @@ def test_session_without_events_gets_chapters_without_evidence() -> None:
     assert rest["holds_flagged_windows"] and not task["holds_flagged_windows"]
 
 
+def test_a_sustained_rise_the_rule_ignores_is_not_called_brief() -> None:
+    events = events_with(scores={(index, "engagement"): 3.0 for index in range(12, 23)})
+
+    task = brief_of(events)["chapters"][1]
+    rules = " ".join(build_request(events, "coach").system.split())
+
+    assert task["holds_crossings_without_event"] and not task["events"]
+    assert "a direction the rule does not detect" in rules
+    assert "do not call them brief" in rules
+
+
 def test_window_cited_by_an_event_is_not_a_crossing_without_event() -> None:
     brief = brief_of(shift_and_peak())
 

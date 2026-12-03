@@ -6,7 +6,7 @@
   "generation": {
     "provider": "azure-ai-foundry",
     "served_model": "gpt-6.1-terra-2026-10-26",
-    "prompt_version": "2",
+    "prompt_version": "3",
     "events_sha256": "d8fcb7cbfe004109ec2cdaa2fa87110133c0f2441c197ca310e207d25e9fad13"
   },
   "notices": [
@@ -22,10 +22,10 @@
   "chapters": [
     {
       "chapter_id": "ch-01",
-      "title": "At rest",
+      "title": "Rest",
       "start_s": 0,
       "end_s": 60,
-      "narrative": "During rest, from 0 to 60 seconds, the signal may have briefly moved beyond the cutoff. No sustained change met the detection rule.",
+      "narrative": "During rest, from 0 to 60 seconds, some readings appear to have passed the cutoff, but no sustained change met the detection rule.",
       "evidence_refs": []
     },
     {
@@ -33,7 +33,7 @@
       "title": "Mental arithmetic",
       "start_s": 60,
       "end_s": 120,
-      "narrative": "During mental arithmetic, from 60 to 120 seconds, the signal may have briefly moved beyond the cutoff. No sustained change met the detection rule.",
+      "narrative": "During mental arithmetic, from 60 to 120 seconds, some readings appear to have passed the cutoff, but no sustained change met the detection rule.",
       "evidence_refs": []
     }
   ]

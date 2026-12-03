@@ -6,7 +6,7 @@
   "generation": {
     "provider": "azure-ai-foundry",
     "served_model": "gpt-6.1-terra-2026-10-26",
-    "prompt_version": "2",
+    "prompt_version": "3",
     "events_sha256": "a9d63549f4adcc212e840e55be8237c1aac9cff3d16cdac9d218a591b3d98b8b"
   },
   "notices": [
@@ -29,15 +29,15 @@
       "title": "Rest baseline",
       "start_s": 0,
       "end_s": 60,
-      "narrative": "During rest, no sustained change met the detection rule. Brief excursions beyond the threshold may have occurred, but did not meet the rule. Artifact-flagged windows were excluded, and the low-quality signal limits the evidence.",
+      "narrative": "During rest, no sustained change met the detection rule. Some windows appear beyond a threshold but formed no accepted event; too few may have been consecutive, or their direction may not have matched the rule. Artifact-flagged signal was excluded. Low quality limits the evidence.",
       "evidence_refs": []
     },
     {
       "chapter_id": "ch-02",
-      "title": "Workload peak",
+      "title": "A workload peak",
       "start_s": 70,
       "end_s": 85,
-      "narrative": "At 70–85 s, evt-001 suggests a sustained workload increase relative to the subject’s rest baseline. Workload is frontal theta power divided by parietal alpha power. Its extreme_z was 4.514 at 75 s, beyond the 2.0 threshold; the larger change appeared in the frontal region. Confidence is low. Artifact-flagged windows were excluded, and low signal quality limits the evidence.",
+      "narrative": "During mental arithmetic, the rule accepted workload peak evt-001 from 70 to 85 s. Workload, the ratio of frontal theta to parietal alpha power, suggests an extreme_z of 4.514 at 75 s relative to the subject’s rest baseline; the threshold used was 2.0. The larger metric change appeared in the frontal region. Confidence is low, artifact-flagged signal was excluded, and low quality limits the evidence.",
       "evidence_refs": [
         {
           "event_id": "evt-001",
@@ -49,10 +49,10 @@
     },
     {
       "chapter_id": "ch-03",
-      "title": "A later workload peak",
+      "title": "A second workload peak",
       "start_s": 90,
       "end_s": 105,
-      "narrative": "At 90–105 s, evt-002 suggests a sustained workload increase relative to the subject’s rest baseline. Workload is frontal theta power divided by parietal alpha power. Its extreme_z was 4.331 at 90 s, beyond the 2.0 threshold; the larger change appeared in the frontal region. Confidence is low. Artifact-flagged windows were excluded, and low signal quality limits the evidence.",
+      "narrative": "During mental arithmetic, the rule accepted workload peak evt-002 from 90 to 105 s. Workload suggests an extreme_z of 4.331 at 90 s relative to the subject’s rest baseline; the threshold used was 2.0. The larger metric change appeared in the frontal region. Confidence is low, artifact-flagged signal was excluded, and low quality limits the evidence.",
       "evidence_refs": [
         {
           "event_id": "evt-002",

@@ -6,7 +6,7 @@
   "generation": {
     "provider": "azure-ai-foundry",
     "served_model": "gpt-6.1-terra-2026-10-26",
-    "prompt_version": "2",
+    "prompt_version": "3",
     "events_sha256": "d8fcb7cbfe004109ec2cdaa2fa87110133c0f2441c197ca310e207d25e9fad13"
   },
   "notices": [
@@ -25,7 +25,7 @@
       "title": "Rest baseline",
       "start_s": 0,
       "end_s": 60,
-      "narrative": "During rest, no sustained change in workload or engagement met the detection rule. Brief excursions beyond the Z-score threshold of 2.0 did not meet the requirement for 2 consecutive clean windows.",
+      "narrative": "In the rest recording, no sustained change met the detection rule. Some windows appear to have crossed a threshold, but did not qualify as events.",
       "evidence_refs": []
     },
     {
@@ -33,7 +33,7 @@
       "title": "Mental arithmetic",
       "start_s": 60,
       "end_s": 120,
-      "narrative": "During mental arithmetic, no sustained change in workload or engagement met the detection rule. Brief excursions beyond the Z-score threshold of 2.0 did not meet the requirement for 2 consecutive clean windows.",
+      "narrative": "In the separate mental arithmetic recording, no sustained change met the detection rule. Some windows appear to have crossed a threshold, but did not qualify as events.",
       "evidence_refs": []
     }
   ]

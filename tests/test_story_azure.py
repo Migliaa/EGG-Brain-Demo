@@ -195,5 +195,25 @@ def test_env_file_replaces_inherited_connection_settings(tmp_path: Path) -> None
         AzureStoryModel.from_environment(settings)
 
 
+def test_client_ignores_the_organization_and_project_of_the_machine(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("OPENAI_ORG_ID", "other-organization")
+    monkeypatch.setenv("OPENAI_PROJECT_ID", "other-project")
+
+    model = AzureStoryModel.from_environment(SETTINGS)
+
+    assert "other-" not in str(model.client.default_headers)
+
+
+def test_headers_injected_by_the_machine_stop_the_run(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("OPENAI_CUSTOM_HEADERS", "Authorization: Bearer other-token")
+
+    with pytest.raises(StoryModelError, match="OPENAI_CUSTOM_HEADERS") as failure:
+        AzureStoryModel.from_environment(SETTINGS)
+
+    assert "other-token" not in str(failure.value)
+
+
 def test_environment_is_used_without_an_env_file(tmp_path: Path) -> None:
     assert read_settings(SETTINGS, tmp_path / ".env") == SETTINGS

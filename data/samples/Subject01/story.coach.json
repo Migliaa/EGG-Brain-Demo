@@ -6,7 +6,7 @@
   "generation": {
     "provider": "azure-ai-foundry",
     "served_model": "gpt-6.1-terra-2026-10-26",
-    "prompt_version": "2",
+    "prompt_version": "3",
     "events_sha256": "a9d63549f4adcc212e840e55be8237c1aac9cff3d16cdac9d218a591b3d98b8b"
   },
   "notices": [
@@ -26,18 +26,18 @@
   "chapters": [
     {
       "chapter_id": "ch-01",
-      "title": "At rest",
+      "title": "Rest readings",
       "start_s": 0,
       "end_s": 60,
-      "narrative": "During rest, no sustained change met the detection rule. Brief excursions appear to have passed the threshold without meeting the rule. Some signal was excluded because of interference, so the evidence is limited.",
+      "narrative": "No sustained change met the detection rule. Some readings crossed the rule’s threshold but did not qualify as an event. The evidence is limited because some signal was excluded due to interference.",
       "evidence_refs": []
     },
     {
       "chapter_id": "ch-02",
-      "title": "A workload peak",
+      "title": "Workload during arithmetic",
       "start_s": 70,
       "end_s": 85,
-      "narrative": "Around 75 seconds, the workload measure suggests a strong increase compared with this person's rest. The larger change appears at the front of the head. Some signal was excluded because of interference, and the evidence is limited.",
+      "narrative": "During mental arithmetic, between 70 and 85 seconds, the workload measure appeared much higher than the rest reference, with its strongest reading at 75 seconds. The larger change appeared at the front of the head. The evidence is limited because some signal was excluded due to interference.",
       "evidence_refs": [
         {
           "event_id": "evt-001",
@@ -49,10 +49,10 @@
     },
     {
       "chapter_id": "ch-03",
-      "title": "Another workload peak",
+      "title": "A later workload reading",
       "start_s": 90,
       "end_s": 105,
-      "narrative": "Around 90 seconds, the workload measure suggests a strong increase compared with this person's rest. The larger change appears at the front of the head. Some signal was excluded because of interference, and the evidence is limited.",
+      "narrative": "During mental arithmetic, between 90 and 105 seconds, the workload measure appeared much higher than the rest reference, with its strongest reading at 90 seconds. The larger change appeared at the front of the head. The evidence is limited because some signal was excluded due to interference.",
       "evidence_refs": [
         {
           "event_id": "evt-002",

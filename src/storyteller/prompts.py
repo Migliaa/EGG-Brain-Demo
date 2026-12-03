@@ -6,7 +6,7 @@ from storyteller.model import StoryRequest
 from storyteller.plan import PlannedChapter, plan_chapters
 from storyteller.rules import CLINICAL_STEMS, NARRATIVE_LIMIT, TITLE_LIMIT
 
-PROMPT_VERSION = "2"
+PROMPT_VERSION = "3"
 
 SHARED_RULES = f"""\
 You write the chapters of a short story about one EEG session. The user message is a brief in JSON,
@@ -39,8 +39,9 @@ Rules for every chapter:
   the chapter that holds that event.
 - In a chapter without events, say that no sustained change met the detection rule. Invent no peak,
   drop or trend, and do not call the signal flat, stable or unchanged.
-- If holds_crossings_without_event is true, brief excursions beyond the threshold did not meet the
-  rule: do not present them as events and do not deny them.
+- If holds_crossings_without_event is true, some windows beyond the threshold formed no event,
+  because too few of them were consecutive or because they moved in a direction the rule does not
+  detect: do not call them brief, do not present them as events and do not deny them.
 - If holds_flagged_windows is true, part of the signal was excluded because of artifacts: claim no
   continuity across it.
 - If quality status is low_quality, state that the evidence is limited and do not link separate

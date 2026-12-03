@@ -6,7 +6,7 @@
   "generation": {
     "provider": "azure-ai-foundry",
     "served_model": "gpt-6.1-terra-2026-10-26",
-    "prompt_version": "2",
+    "prompt_version": "3",
     "events_sha256": "97677d71c163be35beae9289f199f08975c9ee647cd4bf5913e57e6c686ef8f7"
   },
   "notices": [
@@ -30,10 +30,10 @@
     },
     {
       "chapter_id": "ch-02",
-      "title": "From rest to arithmetic",
+      "title": "The shift to mental arithmetic",
       "start_s": 45,
       "end_s": 120,
-      "narrative": "Comparing the separate recordings around the switch at 60 seconds suggests the workload measure was higher during mental arithmetic than during rest. It appears to have reached its highest point at 105 seconds, at 5.915 times the usual variation above the person’s resting level. The larger change was seen toward the back of the head. Some brief excursions beyond the threshold did not meet the detection rule.",
+      "narrative": "Around 60 seconds, as the separate mental arithmetic recording began, the workload measure appears to have moved sharply upward compared with rest. It appears to have stayed elevated from 60 to 120 seconds, with its strongest point around 105 seconds. That reading was 5.915 units of the person’s usual variation around their rest level. The larger change appears toward the upper back of the head. Some other readings appear to have crossed the cutoff without meeting the rule for an event.",
       "evidence_refs": [
         {
           "event_id": "evt-001",

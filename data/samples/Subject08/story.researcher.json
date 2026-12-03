@@ -6,7 +6,7 @@
   "generation": {
     "provider": "azure-ai-foundry",
     "served_model": "gpt-6.1-terra-2026-10-26",
-    "prompt_version": "2",
+    "prompt_version": "3",
     "events_sha256": "97677d71c163be35beae9289f199f08975c9ee647cd4bf5913e57e6c686ef8f7"
   },
   "notices": [
@@ -25,15 +25,15 @@
       "title": "Rest baseline",
       "start_s": 0,
       "end_s": 45,
-      "narrative": "During this rest chapter, no sustained change met the detection rule.",
+      "narrative": "From 0 to 45 s, during rest, no sustained change met the detection rule.",
       "evidence_refs": []
     },
     {
       "chapter_id": "ch-02",
-      "title": "Across the task boundary",
+      "title": "From rest to arithmetic",
       "start_s": 45,
       "end_s": 120,
-      "narrative": "The rest and mental arithmetic segments came from separate recordings. At the boundary at 60 s, workload suggests an upward shift: evt-001 has a mean_z_shift of 3.551, with the larger metric change in the parietal region and high confidence. This is a difference between mean Z-scores, not a momentary value. The same phenomenon appears in the accepted workload peak, evt-002, with an extreme_z of 5.915 at 105 s, also parietal and high confidence. The threshold used was 2.0. Brief threshold excursions elsewhere in the chapter did not meet the detection rule.",
+      "narrative": "Across the boundary at 60 s, workload—the ratio of frontal theta power to parietal alpha power—appears to increase. The transition from 45 to 75 s and the peak from 60 to 120 s describe the same phenomenon. The mean_z_shift was 3.551; the extreme_z was 5.915 at 105 s, relative to the subject’s rest baseline. The mean shift is a difference across the boundary, not a momentary score, and is not comparable with the extreme. The larger metric change was seen in the parietal region; confidence was high. Some threshold crossings did not form an accepted event. Rest and mental arithmetic came from separate recordings.",
       "evidence_refs": [
         {
           "event_id": "evt-001",

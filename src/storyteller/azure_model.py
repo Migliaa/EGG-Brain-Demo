@@ -1,3 +1,4 @@
+import os
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Self
@@ -16,6 +17,7 @@ API_KEY = "AZURE_OPENAI_API_KEY"
 DEPLOYMENT = "AZURE_OPENAI_DEPLOYMENT"
 ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
 V1_PATH = "/openai/v1"
+SDK_HEADERS = "OPENAI_CUSTOM_HEADERS"
 
 
 def read_settings(environ: Mapping[str, str], env_file: Path) -> Mapping[str, str]:
@@ -76,8 +78,11 @@ class AzureStoryModel:
         if not (key.isascii() and key.isprintable()):
             raise StoryModelError(f"{API_KEY} must hold printable ASCII characters only")
         deployment = _setting(environ, DEPLOYMENT)
+        if SDK_HEADERS in os.environ:
+            raise StoryModelError(f"unset {SDK_HEADERS}: the SDK would add it to every request")
         resource = endpoint.rstrip("/").removesuffix(V1_PATH)
         client = OpenAI(api_key=key, base_url=f"{resource}{V1_PATH}/")
+        client.organization = client.project = None
         return cls(client, deployment)
 
     def draft(self, request: StoryRequest) -> ModelReply:

@@ -16,13 +16,15 @@ and Windows.
 | | `test_model_is_asked_for_a_strict_schema` | the request names the deployment and a strict schema with every field required, no additional properties and no length keyword |
 | | `test_connection_settings_come_from_the_environment` | each missing setting and a non-`https` endpoint are refused by variable name; the client targets `<endpoint>/openai/v1/`, also when the endpoint already ends with that path |
 | | `test_env_file_replaces_inherited_connection_settings`, `test_environment_is_used_without_an_env_file` | with a `.env` the three settings come from it alone; without it, from the environment |
+| | `test_client_ignores_the_organization_and_project_of_the_machine`, `test_headers_injected_by_the_machine_stop_the_run` | no header of another project reaches the service |
 | | `test_connection_settings_never_reach_messages_or_stories` | marker values of the three variables are absent from output, errors of a failing service and the written stories |
 | R2 | `test_profiles_share_chapters_and_evidence` | the two stories differ only in profile and prose |
 | | `test_each_profile_sends_its_own_register` | same brief, own register block, shared rules against diagnosis and for probabilistic wording |
 | | `test_overlapping_events_are_told_as_one_chapter` | a transition and its peak share a chapter and are marked as one phenomenon; touching or separate events do not merge |
+| | `test_a_sustained_rise_the_rule_ignores_is_not_called_brief` | a long crossing in an undetected direction is flagged, and the rules forbid calling it brief |
 | | `test_session_without_events_gets_chapters_without_evidence` | a rest and a task chapter, no references, crossings that formed no event flagged in the brief |
 | | `test_session_that_is_not_ok_carries_a_reliability_notice` | `low_quality` and `insufficient_baseline` notices state the clean window counts; `ok` has none |
 | R3 | `test_committed_stories_match_their_events` | the six files pass schema and `check_story` against the committed `events.json`, with the current `prompt_version` |
 | | `test_demo_stories_show_their_declared_behaviour` | `Subject08` cites both events in one chapter, `Subject05` cites none, `Subject01` carries the reliability notice |
-| | human read of the six stories, recorded in the PR | `Subject08` tells one shift; `Subject05` reports no sustained change without inventing peaks or claiming a flat signal; `Subject01` states its limits and claims no continuity between peaks; every number is in `events.json`; registers differ; no diagnosis; no endpoint, key or deployment name in the files |
+| | human read of the six stories, recorded in the PR | `Subject08` tells one shift; `Subject05` reports no sustained change without inventing peaks or claiming a flat signal; `Subject01` states its limits and claims no continuity between peaks; every number is in `events.json`; registers differ; no diagnosis; no endpoint, key or deployment name in the files, apart from a `served_model` that begins with it |
 | | `git diff --stat origin/main -- 'data/samples/*/events.json' 'data/samples/*/metrics.json' src/signal_core src/event_detector` | empty |

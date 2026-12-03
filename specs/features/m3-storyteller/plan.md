@@ -44,8 +44,8 @@ so the absence of an event is not evidence that a metric stayed flat.
 | API surface | the v1 API: `OpenAI` client on `<endpoint>/openai/v1/` without `api-version`; Chat Completions with a strict `json_schema` response format; no sampling parameter, which some deployments reject |
 | Model | whatever the deployment serves, provided it supports strict structured outputs; the code names no model |
 | Strict schema | `StoryDraft` has only required fields, no additional properties and no length keyword, which strict mode does not accept; lengths are checked by code |
-| Connection settings | `AZURE_OPENAI_ENDPOINT` (an `https` resource URL), `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_DEPLOYMENT`, read only by the adapter; when the repository holds a `.env` file the three come from it alone, so variables of the machine meant for other projects are never used, otherwise from the environment; a missing or non-`https` setting is reported by name |
-| Secrecy | no message or artifact holds the endpoint, key or deployment name; API errors are reported as error class, HTTP status and error code, without the service's message or body |
+| Connection settings | `AZURE_OPENAI_ENDPOINT` (an `https` resource URL), `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_DEPLOYMENT`, read only by the adapter; when the repository holds a `.env` file the three come from it alone, so variables of the machine meant for other projects are never used, otherwise from the environment; a missing or non-`https` setting is reported by name. The SDK's organization and project taken from the machine are dropped, and a run with `OPENAI_CUSTOM_HEADERS` set is refused |
+| Secrecy | no message or artifact holds the endpoint, key or deployment name, except that `served_model` is recorded as returned even when it begins with the deployment name; API errors are reported as error class, HTTP status and error code, without the service's message or body |
 | Tracing | none in M3; Langfuse, tracing included, enters in M4 |
 
 ## Alternatives rejected
@@ -135,4 +135,5 @@ and notices from the events and requires equality.
 None. Decided with the human on 2026-12-03: references and chapter boundaries written by code, a
 model deployed on Azure AI Foundry called through the OpenAI SDK, connection settings from the
 ignored `.env` file ahead of the machine's variables (changed during implementation), and all
-Langfuse work, tracing included, in M4.
+Langfuse work, tracing included, in M4. After the generation the human kept the model name
+returned by the service, which begins with the name of their deployment.

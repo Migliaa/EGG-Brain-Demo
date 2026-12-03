@@ -177,6 +177,8 @@ The model is replaced by a stub or a fake SDK client, so no test needs the netwo
 - `test_connection_settings_come_from_the_environment` — a missing or blank variable is named *(edge)*
 - `test_env_file_replaces_inherited_connection_settings` — a line missing from `.env` is not borrowed from the machine *(edge)*
 - `test_environment_is_used_without_an_env_file` — as in CI
+- `test_client_ignores_the_organization_and_project_of_the_machine` — the SDK would take them from other variables *(edge)*
+- `test_headers_injected_by_the_machine_stop_the_run` — they could replace the key *(edge)*
 - `test_unusable_connection_setting_is_refused_by_name` — not an `https` resource URL, non-ASCII key *(edge)*
 - `test_client_targets_the_v1_api_of_the_endpoint` — with or without a trailing slash or the `/openai/v1` path copied from the portal *(edge)*
 - `test_connection_settings_never_reach_messages_or_stories` — marker values stay out, also when the service echoes them *(edge)*
@@ -194,6 +196,7 @@ The model is replaced by a stub or a fake SDK client, so no test needs the netwo
 - `test_session_without_events_gets_chapters_without_evidence` — rest and task, with crossings and flagged windows marked
 - `test_window_cited_by_an_event_is_not_a_crossing_without_event` — also a Z just below 2 *(edge)*
 - `test_a_crossing_marks_only_the_chapters_it_shares_time_with` — a rest crossing leaves the task unmarked
+- `test_a_sustained_rise_the_rule_ignores_is_not_called_brief` — a long engagement rise *(edge)*
 - `test_session_that_is_not_ok_carries_a_reliability_notice` — clean window counts in the notice; none when `ok`
 
 ### P15 — The six committed demo stories are valid against the schema and against the committed `events.json` they were generated from
@@ -255,5 +258,5 @@ on top of `bd8b427`.
 `rules.py`, `story.py`, `azure_model.py` · 26 mutations, 25 caught after adding tests for 5 first
 survivors (nested and late episodes, `part_of` metric and direction, chapter of a crossing). The
 survivor removes the chapter id comparison in `build_story`, which `check_story` repeats: only the
-error message changes. The reading of `.env`, the `/openai/v1` suffix and prompt version 2 are later
-than this run.
+error message changes. The reading of `.env`, the `/openai/v1` suffix, the SDK headers and prompt
+version 3 are later than this run.
