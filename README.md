@@ -5,9 +5,9 @@ attention, from rest to mental arithmetic. Every number comes from deterministic
 model only narrates the detected events, and deterministic evals check its numbers and references
 against them.
 
-Status: M1–M3 build the three demo sessions in [`data/samples/`](data/samples/README.md), from the
-signal to a `researcher` and a `coach` story of each. Milestones are in
-[`specs/roadmap.md`](specs/roadmap.md).
+Status: M1–M4 build the three demo sessions in [`data/samples/`](data/samples/README.md), from the
+signal to a `researcher` and a `coach` story of each, with a grounding report per story. Milestones
+are in [`specs/roadmap.md`](specs/roadmap.md).
 
 ## Pipeline
 

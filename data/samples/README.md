@@ -2,7 +2,7 @@
 
 Three independent sessions, one per subject, each made of the last 60 s of rest and the first 60 s of
 mental arithmetic. Each folder holds `metrics.json`, `signal_preview.json`, `events.json`,
-`story.researcher.json` and `story.coach.json`.
+`story.researcher.json`, `story.coach.json` and one `eval_report.<profile>.json` per story.
 
 | Folder | Role | Why this subject | Windows flagged for artifacts |
 |---|---|---|---|
@@ -29,8 +29,7 @@ signal, not the electrode signal.
 
 Each session has one story per reader profile, written by a model deployed on Azure AI Foundry from
 `events.json` alone; the model and prompt version are recorded in each file. Chapters, evidence
-references and notices come from code, titles and narratives from the model, and numbers written
-inside the prose are checked by a human read until M4.
+references and notices come from code, titles and narratives from the model.
 
 | Folder | Chapters | Events cited |
 |---|---|---|
@@ -49,6 +48,25 @@ done
 
 The deployment must support strict structured outputs. The prose changes from run to run, so the
 committed stories can be checked against their events but not reproduced byte for byte.
+
+## Grounding reports
+
+Each `eval_report.<profile>.json` holds the verdict of the grounding gate on one story, how many
+values, times, event ids and evidence references it checked, and every violation. The six committed
+reports are `pass`: the numbers, times and event references of each story are supported by its
+chapter in `events.json`, and the story rules hold. A `pass` says nothing about meaning, register,
+direction of a change or over-interpretation.
+
+The reports are rebuilt offline, byte for byte, from the committed events and stories:
+
+```bash
+for subject in Subject08 Subject05 Subject01; do
+  python -m evals --session "data/samples/${subject}"
+done
+```
+
+The command exits with 0 when every verdict is `pass`, 1 when it wrote a `fail`, and 2 when it could
+not complete, leaving the previous reports.
 
 ## Regenerate signals and events
 
