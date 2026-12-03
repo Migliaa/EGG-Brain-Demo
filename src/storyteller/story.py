@@ -1,4 +1,4 @@
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from shutil import copy2, rmtree
 from tempfile import TemporaryDirectory, mkdtemp
@@ -77,8 +77,10 @@ def _restore(replaced: Sequence[Path], backups: Path) -> list[str]:
     return unrestored
 
 
-def _publish(staging: Path, out_dir: Path, file_names: Sequence[str]) -> None:
-    backups = Path(mkdtemp(prefix="previous-stories-", dir=out_dir))
+def _replace_all(
+    staging: Path, out_dir: Path, file_names: Sequence[str], backup_prefix: str
+) -> None:
+    backups = Path(mkdtemp(prefix=backup_prefix, dir=out_dir))
     replaced: list[Path] = []
     try:
         for file_name in file_names:
@@ -98,12 +100,16 @@ def _publish(staging: Path, out_dir: Path, file_names: Sequence[str]) -> None:
     rmtree(backups)
 
 
-def write_stories(stories: Sequence[Story], out_dir: Path) -> None:
-    documents = {
-        f"story.{story.profile}.json": story.model_dump_json(indent=2) for story in stories
-    }
+def publish(documents: Mapping[str, str], out_dir: Path, backup_prefix: str) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=out_dir) as folder:
         for file_name, document in documents.items():
             (Path(folder) / file_name).write_bytes(f"{document}\n".encode())
-        _publish(Path(folder), out_dir, list(documents))
+        _replace_all(Path(folder), out_dir, list(documents), backup_prefix)
+
+
+def write_stories(stories: Sequence[Story], out_dir: Path) -> None:
+    documents = {
+        f"story.{story.profile}.json": story.model_dump_json(indent=2) for story in stories
+    }
+    publish(documents, out_dir, "previous-stories-")
