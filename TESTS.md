@@ -206,6 +206,30 @@ The model is replaced by a stub or a fake SDK client, so no test needs the netwo
 - `test_committed_stories_match_their_events` — evidence, notices, source hash and current prompt version
 - `test_demo_stories_show_their_declared_behaviour` — one shift, no event, and a low-quality session
 
+### P16 — The grounding gate passes a story anchored to its `events.json` and fails any story that introduces a number, timestamp or `event_id` that file does not support, or breaks a story rule
+
+- `test_anchored_story_passes_the_gate` — quoted facts pass, with hand-counted mentions
+- `test_supported_notations_pass_the_gate` — `2` for `2.0`, ranges, unit spellings, harmless words *(edge)*
+- `test_a_negative_value_passes_with_any_minus_sign` — hyphen, typographic minus and en dash *(edge)*
+- `test_the_session_facts_are_supported_in_every_chapter` — each session time, threshold and count
+- `test_unsupported_value_fails_the_gate` — invented, rounded, sign-flipped or foreign, in title or narrative
+- `test_a_sign_dropped_from_a_negative_value_fails_the_gate` — a fall quoted without its minus *(edge)*
+- `test_a_detection_setting_outside_the_facts_fails_the_gate` — minimum window counts are not facts *(edge)*
+- `test_unsupported_timestamp_fails_the_gate` — another chapter or none, either end of a range, a value as time
+- `test_foreign_event_id_fails_the_gate` — unknown or of another chapter, in any letter case
+- `test_unsupported_expression_fails_the_gate` — percentage, other unit, spelled-out number, magnitude, channel
+- `test_a_refused_expression_stays_refused_at_the_start_of_a_range` — a percentage is not read as a time *(edge)*
+- `test_broken_story_rule_fails_the_gate` — source hash, evidence, notice, interval or clinical term
+- `test_altered_chapter_cannot_widen_its_own_facts` — a stretched, unplanned or re-evidenced chapter *(edge)*
+
+### P17 — Each of the six demo stories has a schema-validated `eval_report.<profile>.json` that anyone can reproduce byte for byte, offline, from the committed events and story
+
+- `test_committed_reports_are_reproduced_from_committed_artifacts` — two processes, other hash seeds, all `pass`
+- `test_report_schema_refuses_contradictory_reports` — verdict against violations, location against kind *(edge)*
+- `test_evals_load_no_model_or_settings_library` — neither the model SDK nor the `.env` reader
+- `test_exit_code_tells_a_failed_verdict_from_a_failed_run` — 0 all pass, 1 a `fail`, one profile on request
+- `test_failed_evaluation_keeps_the_previous_reports` — bad input, second profile or rename failing *(edge)*
+
 ## Not covered
 
 - The Git guardrail reads command text and stops mistakes, not evasion: Git run by a script file or
@@ -236,7 +260,13 @@ The model is replaced by a stub or a fake SDK client, so no test needs the netwo
   independent data.
 - The threshold of 2 and the minimum of 2 windows are conventions; `Subject05` stays below them by a
   narrow margin (two isolated windows at 2.08 and 2.01).
-- Numbers written inside the prose of a story are constrained by the prompt and a human read only.
+- A `pass` of the grounding gate says nothing about meaning, register, direction of a change or
+  over-interpretation beyond the clinical stems: a supported number attached to the wrong metric or
+  event of its chapter passes.
+- The gate reads English prose in the notations of its tests. It does not read `one`, ordinals,
+  words such as `quarter` or `couple`, or units it does not list (`2 days` is read as the value 2),
+  and it refuses some harmless wording (`second half`).
+- The gate uses the chapter plan and the story rules of the writer, so a fault there goes unseen.
 - Tests prove what is sent to the model and the structure of its reply, not that the prose is honest
   or in register; the clinical word list catches words, not implications.
 - No test calls Azure AI Foundry, so a deployment that refuses the strict schema is seen only when a
@@ -263,3 +293,8 @@ survivors (nested and late episodes, `part_of` metric and direction, chapter of 
 survivor removes the chapter id comparison in `build_story`, which `check_story` repeats: only the
 error message changes. The reading of `.env`, the `/openai/v1` suffix, the SDK headers and prompt
 version 3 and the publication through copies on disk are later than this run.
+
+2026-12-04 · M4 code, uncommitted on top of `9053248` · `evals/grounding.py`, `evals/__main__.py`,
+report contracts in `schemas.py` · 25 mutations, 24 caught after adding tests for 6 first survivors
+(facts of a chapter, unplanned chapter, refused expression opening a range). The survivor rewrites
+the verdict condition into an equivalent one.

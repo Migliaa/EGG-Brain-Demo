@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "session_id": "Subject01",
+  "profile": "coach",
+  "quality_status": "low_quality",
+  "verdict": "pass",
+  "inputs": {
+    "events_sha256": "a9d63549f4adcc212e840e55be8237c1aac9cff3d16cdac9d218a591b3d98b8b",
+    "story_sha256": "a5ea9e5751db9682f2cb24fd47c0564b29ba52a0ad031ff407c78916bc902d51"
+  },
+  "checked": {
+    "values": 0,
+    "timestamps": 6,
+    "event_ids": 0,
+    "evidence_refs": 2
+  },
+  "violations": []
+}
