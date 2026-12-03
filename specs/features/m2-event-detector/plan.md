@@ -44,7 +44,7 @@ Computed with a throwaway script applying the rules below.
 | Neighbouring transitions | among consecutive qualifying boundaries of one metric and direction, the largest shift wins; ties go to the earlier |
 | Interval | peak and drop: start of the first window to end of the last; transition: `t - 15` to `t + 15` |
 | `peak_value` | peak: highest Z; drop: lowest Z; transition: mean Z after minus mean Z before |
-| `primary_region` | change of the log value from its baseline mean, at the peak window or averaged over the pair beyond threshold: for workload the larger of frontal theta rise and parietal alpha fall (signs reversed for a downward move); for engagement the region moving most in the event's direction; ties follow the region order |
+| `primary_region` | change of the log value from its baseline mean, at the peak window or averaged over the pair beyond threshold: for workload the larger of frontal theta rise and parietal alpha fall (signs reversed below baseline); for engagement the region moving most on the side of the threshold crossed; changes are compared at 3 decimals and ties follow the region order |
 | `confidence` | `low` when the session is `low_quality`; else `high` for a peak or drop of 3 or more windows with `abs(peak_value) ≥ 3`, or a transition with `abs(peak_value) ≥ 3`; else `medium` |
 | Order and ids | events sorted by `start_s`, type, metric; ids `evt-001`, … |
 | Precision | Z and `peak_value` 3 decimals, statistics 6 significant digits; thresholds are compared with the rounded Z, so every event can be checked from the published series |
