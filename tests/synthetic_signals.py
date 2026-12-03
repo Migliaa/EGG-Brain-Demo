@@ -6,7 +6,7 @@ import numpy as np
 from schemas import CHANNELS, SOURCE_RATE_HZ
 from signal_core.ingest import FloatArray, Recording
 
-DATASET_NAMES = ("Fp1", "Fp2", "F3", "F4", "F7", "F8", "T3", "T4", "C3", "C4")
+DATASET_NAMES: tuple[str, ...] = ("Fp1", "Fp2", "F3", "F4", "F7", "F8", "T3", "T4", "C3", "C4")
 DATASET_NAMES += ("T5", "T6", "P3", "P4", "O1", "O2", "Fz", "Cz", "Pz", "A2-A1")
 DATASET_LABELS = (*(f"EEG {name}" for name in DATASET_NAMES), "ECG ECG")
 

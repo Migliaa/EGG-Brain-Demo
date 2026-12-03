@@ -6,9 +6,10 @@ import pytest
 
 from schemas import CHANNELS, Window
 from signal_core.artifacts import flag_window
+from signal_core.ingest import FloatArray
 from signal_core.metrics import compute_metrics
 from signal_core.session import Session, build_session
-from synthetic_signals import FloatArray, on_every_channel, recording, rhythms, sinusoid
+from synthetic_signals import on_every_channel, recording, rhythms, sinusoid
 
 Amplitudes = tuple[float, float, float]
 

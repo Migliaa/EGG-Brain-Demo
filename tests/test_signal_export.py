@@ -6,15 +6,14 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from schemas import Metrics, SignalPreview
+from schemas import CHANNELS, Metrics, SignalPreview
 from signal_core.__main__ import main
 from signal_core.export import build_preview
+from signal_core.ingest import FloatArray
 from signal_core.session import build_session
 from synthetic_signals import (
     DATASET_LABELS,
-    FloatArray,
     dataset_samples,
-    on_every_channel,
     recording,
     sinusoid,
     write_edf,
@@ -23,6 +22,7 @@ from synthetic_signals import (
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 ARTIFACTS = ("metrics.json", "signal_preview.json")
+PREVIEW_ALPHA_UV = {"Fz": 30, "Pz": 45}
 
 
 def amplitude(trace: list[float], frequency_hz: float) -> float:
@@ -32,8 +32,13 @@ def amplitude(trace: list[float], frequency_hz: float) -> float:
 
 
 def drifting(samples: int) -> FloatArray:
-    return on_every_channel(
-        sinusoid(10, 20, samples) + sinusoid(0.2, 50, samples) + sinusoid(40, 30, samples)
+    return np.stack(
+        [
+            sinusoid(10, PREVIEW_ALPHA_UV.get(name, 20), samples)
+            + sinusoid(0.2, 50, samples)
+            + sinusoid(40, 30, samples)
+            for name in CHANNELS
+        ]
     )
 
 
@@ -43,10 +48,11 @@ def test_preview_holds_fz_and_pz_at_50_hz() -> None:
     preview = build_preview(session)
 
     assert (preview.sampling_rate_hz, preview.duration_s, preview.boundary_s) == (50, 120, 60)
-    for trace in (preview.channels.Fz, preview.channels.Pz):
+    for name, trace in (("Fz", preview.channels.Fz), ("Pz", preview.channels.Pz)):
+        alpha_uv = PREVIEW_ALPHA_UV[name]
         assert (len(trace.raw), len(trace.filtered)) == (6000, 6000)
-        assert amplitude(trace.raw, 10) == pytest.approx(20, rel=0.05)
-        assert amplitude(trace.filtered, 10) == pytest.approx(20, rel=0.05)
+        assert amplitude(trace.raw, 10) == pytest.approx(alpha_uv, rel=0.05)
+        assert amplitude(trace.filtered, 10) == pytest.approx(alpha_uv, rel=0.05)
         assert amplitude(trace.raw, 0.2) == pytest.approx(50, rel=0.05)
         assert amplitude(trace.filtered, 0.2) <= 5
 
