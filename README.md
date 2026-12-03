@@ -2,7 +2,8 @@
 
 A portfolio demo that turns an EEG session into a chaptered visual story about mental workload and
 attention, from rest to mental arithmetic. Every number comes from deterministic Python; a language
-model only narrates the detected events, and automated evals check the narrative against them.
+model only narrates the detected events, and deterministic evals check its numbers and references
+against them.
 
 Status: M1–M3 build the three demo sessions in [`data/samples/`](data/samples/README.md), from the
 signal to a `researcher` and a `coach` story of each. Milestones are in
@@ -19,7 +20,7 @@ flowchart LR
     EJ --> M3[M3 storyteller]
     M3 --> SJ[story.json]
     SJ --> M4[M4 evals]
-    M4 --> RJ[eval_report.json]
+    M4 --> RJ[eval_report.json<br/>per profile]
     MJ & EJ & SJ & RJ --> UI[M5–M6 static site]
 ```
 

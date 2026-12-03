@@ -9,7 +9,7 @@ human's explicit approval.
 | M1 | Ingestion and signal core | `src/signal_core/`, `src/schemas.py` |
 | M2 | Event and anomaly detector | `src/event_detector/` |
 | M3 | Grounded storyteller | `src/storyteller/` |
-| M4 | Grounding and faithfulness evals | `src/evals/` |
+| M4 | Deterministic grounding evals | `src/evals/` |
 | M5 | Interactive Story View (page 1) | `app/` |
 | M6 | Signal Pipeline Inspector and Trust & Evals drawer (page 2) | `app/` |
 
@@ -42,13 +42,15 @@ human's explicit approval.
   `metric_value`).
 - Two reader profiles, `researcher` and `coach`, on the same data; no computation by the model.
 
-## M4 — Grounding and faithfulness evals
+## M4 — Deterministic grounding evals
 
-- Level 1, deterministic: reject a story containing numbers, percentages, timestamps or `event_id`
-  values absent from M1 or M2.
-- Level 2, binary LLM judge on Langfuse: semantic faithfulness, fit with the reader profile, no
-  clinical over-interpretation.
-- Output: `eval_report.json` and a comparison report on a small golden set of sessions and profiles.
+- Pure Python, offline: reject a story containing numbers, percentages, timestamps or `event_id`
+  values its `events.json` does not support, or breaking the story rules of M3.
+- Output: `eval_report.<profile>.json` with the pass or fail verdict, the checked counts and the
+  violations, for the six demo stories.
+- Pragmatic cut for a static demo of six precomputed stories: no LLM judge, no Langfuse, no golden
+  set of defective stories. Semantic faithfulness, fit with the reader profile and over-interpretation
+  beyond the refused clinical terms are not checked automatically.
 
 ## M5 — Interactive Story View
 
@@ -63,5 +65,5 @@ human's explicit approval.
   engagement Z-score with baseline band, thresholds and events; channel selector (`Fz`, `Pz`) and
   metric toggle.
 - A discreet `Trust & Evals` header button opening a drawer on the current session: `events.json`
-  and `story.json` side by side with evidence highlighted, the pass or fail verdict from
-  `eval_report.json`, and three declared design tradeoffs.
+  and the story side by side with evidence highlighted, a grounding badge with the verdict, counts
+  and violations from `eval_report.<profile>.json`, and three declared design tradeoffs.
