@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "session_id": "Subject01",
+  "profile": "researcher",
+  "quality_status": "low_quality",
+  "generation": {
+    "provider": "azure-ai-foundry",
+    "served_model": "gpt-6.1-terra-2026-10-26",
+    "prompt_version": "3",
+    "events_sha256": "a9d63549f4adcc212e840e55be8237c1aac9cff3d16cdac9d218a591b3d98b8b"
+  },
+  "notices": [
+    {
+      "kind": "spliced_session",
+      "text": "This session joins a rest recording and a mental arithmetic recording of the same subject: the change at 60 s is not continuous in time."
+    },
+    {
+      "kind": "non_clinical",
+      "text": "This is a demonstration on public research data. It is not a medical assessment and offers no health advice."
+    },
+    {
+      "kind": "data_quality",
+      "text": "Reliability is limited and every statement calls for caution: 4 of 11 rest windows and 4 of 11 task windows are free of artifacts."
+    }
+  ],
+  "chapters": [
+    {
+      "chapter_id": "ch-01",
+      "title": "Rest baseline",
+      "start_s": 0,
+      "end_s": 60,
+      "narrative": "During rest, no sustained change met the detection rule. Some windows appear beyond a threshold but formed no accepted event; too few may have been consecutive, or their direction may not have matched the rule. Artifact-flagged signal was excluded. Low quality limits the evidence.",
+      "evidence_refs": []
+    },
+    {
+      "chapter_id": "ch-02",
+      "title": "A workload peak",
+      "start_s": 70,
+      "end_s": 85,
+      "narrative": "During mental arithmetic, the rule accepted workload peak evt-001 from 70 to 85 s. Workload, the ratio of frontal theta to parietal alpha power, suggests an extreme_z of 4.514 at 75 s relative to the subject’s rest baseline; the threshold used was 2.0. The larger metric change appeared in the frontal region. Confidence is low, artifact-flagged signal was excluded, and low quality limits the evidence.",
+      "evidence_refs": [
+        {
+          "event_id": "evt-001",
+          "timestamp_s": 75,
+          "metric_value": 4.514,
+          "value_kind": "extreme_z"
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch-03",
+      "title": "A second workload peak",
+      "start_s": 90,
+      "end_s": 105,
+      "narrative": "During mental arithmetic, the rule accepted workload peak evt-002 from 90 to 105 s. Workload suggests an extreme_z of 4.331 at 90 s relative to the subject’s rest baseline; the threshold used was 2.0. The larger metric change appeared in the frontal region. Confidence is low, artifact-flagged signal was excluded, and low quality limits the evidence.",
+      "evidence_refs": [
+        {
+          "event_id": "evt-002",
+          "timestamp_s": 90,
+          "metric_value": 4.331,
+          "value_kind": "extreme_z"
+        }
+      ]
+    }
+  ]
+}

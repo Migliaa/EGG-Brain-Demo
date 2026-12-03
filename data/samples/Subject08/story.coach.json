@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "session_id": "Subject08",
+  "profile": "coach",
+  "quality_status": "ok",
+  "generation": {
+    "provider": "azure-ai-foundry",
+    "served_model": "gpt-6.1-terra-2026-10-26",
+    "prompt_version": "3",
+    "events_sha256": "97677d71c163be35beae9289f199f08975c9ee647cd4bf5913e57e6c686ef8f7"
+  },
+  "notices": [
+    {
+      "kind": "spliced_session",
+      "text": "This session joins a rest recording and a mental arithmetic recording of the same subject: the change at 60 s is not continuous in time."
+    },
+    {
+      "kind": "non_clinical",
+      "text": "This is a demonstration on public research data. It is not a medical assessment and offers no health advice."
+    }
+  ],
+  "chapters": [
+    {
+      "chapter_id": "ch-01",
+      "title": "Rest",
+      "start_s": 0,
+      "end_s": 45,
+      "narrative": "From 0 to 45 seconds of rest, no sustained change met the detection rule.",
+      "evidence_refs": []
+    },
+    {
+      "chapter_id": "ch-02",
+      "title": "The shift to mental arithmetic",
+      "start_s": 45,
+      "end_s": 120,
+      "narrative": "Around 60 seconds, as the separate mental arithmetic recording began, the workload measure appears to have moved sharply upward compared with rest. It appears to have stayed elevated from 60 to 120 seconds, with its strongest point around 105 seconds. That reading was 5.915 units of the person’s usual variation around their rest level. The larger change appears toward the upper back of the head. Some other readings appear to have crossed the cutoff without meeting the rule for an event.",
+      "evidence_refs": [
+        {
+          "event_id": "evt-001",
+          "timestamp_s": 60,
+          "metric_value": 3.551,
+          "value_kind": "mean_z_shift"
+        },
+        {
+          "event_id": "evt-002",
+          "timestamp_s": 105,
+          "metric_value": 5.915,
+          "value_kind": "extreme_z"
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 from collections.abc import Mapping
+from itertools import pairwise
 from typing import Annotated, Literal, Self
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, field_validator, model_validator
@@ -156,6 +157,9 @@ class EventsSession(Contract):
     metrics_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
 
 
+QualityStatus = Literal["ok", "low_quality", "insufficient_baseline"]
+
+
 class Detection(Contract):
     scale: Literal["ln"]
     z_threshold: float
@@ -167,7 +171,7 @@ class Detection(Contract):
 
 
 class SessionQuality(Contract):
-    status: Literal["ok", "low_quality", "insufficient_baseline"]
+    status: QualityStatus
     clean_rest_windows: int = Field(ge=0)
     rest_windows: int = Field(ge=0)
     clean_task_windows: int = Field(ge=0)
@@ -278,3 +282,82 @@ class Events(Contract):
             if not set(event.window_indices) <= scored[event.metric]:
                 raise ValueError(f"{event.event_id} cites a window without a {event.metric} score")
         return self
+
+
+Profile = Literal["researcher", "coach"]
+ValueKind = Literal["extreme_z", "mean_z_shift"]
+NoticeKind = Literal["spliced_session", "non_clinical", "data_quality"]
+Sha256 = Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
+
+
+class EvidenceRef(Contract):
+    event_id: str = Field(pattern=r"^evt-[0-9]{3}$")
+    timestamp_s: int
+    metric_value: Sample
+    value_kind: ValueKind
+
+
+class Chapter(Contract):
+    chapter_id: str = Field(pattern=r"^ch-[0-9]{2}$")
+    title: str
+    start_s: int = Field(ge=0)
+    end_s: int = Field(le=SESSION_S)
+    narrative: str
+    evidence_refs: list[EvidenceRef]
+
+    @model_validator(mode="after")
+    def interval_is_not_empty(self) -> Self:
+        if self.start_s >= self.end_s:
+            raise ValueError(f"{self.chapter_id} must end after it starts")
+        return self
+
+
+class Notice(Contract):
+    kind: NoticeKind
+    text: str = Field(min_length=1)
+
+
+class Generation(Contract):
+    provider: Literal["azure-ai-foundry"]
+    served_model: str = Field(min_length=1)
+    prompt_version: str = Field(min_length=1)
+    events_sha256: Sha256
+
+
+class Story(Contract):
+    schema_version: Literal[1]
+    session_id: str = Field(min_length=1)
+    profile: Profile
+    quality_status: QualityStatus
+    generation: Generation
+    notices: list[Notice]
+    chapters: list[Chapter] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def chapters_follow_each_other(self) -> Self:
+        for earlier, later in pairwise(self.chapters):
+            if later.start_s < earlier.end_s:
+                raise ValueError(f"{later.chapter_id} starts before {earlier.chapter_id} ends")
+        cited = [ref.event_id for chapter in self.chapters for ref in chapter.evidence_refs]
+        if len(cited) != len(set(cited)):
+            raise ValueError("an event can be referenced only once")
+        return self
+
+    @model_validator(mode="after")
+    def notices_match_quality(self) -> Self:
+        expected: list[NoticeKind] = ["spliced_session", "non_clinical"]
+        if self.quality_status != "ok":
+            expected.append("data_quality")
+        if [notice.kind for notice in self.notices] != expected:
+            raise ValueError(f"a {self.quality_status} story needs the notices {expected}")
+        return self
+
+
+class ChapterDraft(Contract):
+    chapter_id: str
+    title: str
+    narrative: str
+
+
+class StoryDraft(Contract):
+    chapters: list[ChapterDraft]

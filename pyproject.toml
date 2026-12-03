@@ -3,7 +3,7 @@ name = "cognitive-load-storyteller"
 version = "0.1.0"
 description = "Grounded visual storytelling on EEG signals"
 requires-python = ">=3.11"
-dependencies = ["mne==1.13.2", "numpy==2.4.6", "pydantic==2.14.4"]
+dependencies = ["mne==1.13.2", "numpy==2.4.6", "openai==3.63.0", "pydantic==2.14.4", "python-dotenv==1.2.4"]
 
 [build-system]
 requires = ["setuptools>=77"]
@@ -11,7 +11,7 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
 package-dir = { "" = "src" }
-packages = ["signal_core", "event_detector"]
+packages = ["signal_core", "event_detector", "storyteller"]
 py-modules = ["schemas"]
 
 [dependency-groups]
@@ -29,7 +29,7 @@ select = ["E", "F", "I", "B", "BLE", "ERA", "SIM", "FIX", "TD", "UP"]
 strict = true
 warn_unused_ignores = true
 mypy_path = ["src", "stubs"]
-packages = ["signal_core", "event_detector"]
+packages = ["signal_core", "event_detector", "storyteller"]
 modules = ["schemas"]
 
 [tool.pytest.ini_options]

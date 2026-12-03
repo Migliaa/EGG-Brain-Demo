@@ -1,7 +1,8 @@
 # Demo sessions
 
 Three independent sessions, one per subject, each made of the last 60 s of rest and the first 60 s of
-mental arithmetic. Each folder holds `metrics.json`, `signal_preview.json` and `events.json`.
+mental arithmetic. Each folder holds `metrics.json`, `signal_preview.json`, `events.json`,
+`story.researcher.json` and `story.coach.json`.
 
 | Folder | Role | Why this subject | Windows flagged for artifacts |
 |---|---|---|---|
@@ -24,7 +25,32 @@ the peak that follows it. The baseline of `Subject01` rests on four overlapping 
 The source recordings were already cleaned by their authors, so the `raw` traces are the released
 signal, not the electrode signal.
 
-## Regenerate
+## Stories
+
+Each session has one story per reader profile, written by a model deployed on Azure AI Foundry from
+`events.json` alone; the model and prompt version are recorded in each file. Chapters, evidence
+references and notices come from code, titles and narratives from the model, and numbers written
+inside the prose are checked by a human read until M4.
+
+| Folder | Chapters | Events cited |
+|---|---|---|
+| `Subject08` | 0–45 s, 45–120 s | both, in the second chapter |
+| `Subject05` | 0–60 s, 60–120 s | none |
+| `Subject01` | 0–60 s, 70–85 s, 90–105 s, with a reliability notice | one in each of the last two |
+
+To write them again, fill `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_API_KEY` and
+`AZURE_OPENAI_DEPLOYMENT` in a `.env` file at the repository root, which Git ignores, then run:
+
+```bash
+for subject in Subject08 Subject05 Subject01; do
+  python -m storyteller --events "data/samples/${subject}/events.json" --out "data/samples/${subject}"
+done
+```
+
+The deployment must support strict structured outputs. The prose changes from run to run, so the
+committed stories can be checked against their events but not reproduced byte for byte.
+
+## Regenerate signals and events
 
 From the repository root, with the project installed in the virtualenv:
 

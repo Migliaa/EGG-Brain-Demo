@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "session_id": "Subject08",
+  "profile": "researcher",
+  "quality_status": "ok",
+  "generation": {
+    "provider": "azure-ai-foundry",
+    "served_model": "gpt-6.1-terra-2026-10-26",
+    "prompt_version": "3",
+    "events_sha256": "97677d71c163be35beae9289f199f08975c9ee647cd4bf5913e57e6c686ef8f7"
+  },
+  "notices": [
+    {
+      "kind": "spliced_session",
+      "text": "This session joins a rest recording and a mental arithmetic recording of the same subject: the change at 60 s is not continuous in time."
+    },
+    {
+      "kind": "non_clinical",
+      "text": "This is a demonstration on public research data. It is not a medical assessment and offers no health advice."
+    }
+  ],
+  "chapters": [
+    {
+      "chapter_id": "ch-01",
+      "title": "Rest baseline",
+      "start_s": 0,
+      "end_s": 45,
+      "narrative": "From 0 to 45 s, during rest, no sustained change met the detection rule.",
+      "evidence_refs": []
+    },
+    {
+      "chapter_id": "ch-02",
+      "title": "From rest to arithmetic",
+      "start_s": 45,
+      "end_s": 120,
+      "narrative": "Across the boundary at 60 s, workload—the ratio of frontal theta power to parietal alpha power—appears to increase. The transition from 45 to 75 s and the peak from 60 to 120 s describe the same phenomenon. The mean_z_shift was 3.551; the extreme_z was 5.915 at 105 s, relative to the subject’s rest baseline. The mean shift is a difference across the boundary, not a momentary score, and is not comparable with the extreme. The larger metric change was seen in the parietal region; confidence was high. Some threshold crossings did not form an accepted event. Rest and mental arithmetic came from separate recordings.",
+      "evidence_refs": [
+        {
+          "event_id": "evt-001",
+          "timestamp_s": 60,
+          "metric_value": 3.551,
+          "value_kind": "mean_z_shift"
+        },
+        {
+          "event_id": "evt-002",
+          "timestamp_s": 105,
+          "metric_value": 5.915,
+          "value_kind": "extreme_z"
+        }
+      ]
+    }
+  ]
+}

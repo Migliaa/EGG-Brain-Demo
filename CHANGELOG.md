@@ -11,6 +11,9 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com/).
 - Three precomputed demo sessions in `data/samples/`: a default one, one with low variation and one with many artifacts.
 - A command line that turns the `metrics.json` of a session into a schema-validated `events.json` with sustained workload peaks, engagement drops and state transitions, measured against the subject's own clean rest windows, refusing an invalid input with a message and writing nothing.
 - A stated session status (`ok`, `low_quality`, `insufficient_baseline`) and a per-event confidence, with no score for windows flagged for artifacts.
+- A command line that turns the `events.json` of a session into a `researcher` and a `coach` story through a model deployed on Azure AI Foundry, with chapters, evidence references and notices written by code, publishing nothing when a draft departs from the events or uses clinical terms.
+- Model connection settings read from an ignored `.env` file, which replaces the machine's variables, or from the environment without it.
+- Six precomputed demo stories, one per session and reader profile.
 - Precomputed `events.json` for the three demo sessions, byte-identical to what the detector produces from their committed `metrics.json`.
 
 ### Changed

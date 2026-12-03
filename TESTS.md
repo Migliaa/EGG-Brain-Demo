@@ -157,6 +157,55 @@ All these tests use throwaway repositories.
 - `test_committed_events_are_reproduced_from_committed_metrics` — two processes with other hash seeds
 - `test_demo_sessions_show_their_declared_behaviour` — a clear rise, no event, and a low-quality session
 
+### P13 — A story is built from `events.json` alone and cites exactly the events of that file, or it is not published
+
+The model is replaced by a stub or a fake SDK client, so no test needs the network.
+
+- `test_story_is_built_from_events_json_alone` — a folder holding only that file yields both stories
+- `test_one_profile_can_be_requested` — only the asked file is written
+- `test_evidence_refs_are_copied_from_events` — hand-computed time, value and kind of a transition, peak and drop
+- `test_peak_value_absent_from_its_windows_is_refused` — inconsistent events yield no story *(edge)*
+- `test_model_request_holds_no_window_series` — no Z series, baseline statistics or regional scores are sent
+- `test_draft_departing_from_the_plan_is_refused` — wrong chapters, empty or long text, foreign event, clinical word *(edge)*
+- `test_draft_at_the_limits_is_accepted` — 80 and 900 characters, an event named in its own chapter *(edge)*
+- `test_story_departing_from_its_events_is_refused` — a stored story with altered evidence, notice, hash or prose
+- `test_story_schema_refuses_impossible_stories` — overlapping or disordered chapters, doubled event, wrong notices *(edge)*
+- `test_failed_generation_keeps_the_previous_stories` — bad input, model error, second profile or rename failing *(edge)*
+- `test_failed_first_publication_leaves_no_story` — nothing to restore, nothing left *(edge)*
+- `test_failed_restore_keeps_the_previous_stories_on_disk` — disk full during publication and restore *(edge)*
+- `test_unusable_model_reply_is_an_error` — refusal, filter, truncation, other content, API and network errors *(edge)*
+- `test_usable_reply_records_the_served_model` — the model named by the service is kept
+- `test_model_is_asked_for_a_strict_schema` — deployment, strict schema, no sampling parameter
+- `test_connection_settings_come_from_the_environment` — a missing or blank variable is named *(edge)*
+- `test_env_file_replaces_inherited_connection_settings` — a line missing from `.env` is not borrowed from the machine *(edge)*
+- `test_environment_is_used_without_an_env_file` — as in CI
+- `test_client_ignores_the_organization_and_project_of_the_machine` — the SDK would take them from other variables *(edge)*
+- `test_headers_injected_by_the_machine_stop_the_run` — they could replace the key *(edge)*
+- `test_unusable_connection_setting_is_refused_by_name` — not an `https` resource URL, non-ASCII key *(edge)*
+- `test_client_targets_the_v1_api_of_the_endpoint` — with or without a trailing slash or the `/openai/v1` path copied from the portal *(edge)*
+- `test_connection_settings_never_reach_messages_or_stories` — marker values stay out, also when the service echoes them *(edge)*
+
+### P14 — Both reader profiles tell the same chapters and evidence in their own register, and a session without events or of low quality is told as such
+
+- `test_profiles_share_chapters_and_evidence` — the stories differ only in profile and prose
+- `test_each_profile_sends_its_own_register` — same brief and shared rules, own register
+- `test_overlapping_events_are_told_as_one_chapter` — a transition is marked as part of its peak
+- `test_touching_or_separate_events_do_not_merge` — a shared endpoint is no overlap *(edge)*
+- `test_opening_chapter_ends_where_an_early_episode_starts` — no empty opening chapter *(edge)*
+- `test_opening_chapter_never_reaches_past_the_rest_segment` — a first event at 70 s leaves a gap
+- `test_an_event_inside_a_longer_one_does_not_end_the_episode` — a later overlap with the longer one still counts *(edge)*
+- `test_only_a_matching_excursion_absorbs_a_transition` — another metric, direction or window stays separate *(edge)*
+- `test_session_without_events_gets_chapters_without_evidence` — rest and task, with crossings and flagged windows marked
+- `test_window_cited_by_an_event_is_not_a_crossing_without_event` — also a Z just below 2 *(edge)*
+- `test_a_crossing_marks_only_the_chapters_it_shares_time_with` — a rest crossing leaves the task unmarked
+- `test_a_sustained_rise_the_rule_ignores_is_not_called_brief` — a long engagement rise *(edge)*
+- `test_session_that_is_not_ok_carries_a_reliability_notice` — clean window counts in the notice; none when `ok`
+
+### P15 — The six committed demo stories are valid against the schema and against the committed `events.json` they were generated from
+
+- `test_committed_stories_match_their_events` — evidence, notices, source hash and current prompt version
+- `test_demo_stories_show_their_declared_behaviour` — one shift, no event, and a low-quality session
+
 ## Not covered
 
 - The Git guardrail reads command text and stops mistakes, not evasion: Git run by a script file or
@@ -187,6 +236,13 @@ All these tests use throwaway repositories.
   independent data.
 - The threshold of 2 and the minimum of 2 windows are conventions; `Subject05` stays below them by a
   narrow margin (two isolated windows at 2.08 and 2.01).
+- Numbers written inside the prose of a story are constrained by the prompt and a human read only.
+- Tests prove what is sent to the model and the structure of its reply, not that the prose is honest
+  or in register; the clinical word list catches words, not implications.
+- No test calls Azure AI Foundry, so a deployment that refuses the strict schema is seen only when a
+  story is generated.
+- A restore that fails, or a process killed while stories are replaced, can leave a mix of old and
+  new files; the previous ones are then in a `previous-stories-*` folder, to be put back by hand.
 
 ## Mutation check
 
@@ -200,3 +256,10 @@ All these tests use throwaway repositories.
 which led to `test_failed_publication_keeps_the_previous_events`. The review before the PR found 4
 more survivors in `detect.py` (windows of a return transition, `abs` on negative values), now caught
 on top of `bd8b427`.
+
+2026-12-03 · M3 code, uncommitted on top of `3014e52` · `storyteller/plan.py`, `prompts.py`,
+`rules.py`, `story.py`, `azure_model.py` · 26 mutations, 25 caught after adding tests for 5 first
+survivors (nested and late episodes, `part_of` metric and direction, chapter of a crossing). The
+survivor removes the chapter id comparison in `build_story`, which `check_story` repeats: only the
+error message changes. The reading of `.env`, the `/openai/v1` suffix, the SDK headers and prompt
+version 3 and the publication through copies on disk are later than this run.
