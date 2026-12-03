@@ -298,7 +298,6 @@ survivor removes the chapter id comparison in `build_story`, which `check_story`
 error message changes. The reading of `.env`, the `/openai/v1` suffix, the SDK headers and prompt
 version 3 and the publication through copies on disk are later than this run.
 
-2026-12-04 · M4 code, uncommitted on top of `9053248` · `evals/grounding.py`, `evals/__main__.py`,
-report contracts in `schemas.py` · 25 mutations, 24 caught after adding tests for 6 first survivors
-(facts of a chapter, unplanned chapter, refused expression opening a range). The survivor rewrites
-the verdict condition into an equivalent one.
+2026-12-04 · M4 code at `3181910` · `evals/grounding.py`, `evals/__main__.py`, report contracts in
+`schemas.py` · 31 mutations, 31 caught. A run before the PR review had left 6 survivors (facts of a
+chapter, unplanned chapter, refused expression opening a range), now covered.
