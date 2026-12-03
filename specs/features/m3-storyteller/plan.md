@@ -44,7 +44,7 @@ so the absence of an event is not evidence that a metric stayed flat.
 | API surface | the v1 API: `OpenAI` client on `<endpoint>/openai/v1/` without `api-version`; Chat Completions with a strict `json_schema` response format; no sampling parameter, which some deployments reject |
 | Model | whatever the deployment serves, provided it supports strict structured outputs; the code names no model |
 | Strict schema | `StoryDraft` has only required fields, no additional properties and no length keyword, which strict mode does not accept; lengths are checked by code |
-| Connection settings | `AZURE_OPENAI_ENDPOINT` (an `https` resource URL), `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_DEPLOYMENT`, read only by the adapter; a missing or non-`https` setting is reported by variable name; no `.env` loader |
+| Connection settings | `AZURE_OPENAI_ENDPOINT` (an `https` resource URL), `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_DEPLOYMENT`, read only by the adapter; when the repository holds a `.env` file the three come from it alone, so variables of the machine meant for other projects are never used, otherwise from the environment; a missing or non-`https` setting is reported by name |
 | Secrecy | no message or artifact holds the endpoint, key or deployment name; API errors are reported as error class, HTTP status and error code, without the service's message or body |
 | Tracing | none in M3; Langfuse, tracing included, enters in M4 |
 
@@ -73,6 +73,7 @@ src/schemas.py                      Story, Chapter, EvidenceRef, Notice, Generat
 src/storyteller/plan.py             plan_chapters(events), notices(events)
 src/storyteller/prompts.py          PROMPT_VERSION, build_request(events, profile) -> StoryRequest
 src/storyteller/model.py            StoryModel.draft(request) -> ModelReply(draft, served_model)
+src/storyteller/rules.py            text limits, clinical terms, check_text(...)
 src/storyteller/azure_model.py      AzureStoryModel.from_environment(environ)
 src/storyteller/story.py            build_story(events, events_sha256, profile, model) -> Story
                                     check_story(story, events, events_sha256); write_stories(...)
@@ -132,5 +133,6 @@ and notices from the events and requires equality.
 ## Open questions
 
 None. Decided with the human on 2026-12-03: references and chapter boundaries written by code, a
-model deployed on Azure AI Foundry called through the OpenAI SDK, connection settings only from
-environment variables, and all Langfuse work, tracing included, in M4.
+model deployed on Azure AI Foundry called through the OpenAI SDK, connection settings from the
+ignored `.env` file ahead of the machine's variables (changed during implementation), and all
+Langfuse work, tracing included, in M4.

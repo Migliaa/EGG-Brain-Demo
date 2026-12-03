@@ -14,7 +14,8 @@ and Windows.
 | | `test_failed_generation_keeps_the_previous_stories` | invalid or missing input, model error, refused draft on the second profile or failed rename exit 1 with a message and change no file |
 | | `test_unusable_model_reply_is_an_error` | through a fake SDK client: refusal, content filter, truncation, invalid JSON and API error raise; the served model is recorded |
 | | `test_model_is_asked_for_a_strict_schema` | the request names the deployment and a strict schema with every field required, no additional properties and no length keyword |
-| | `test_connection_settings_come_from_the_environment` | each missing setting and a non-`https` endpoint are refused by variable name; the client targets `<endpoint>/openai/v1/` |
+| | `test_connection_settings_come_from_the_environment` | each missing setting and a non-`https` endpoint are refused by variable name; the client targets `<endpoint>/openai/v1/`, also when the endpoint already ends with that path |
+| | `test_env_file_replaces_inherited_connection_settings`, `test_environment_is_used_without_an_env_file` | with a `.env` the three settings come from it alone; without it, from the environment |
 | | `test_connection_settings_never_reach_messages_or_stories` | marker values of the three variables are absent from output, errors of a failing service and the written stories |
 | R2 | `test_profiles_share_chapters_and_evidence` | the two stories differ only in profile and prose |
 | | `test_each_profile_sends_its_own_register` | same brief, own register block, shared rules against diagnosis and for probabilistic wording |

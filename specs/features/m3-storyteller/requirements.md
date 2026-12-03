@@ -8,8 +8,8 @@ R1–R3 are copied into `TESTS.md` as properties P13–P15, with the wording in 
   titles and narratives. A story that fails the schema, cites other evidence, names an unknown
   event or uses clinical terms is refused, and any failed run exits with a message and keeps the
   previous files. The model is a deployment on Azure AI Foundry behind an injected interface, so
-  tests need no network; its connection settings come only from environment variables and appear
-  in no message or artifact.
+  tests need no network; its connection settings come from the ignored `.env` file, or from
+  environment variables without it, and appear in no message or artifact.
 - **R2** — **Both reader profiles tell the same chapters and evidence in their own register, and a
   session without events or of low quality is told as such.** `researcher` and `coach` receive the
   same facts with different writing rules, which forbid diagnosis and require probabilistic
