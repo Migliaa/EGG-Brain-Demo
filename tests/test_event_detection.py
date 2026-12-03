@@ -115,7 +115,7 @@ def test_primary_region_follows_the_largest_move() -> None:
     averaged = powers(frontal_theta={12: 6, 13: 0, 9: 20}, parietal_alpha={12: -2, 13: -5, 10: -20})
     returning = span(12, 16, 4)
     left_behind = powers(
-        frontal_theta={14: 5, 15: 5, 17: -20}, parietal_alpha={14: -2, 15: -2, 18: 20}
+        frontal_theta={14: 5, 15: 5}, parietal_alpha={14: -2, 15: -2, 17: -20, 18: -20}
     )
     falling = span(12, 22, -4)
     below = powers(frontal_theta={12: -2, 13: -2}, parietal_alpha={12: 5, 13: 5})
@@ -149,12 +149,15 @@ def test_confidence_follows_quality_and_strength() -> None:
     sharp = build_metrics(workload=span(17, 22, 3))
     mild = build_metrics(workload=span(17, 22, 2.9))
     poor = build_metrics(workload=span(14, 18, 5), flagged=[0, 1, 2, 3])
+    fall = build_metrics(engagement=span(17, 22, -3))
 
     assert confidences(strong, "workload_peak") == ["high"]
     assert confidences(weaker, "workload_peak") == ["medium"]
     assert confidences(short, "workload_peak") == ["medium"]
     assert confidences(sharp, "state_transition") == ["high"]
     assert confidences(mild, "state_transition") == ["medium"]
+    assert confidences(fall, "engagement_drop") == ["high"]
+    assert confidences(fall, "state_transition") == ["high"]
     assert {event.confidence for event in detect(poor).events} == {"low"}
     assert len(detect(poor).events) == 3
 

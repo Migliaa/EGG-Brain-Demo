@@ -197,4 +197,6 @@ All these tests use throwaway repositories.
 
 2026-12-03 · M2 code, uncommitted on top of `7508c19` · `event_detector/baseline.py`, `detect.py`,
 `report.py` · 20 mutations, 20 caught. A first run had left the rename in `report.py` uncovered,
-which led to `test_failed_publication_keeps_the_previous_events`.
+which led to `test_failed_publication_keeps_the_previous_events`. The review before the PR found 4
+more survivors in `detect.py` (windows of a return transition, `abs` on negative values), now caught
+on top of `bd8b427`.
