@@ -6,6 +6,7 @@ A dependency not listed here needs an update to this file in the PR that adds it
 
 - Python 3.11+
 - `pytest`, `ruff`, `mypy` (strict)
+- `setuptools`, only to install `src/` into the virtualenv
 
 ## Pipeline (M1–M4)
 

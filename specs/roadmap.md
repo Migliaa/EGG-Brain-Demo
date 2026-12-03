@@ -15,9 +15,10 @@ human's explicit approval.
 
 ## M1 — Ingestion and signal core
 
-- Reproducible loading of one session from PhysioNet "EEG During Mental Arithmetic Tasks" (500 Hz,
-  19 channels, 10–20 system): the last 60 s of rest (`SubjectXX_1.edf`, the baseline) joined with
-  60 s of mental arithmetic (`SubjectXX_2.edf`) into a 120 s session.
+- Reproducible loading of three independent sessions from PhysioNet "EEG During Mental Arithmetic
+  Tasks" (500 Hz, 19 channels, 10–20 system), one per subject (`Subject08`, `Subject05`,
+  `Subject01`): the last 60 s of rest (`SubjectXX_1.edf`, the baseline) joined with 60 s of mental
+  arithmetic (`SubjectXX_2.edf`) into a 120 s session.
 - Band-pass 1–40 Hz and 50 Hz notch; a window gets `artifact_flag = True` when peak-to-peak exceeds
   a physical threshold such as 150 µV.
 - 10 s windows with a 5 s step; Welch PSD on theta (4–8 Hz), alpha (8–13 Hz) and beta (13–30 Hz).

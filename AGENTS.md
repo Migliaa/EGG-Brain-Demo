@@ -11,7 +11,7 @@ check fails, fix the cause; never route around it.
 
 ## Commands
 
-Run inside the activated `.venv` (`python -m venv .venv`, then `pip install pytest ruff mypy`).
+Run inside the activated `.venv` (`python -m venv .venv`, then `pip install -e . pytest ruff mypy`).
 
 - Lint: `ruff check .` and `ruff format --check .`
 - Types: `mypy`
@@ -20,15 +20,16 @@ Run inside the activated `.venv` (`python -m venv .venv`, then `pip install pyte
 
 ## Layout
 
-- `src/` application code, created milestone by milestone (`src/app/` is the template placeholder
-  that M1 replaces, updating `[tool.mypy]`)
+- `src/` application code, created milestone by milestone
   - `schemas.py` Pydantic data contracts
   - `signal_core/` ingestion, filtering, band power (M1)
   - `event_detector/` baseline, Z-scores, events (M2)
   - `storyteller/` story generation from `events.json` (M3)
   - `evals/` grounding and faithfulness checks (M4)
+- `stubs/` type declarations for the library calls used from packages without types
 - `app/` static site (M5–M6)
-- `data/samples/` precomputed JSON read by the site
+- `data/samples/` precomputed JSON read by the site, one folder per session
+- `data/raw/` downloaded recordings, ignored by Git
 - `tests/` pytest suite, including the tests of the hooks
 - `TESTS.md` map from properties to tests, kept in step by `scripts/check_tests_map.py`, which the
   test suite runs
