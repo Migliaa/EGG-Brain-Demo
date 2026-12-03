@@ -210,14 +210,16 @@ The model is replaced by a stub or a fake SDK client, so no test needs the netwo
 
 - `test_anchored_story_passes_the_gate` — quoted facts pass, with hand-counted mentions
 - `test_supported_notations_pass_the_gate` — `2` for `2.0`, ranges, unit spellings, harmless words *(edge)*
-- `test_a_negative_value_passes_with_any_minus_sign` — hyphen, typographic minus and en dash *(edge)*
+- `test_a_negative_value_passes_with_any_minus_sign` — hyphen, dashes, spaced minus or the word *(edge)*
 - `test_the_session_facts_are_supported_in_every_chapter` — each session time, threshold and count
 - `test_unsupported_value_fails_the_gate` — invented, rounded, sign-flipped or foreign, in title or narrative
 - `test_a_sign_dropped_from_a_negative_value_fails_the_gate` — a fall quoted without its minus *(edge)*
 - `test_a_detection_setting_outside_the_facts_fails_the_gate` — minimum window counts are not facts *(edge)*
 - `test_unsupported_timestamp_fails_the_gate` — another chapter or none, either end of a range, a value as time
 - `test_foreign_event_id_fails_the_gate` — unknown or of another chapter, in any letter case
+- `test_an_event_id_with_a_tail_fails_the_gate` — a cited id followed by letters or more digits *(edge)*
 - `test_unsupported_expression_fails_the_gate` — percentage, other unit, spelled-out number, magnitude, channel
+- `test_a_percentage_or_multiplier_apart_from_its_number_fails_the_gate` — word, sign or `×` alone *(edge)*
 - `test_a_refused_expression_stays_refused_at_the_start_of_a_range` — a percentage is not read as a time *(edge)*
 - `test_broken_story_rule_fails_the_gate` — source hash, evidence, notice, interval or clinical term
 - `test_altered_chapter_cannot_widen_its_own_facts` — a stretched, unplanned or re-evidenced chapter *(edge)*
@@ -266,6 +268,8 @@ The model is replaced by a stub or a fake SDK client, so no test needs the netwo
 - The gate reads English prose in the notations of its tests. It does not read `one`, ordinals,
   words such as `quarter` or `couple`, or units it does not list (`2 days` is read as the value 2),
   and it refuses some harmless wording (`second half`).
+- A minus sign is read as `−` or as a dash against the number, or as the word `minus` or
+  `negative`; after a spaced dash or an em dash the number is read as positive.
 - The gate uses the chapter plan and the story rules of the writer, so a fault there goes unseen.
 - Tests prove what is sent to the model and the structure of its reply, not that the prose is honest
   or in register; the clinical word list catches words, not implications.

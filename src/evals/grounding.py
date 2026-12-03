@@ -19,7 +19,9 @@ _CARDINAL = (
 _COMPOUND = rf"{_CARDINAL}(?:[{_HYPHENS}]?{_CARDINAL})*(?:[{_HYPHENS}]?fold)?"
 _MAGNITUDE = "twice|doubl(?:e[sd]?|ing)|tripl(?:e[sd]?|ing)|half|halv(?:e[sd]?|ing)"
 _JOIN = rf"[\s{_HYPHENS}\u2013]*"
-_PERCENTAGE = rf"{_JOIN}(?:%|\u2030|(?:pct|per[\s-]?cent(?:age(?:[\s-]points?)?)?)(?![a-z]))"
+_PERCENT_SIGNS = r"[%\u2030\u2031\ufe6a\uff05]"
+_PERCENT_WORDS = r"(?:pct|per[\s-]?cent(?:ages?(?:[\s-]points?)?)?)(?![a-z])"
+_PERCENTAGE = rf"{_JOIN}(?:{_PERCENT_SIGNS}|{_PERCENT_WORDS})"
 _OTHER_UNIT = (
     rf"{_JOIN}(?:\u00d7|(?:hours?|hrs?|minutes?|mins?|milliseconds?|ms|k?hz|hertz|[u\u00b5\u03bc]v"
     r"|microvolts?|times)(?![a-z]))"
@@ -28,17 +30,18 @@ _FOLD = rf"[{_HYPHENS}\u2013]?fold\b"
 _SECONDS = rf"(?:\s*|[{_HYPHENS}])(?:seconds?|secs?|s)\b"
 _GLUED_LETTERS = r"(?=[^\W\d])\w+"
 _TOKEN = re.compile(
-    rf"(?P<event_id>evt-[0-9]+)"
-    rf"|(?P<words>\b(?:{_COMPOUND}|{_MAGNITUDE})\b|[{_HYPHENS}]fold\b)"
+    rf"(?P<event_id>evt-[0-9]+(?:\w+|[{_MINUS_SIGNS}/][0-9]+)*)"
+    rf"|(?P<words>\b(?:{_COMPOUND}|{_MAGNITUDE})\b|[{_HYPHENS}]fold\b"
+    rf"|\b{_PERCENT_WORDS}|{_PERCENT_SIGNS}|\u00d7)"
     rf"|(?P<prefix>[^\W\d]+[{_MINUS_SIGNS}]?)?"
-    rf"(?P<sign>(?<![\w.])[{_MINUS_SIGNS}+])?"
+    rf"(?P<sign>(?<![\w.])(?:\u2212\s*|[{_MINUS_SIGNS}+])|\b(?:minus|negative)\s+)?"
     r"(?P<digits>\d+(?:[.,]\d+)*|(?<![\w.])\.\d+)"
     rf"(?:(?P<refused>{_PERCENTAGE}|{_OTHER_UNIT}|{_FOLD})"
     rf"|(?P<seconds>{_SECONDS})"
     rf"|(?P<glued>{_GLUED_LETTERS}))?",
     re.IGNORECASE,
 )
-_RANGE_LINK = re.compile(r"\s+(?:to|and)\s+|\s*[-\u2010-\u2014]\s*", re.IGNORECASE)
+_RANGE_LINK = re.compile(rf"[{_HYPHENS}]?\s+(?:to|and)\s+|\s*[-\u2010-\u2014]\s*", re.IGNORECASE)
 _PLAIN_NUMBER = re.compile(r"\d*\.?\d+")
 
 Facts = Mapping[ViolationKind, frozenset[Decimal | str]]
@@ -64,7 +67,7 @@ def _mention(found: re.Match[str]) -> _Mention:
         or not _PLAIN_NUMBER.fullmatch(digits)
     ):
         return _Mention("unsupported_expression", text, found)
-    sign = "-" if found["sign"] and found["sign"] in _MINUS_SIGNS else ""
+    sign = "" if found["sign"] in (None, "+") else "-"
     return _Mention("timestamp" if found["seconds"] else "value", Decimal(sign + digits), found)
 
 

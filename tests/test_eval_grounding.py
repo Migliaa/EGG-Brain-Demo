@@ -82,6 +82,8 @@ NOTATIONS = {
     "a non-breaking hyphen": ("A 60‑second rest may precede it.", 0, 1),
     "a unit without a space": ("It may start at 60s.", 0, 1),
     "the singular unit": ("Each 10 second window may count.", 0, 1),
+    "a suspended hyphen": ("During the 60- to 75-second span it may rise.", 0, 2),
+    "a word after an event id": ("The evt-001-based reading may hold.", 0, 0),
     "a value beside a time": ("It may reach 5.25 at 65 s.", 1, 1),
     "a value before a range word": ("It may reach 5.25 and last until 80 s.", 1, 1),
     "words that only look refused": (
@@ -102,7 +104,7 @@ def test_supported_notations_pass_the_gate(notation: str) -> None:
     assert (report.checked.values, report.checked.timestamps) == (values, timestamps)
 
 
-@pytest.mark.parametrize("minus", ["-", "−", "–"])
+@pytest.mark.parametrize("minus", ["-", "−", "–", "− ", "minus ", "Negative "])
 def test_a_negative_value_passes_with_any_minus_sign(minus: str) -> None:
     events = drop_events()
     story = rewritten(
@@ -129,6 +131,9 @@ UNSUPPORTED_VALUES = {
     "sign flipped": (EPISODE, "A shift of -3.5 may appear.", "-3.5"),
     "sign flipped, typographic": (EPISODE, "A shift of −5.25 may appear.", "−5.25"),
     "sign flipped, en dash": (EPISODE, "A shift of –5.25 may appear.", "–5.25"),
+    "sign flipped, spaced minus": (EPISODE, "A shift of − 3.5 may appear.", "− 3.5"),
+    "sign flipped in words": (EPISODE, "A shift of minus 3.5 may appear.", "minus 3.5"),
+    "sign flipped as negative": (EPISODE, "A Negative 5.25 may appear.", "Negative 5.25"),
     "leading dot": (EPISODE, "A reading of .2 may appear.", ".2"),
     "sign flipped, non-breaking hyphen": (EPISODE, "A shift of ‑3.5 may appear.", "‑3.5"),
     "of another chapter": (OPENING, "A reading of 5.25 may appear.", "5.25"),
@@ -216,6 +221,7 @@ REFUSED = {
     "a 2–fold rise": "2–fold",
     "a 2‑minute rest": "2‑minute",
     "2 pct": "2 pct",
+    "3.5 ％": "3.5 ％",
     "a threefold rise": "threefold",
     "channel Fp1": "Fp1",
     "channel T4": "T4",
@@ -232,6 +238,33 @@ def test_unsupported_expression_fails_the_gate(phrase: str) -> None:
     assert report.verdict == "fail"
     assert found(report) == [("unsupported_expression", "ch-02", "narrative", REFUSED[phrase])]
     assert (report.checked.values, report.checked.timestamps) == (0, 0)
+
+
+APART_FROM_THE_NUMBER = {
+    "a percentage change of 3.5": "percentage",
+    "Percentages near 3.5": "Percentages",
+    "3.5 (%)": "%",
+    "3.5 **percent**": "percent",
+    "one per cent": "per cent",
+    "×2 the rest": "×",
+    "× 2 the rest": "×",
+}
+
+
+@pytest.mark.parametrize("phrase", APART_FROM_THE_NUMBER)
+def test_a_percentage_or_multiplier_apart_from_its_number_fails_the_gate(phrase: str) -> None:
+    report = told(EPISODE, f"It may show {phrase} here.")
+
+    expected = ("unsupported_expression", "ch-02", "narrative", APART_FROM_THE_NUMBER[phrase])
+    assert found(report) == [expected]
+
+
+@pytest.mark.parametrize("token", ["evt-002b", "evt-002–003", "evt-002/003", "evt-001_9"])
+def test_an_event_id_with_a_tail_fails_the_gate(token: str) -> None:
+    report = told(EPISODE, f"As {token} may show.")
+
+    assert found(report) == [("event_id", "ch-02", "narrative", token)]
+    assert report.checked.values == 0
 
 
 def test_a_refused_expression_stays_refused_at_the_start_of_a_range() -> None:
