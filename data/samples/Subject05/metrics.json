@@ -1,0 +1,3024 @@
+{
+  "schema_version": 1,
+  "session": {
+    "subject_id": "Subject05",
+    "sampling_rate_hz": 500,
+    "segments": [
+      {
+        "condition": "rest",
+        "start_s": 0.0,
+        "end_s": 60.0,
+        "source_start_s": 122.0,
+        "source_end_s": 182.0,
+        "source_file": "Subject05_1.edf",
+        "source_sha256": "844f7c4c0868f64003f50d02ecd9db3a7e60cd51df66f9ad2a460e279001eaf8"
+      },
+      {
+        "condition": "task",
+        "start_s": 60.0,
+        "end_s": 120.0,
+        "source_start_s": 0.0,
+        "source_end_s": 60.0,
+        "source_file": "Subject05_2.edf",
+        "source_sha256": "651a9f1cbe3e85605ef6a8e3c13c8d8d130e1c41bb8ac23ac3c2fa9ab63665f7"
+      }
+    ]
+  },
+  "processing": {
+    "filter_design": "zero-phase FIR",
+    "bandpass_hz": [
+      1.0,
+      40.0
+    ],
+    "notch_hz": 50.0,
+    "window_s": 10,
+    "step_s": 5,
+    "welch_window": "hamming",
+    "welch_segment_s": 2,
+    "welch_overlap": 0.5,
+    "bands_hz": {
+      "theta": [
+        4.0,
+        8.0
+      ],
+      "alpha": [
+        8.0,
+        13.0
+      ],
+      "beta": [
+        13.0,
+        30.0
+      ]
+    },
+    "artifact_threshold_uv": 150.0
+  },
+  "windows": [
+    {
+      "index": 0,
+      "start_s": 0,
+      "end_s": 10,
+      "condition": "rest",
+      "channels": {
+        "Fp1": {
+          "theta": 22.9331,
+          "alpha": 31.4405,
+          "beta": 8.08794
+        },
+        "Fp2": {
+          "theta": 9.0839,
+          "alpha": 13.5477,
+          "beta": 5.53764
+        },
+        "F3": {
+          "theta": 19.6779,
+          "alpha": 24.4586,
+          "beta": 6.30167
+        },
+        "F4": {
+          "theta": 14.7944,
+          "alpha": 23.8182,
+          "beta": 7.8709
+        },
+        "F7": {
+          "theta": 7.83383,
+          "alpha": 9.4535,
+          "beta": 2.85937
+        },
+        "F8": {
+          "theta": 8.67104,
+          "alpha": 10.6292,
+          "beta": 4.3847
+        },
+        "Fz": {
+          "theta": 21.019,
+          "alpha": 24.5975,
+          "beta": 7.9509
+        },
+        "C3": {
+          "theta": 20.7776,
+          "alpha": 28.7514,
+          "beta": 7.63002
+        },
+        "C4": {
+          "theta": 15.7133,
+          "alpha": 36.3259,
+          "beta": 8.495
+        },
+        "Cz": {
+          "theta": 18.3056,
+          "alpha": 27.4512,
+          "beta": 6.36708
+        },
+        "P3": {
+          "theta": 20.0558,
+          "alpha": 50.416,
+          "beta": 14.1828
+        },
+        "P4": {
+          "theta": 20.1037,
+          "alpha": 95.9442,
+          "beta": 19.6149
+        },
+        "Pz": {
+          "theta": 32.9657,
+          "alpha": 77.7488,
+          "beta": 19.6255
+        },
+        "T3": {
+          "theta": 17.3342,
+          "alpha": 15.0525,
+          "beta": 6.15749
+        },
+        "T4": {
+          "theta": 9.78848,
+          "alpha": 27.1376,
+          "beta": 8.04921
+        },
+        "T5": {
+          "theta": 7.70291,
+          "alpha": 13.5665,
+          "beta": 7.98382
+        },
+        "T6": {
+          "theta": 10.913,
+          "alpha": 52.3947,
+          "beta": 11.3408
+        },
+        "O1": {
+          "theta": 17.077,
+          "alpha": 100.54,
+          "beta": 16.2364
+        },
+        "O2": {
+          "theta": 19.0177,
+          "alpha": 109.164,
+          "beta": 17.4063
+        }
+      },
+      "regions": {
+        "frontal": {
+          "theta": 14.859,
+          "alpha": 19.7065,
+          "beta": 6.14188
+        },
+        "parietal": {
+          "theta": 24.375,
+          "alpha": 74.703,
+          "beta": 17.8077
+        },
+        "temporal": {
+          "theta": 11.4346,
+          "alpha": 27.0378,
+          "beta": 8.38283
+        },
+        "occipital": {
+          "theta": 18.0473,
+          "alpha": 104.852,
+          "beta": 16.8214
+        }
+      },
+      "workload": 0.198908,
+      "engagement": 0.17424,
+      "artifact_flag": false,
+      "artifact_channels": []
+    },
+    {
+      "index": 1,
+      "start_s": 5,
+      "end_s": 15,
+      "condition": "rest",
+      "channels": {
+        "Fp1": {
+          "theta": 24.212,
+          "alpha": 28.1133,
+          "beta": 9.46566
+        },
+        "Fp2": {
+          "theta": 8.02644,
+          "alpha": 13.0029,
+          "beta": 5.51264
+        },
+        "F3": {
+          "theta": 21.0655,
+          "alpha": 28.6381,
+          "beta": 7.15317
+        },
+        "F4": {
+          "theta": 16.4901,
+          "alpha": 26.0938,
+          "beta": 8.21768
+        },
+        "F7": {
+          "theta": 8.00498,
+          "alpha": 9.90941,
+          "beta": 3.08748
+        },
+        "F8": {
+          "theta": 8.60071,
+          "alpha": 9.67678,
+          "beta": 4.48145
+        },
+        "Fz": {
+          "theta": 20.7743,
+          "alpha": 28.1153,
+          "beta": 8.30034
+        },
+        "C3": {
+          "theta": 21.6902,
+          "alpha": 31.3704,
+          "beta": 8.34412
+        },
+        "C4": {
+          "theta": 16.2734,
+          "alpha": 35.3796,
+          "beta": 7.51166
+        },
+        "Cz": {
+          "theta": 19.4177,
+          "alpha": 28.5887,
+          "beta": 6.93526
+        },
+        "P3": {
+          "theta": 18.1149,
+          "alpha": 32.16,
+          "beta": 13.2641
+        },
+        "P4": {
+          "theta": 20.2631,
+          "alpha": 57.2618,
+          "beta": 16.9687
+        },
+        "Pz": {
+          "theta": 30.7974,
+          "alpha": 45.1613,
+          "beta": 18.8684
+        },
+        "T3": {
+          "theta": 16.1641,
+          "alpha": 16.322,
+          "beta": 6.29631
+        },
+        "T4": {
+          "theta": 11.0161,
+          "alpha": 27.2884,
+          "beta": 7.09202
+        },
+        "T5": {
+          "theta": 6.46001,
+          "alpha": 12.756,
+          "beta": 7.18545
+        },
+        "T6": {
+          "theta": 10.326,
+          "alpha": 43.3976,
+          "beta": 9.22656
+        },
+        "O1": {
+          "theta": 16.2681,
+          "alpha": 41.4011,
+          "beta": 13.2203
+        },
+        "O2": {
+          "theta": 18.8371,
+          "alpha": 48.0417,
+          "beta": 13.893
+        }
+      },
+      "regions": {
+        "frontal": {
+          "theta": 15.3106,
+          "alpha": 20.5071,
+          "beta": 6.60263
+        },
+        "parietal": {
+          "theta": 23.0584,
+          "alpha": 44.8611,
+          "beta": 16.367
+        },
+        "temporal": {
+          "theta": 10.9916,
+          "alpha": 24.941,
+          "beta": 7.45009
+        },
+        "occipital": {
+          "theta": 17.5526,
+          "alpha": 44.7214,
+          "beta": 13.5566
+        }
+      },
+      "workload": 0.341289,
+      "engagement": 0.210627,
+      "artifact_flag": false,
+      "artifact_channels": []
+    },
+    {
+      "index": 2,
+      "start_s": 10,
+      "end_s": 20,
+      "condition": "rest",
+      "channels": {
+        "Fp1": {
+          "theta": 21.6831,
+          "alpha": 35.5242,
+          "beta": 9.85851
+        },
+        "Fp2": {
+          "theta": 6.19283,
+          "alpha": 18.4068,
+          "beta": 6.53918
+        },
+        "F3": {
+          "theta": 14.9945,
+          "alpha": 33.0635,
+          "beta": 8.48457
+        },
+        "F4": {
+          "theta": 12.85,
+          "alpha": 33.8558,
+          "beta": 8.63902
+        },
+        "F7": {
+          "theta": 5.67616,
+          "alpha": 11.522,
+          "beta": 3.23161
+        },
+        "F8": {
+          "theta": 6.63982,
+          "alpha": 12.3932,
+          "beta": 5.60403
+        },
+        "Fz": {
+          "theta": 14.759,
+          "alpha": 33.08,
+          "beta": 8.96472
+        },
+        "C3": {
+          "theta": 12.2776,
+          "alpha": 46.5577,
+          "beta": 8.81668
+        },
+        "C4": {
+          "theta": 10.4838,
+          "alpha": 57.5853,
+          "beta": 8.493
+        },
+        "Cz": {
+          "theta": 11.7038,
+          "alpha": 41.5977,
+          "beta": 7.57974
+        },
+        "P3": {
+          "theta": 10.9322,
+          "alpha": 85.6286,
+          "beta": 12.0785
+        },
+        "P4": {
+          "theta": 16.3558,
+          "alpha": 101.533,
+          "beta": 15.789
+        },
+        "Pz": {
+          "theta": 17.2183,
+          "alpha": 101.305,
+          "beta": 16.1117
+        },
+        "T3": {
+          "theta": 7.85088,
+          "alpha": 21.9391,
+          "beta": 5.79865
+        },
+        "T4": {
+          "theta": 10.4798,
+          "alpha": 33.6853,
+          "beta": 7.21905
+        },
+        "T5": {
+          "theta": 3.56887,
+          "alpha": 22.3314,
+          "beta": 6.54331
+        },
+        "T6": {
+          "theta": 12.8369,
+          "alpha": 60.8511,
+          "beta": 10.4762
+        },
+        "O1": {
+          "theta": 12.6646,
+          "alpha": 135.936,
+          "beta": 14.1207
+        },
+        "O2": {
+          "theta": 13.9606,
+          "alpha": 131.729,
+          "beta": 14.3896
+        }
+      },
+      "regions": {
+        "frontal": {
+          "theta": 11.8279,
+          "alpha": 25.4065,
+          "beta": 7.33166
+        },
+        "parietal": {
+          "theta": 14.8354,
+          "alpha": 96.1553,
+          "beta": 14.6597
+        },
+        "temporal": {
+          "theta": 8.68412,
+          "alpha": 34.7017,
+          "beta": 7.50931
+        },
+        "occipital": {
+          "theta": 13.3126,
+          "alpha": 133.832,
+          "beta": 14.2551
+        }
+      },
+      "workload": 0.123009,
+      "engagement": 0.144942,
+      "artifact_flag": false,
+      "artifact_channels": []
+    },
+    {
+      "index": 3,
+      "start_s": 15,
+      "end_s": 25,
+      "condition": "rest",
+      "channels": {
+        "Fp1": {
+          "theta": 18.6935,
+          "alpha": 39.4861,
+          "beta": 11.6251
+        },
+        "Fp2": {
+          "theta": 7.00862,
+          "alpha": 22.4449,
+          "beta": 8.30304
+        },
+        "F3": {
+          "theta": 11.597,
+          "alpha": 27.3038,
+          "beta": 8.16158
+        },
+        "F4": {
+          "theta": 16.2512,
+          "alpha": 33.9965,
+          "beta": 9.30568
+        },
+        "F7": {
+          "theta": 6.03158,
+          "alpha": 11.4657,
+          "beta": 4.08219
+        },
+        "F8": {
+          "theta": 7.76904,
+          "alpha": 16.6345,
+          "beta": 6.44034
+        },
+        "Fz": {
+          "theta": 16.807,
+          "alpha": 28.581,
+          "beta": 8.48948
+        },
+        "C3": {
+          "theta": 12.8254,
+          "alpha": 43.32,
+          "beta": 9.25514
+        },
+        "C4": {
+          "theta": 17.1472,
+          "alpha": 66.2032,
+          "beta": 10.5431
+        },
+        "Cz": {
+          "theta": 12.9289,
+          "alpha": 40.1959,
+          "beta": 7.61556
+        },
+        "P3": {
+          "theta": 12.0465,
+          "alpha": 156.009,
+          "beta": 15.6268
+        },
+        "P4": {
+          "theta": 19.3892,
+          "alpha": 222.135,
+          "beta": 19.9361
+        },
+        "Pz": {
+          "theta": 20.3015,
+          "alpha": 199.193,
+          "beta": 19.071
+        },
+        "T3": {
+          "theta": 7.04682,
+          "alpha": 20.9572,
+          "beta": 6.62364
+        },
+        "T4": {
+          "theta": 14.6492,
+          "alpha": 41.9919,
+          "beta": 9.06965
+        },
+        "T5": {
+          "theta": 4.05947,
+          "alpha": 34.0197,
+          "beta": 8.38875
+        },
+        "T6": {
+          "theta": 14.9442,
+          "alpha": 99.7732,
+          "beta": 13.8543
+        },
+        "O1": {
+          "theta": 14.5825,
+          "alpha": 291.067,
+          "beta": 19.3773
+        },
+        "O2": {
+          "theta": 15.5806,
+          "alpha": 293.742,
+          "beta": 20.2547
+        }
+      },
+      "regions": {
+        "frontal": {
+          "theta": 12.0226,
+          "alpha": 25.7018,
+          "beta": 8.0582
+        },
+        "parietal": {
+          "theta": 17.2457,
+          "alpha": 192.446,
+          "beta": 18.2113
+        },
+        "temporal": {
+          "theta": 10.1749,
+          "alpha": 49.1855,
+          "beta": 9.48408
+        },
+        "occipital": {
+          "theta": 15.0815,
+          "alpha": 292.405,
+          "beta": 19.816
+        }
+      },
+      "workload": 0.0624725,
+      "engagement": 0.108051,
+      "artifact_flag": false,
+      "artifact_channels": []
+    },
+    {
+      "index": 4,
+      "start_s": 20,
+      "end_s": 30,
+      "condition": "rest",
+      "channels": {
+        "Fp1": {
+          "theta": 17.113,
+          "alpha": 41.5594,
+          "beta": 11.3446
+        },
+        "Fp2": {
+          "theta": 6.68613,
+          "alpha": 22.0585,
+          "beta": 6.88263
+        },
+        "F3": {
+          "theta": 14.0425,
+          "alpha": 29.1782,
+          "beta": 7.45135
+        },
+        "F4": {
+          "theta": 18.8529,
+          "alpha": 27.1458,
+          "beta": 9.05621
+        },
+        "F7": {
+          "theta": 6.78572,
+          "alpha": 12.5287,
+          "beta": 3.65391
+        },
+        "F8": {
+          "theta": 6.62689,
+          "alpha": 18.2266,
+          "beta": 5.44612
+        },
+        "Fz": {
+          "theta": 19.6525,
+          "alpha": 30.5724,
+          "beta": 8.53765
+        },
+        "C3": {
+          "theta": 15.0334,
+          "alpha": 37.5258,
+          "beta": 9.71173
+        },
+        "C4": {
+          "theta": 18.5556,
+          "alpha": 40.5603,
+          "beta": 9.73982
+        },
+        "Cz": {
+          "theta": 14.6006,
+          "alpha": 32.1543,
+          "beta": 7.48662
+        },
+        "P3": {
+          "theta": 14.1672,
+          "alpha": 156.134,
+          "beta": 18.1043
+        },
+        "P4": {
+          "theta": 23.7678,
+          "alpha": 232.202,
+          "beta": 20.2721
+        },
+        "Pz": {
+          "theta": 25.3942,
+          "alpha": 209.022,
+          "beta": 19.0191
+        },
+        "T3": {
+          "theta": 8.71047,
+          "alpha": 20.8166,
+          "beta": 7.27499
+        },
+        "T4": {
+          "theta": 18.3763,
+          "alpha": 31.0359,
+          "beta": 8.60624
+        },
+        "T5": {
+          "theta": 4.34133,
+          "alpha": 32.7066,
+          "beta": 8.46689
+        },
+        "T6": {
+          "theta": 22.342,
+          "alpha": 105.707,
+          "beta": 12.963
+        },
+        "O1": {
+          "theta": 14.6519,
+          "alpha": 328.24,
+          "beta": 22.4726
+        },
+        "O2": {
+          "theta": 15.8617,
+          "alpha": 336.987,
+          "beta": 20.3163
+        }
+      },
+      "regions": {
+        "frontal": {
+          "theta": 12.8228,
+          "alpha": 25.8957,
+          "beta": 7.48178
+        },
+        "parietal": {
+          "theta": 21.1097,
+          "alpha": 199.119,
+          "beta": 19.1318
+        },
+        "temporal": {
+          "theta": 13.4425,
+          "alpha": 47.5665,
+          "beta": 9.32778
+        },
+        "occipital": {
+          "theta": 15.2568,
+          "alpha": 332.613,
+          "beta": 21.3944
+        }
+      },
+      "workload": 0.0643975,
+      "engagement": 0.101453,
+      "artifact_flag": false,
+      "artifact_channels": []
+    },
+    {
+      "index": 5,
+      "start_s": 25,
+      "end_s": 35,
+      "condition": "rest",
+      "channels": {
+        "Fp1": {
+          "theta": 19.573,
+          "alpha": 31.0931,
+          "beta": 9.03279
+        },
+        "Fp2": {
+          "theta": 6.83906,
+          "alpha": 15.2294,
+          "beta": 6.55668
+        },
+        "F3": {
+          "theta": 16.9428,
+          "alpha": 25.4531,
+          "beta": 6.67359
+        },
+        "F4": {
+          "theta": 15.0072,
+          "alpha": 23.5445,
+          "beta": 9.05125
+        },
+        "F7": {
+          "theta": 6.17902,
+          "alpha": 12.224,
+          "beta": 3.49882
+        },
+        "F8": {
+          "theta": 6.27291,
+          "alpha": 14.1497,
+          "beta": 5.51241
+        },
+        "Fz": {
+          "theta": 22.0281,
+          "alpha": 27.1185,
+          "beta": 8.50737
+        },
+        "C3": {
+          "theta": 15.4774,
+          "alpha": 27.2939,
+          "beta": 8.61508
+        },
+        "C4": {
+          "theta": 13.2839,
+          "alpha": 32.7807,
+          "beta": 8.63024
+        },
+        "Cz": {
+          "theta": 13.585,
+          "alpha": 24.9049,
+          "beta": 6.81558
+        },
+        "P3": {
+          "theta": 15.3586,
+          "alpha": 99.7325,
+          "beta": 14.4751
+        },
+        "P4": {
+          "theta": 19.8619,
+          "alpha": 172.003,
+          "beta": 15.7709
+        },
+        "Pz": {
+          "theta": 28.0768,
+          "alpha": 143.923,
+          "beta": 15.5967
+        },
+        "T3": {
+          "theta": 10.0397,
+          "alpha": 15.2233,
+          "beta": 5.96894
+        },
+        "T4": {
+          "theta": 12.3333,
+          "alpha": 29.7224,
+          "beta": 8.1858
+        },
+        "T5": {
+          "theta": 4.52874,
+          "alpha": 20.7981,
+          "beta": 7.07087
+        },
+        "T6": {
+          "theta": 22.1377,
+          "alpha": 75.1708,
+          "beta": 10.2765
+        },
+        "O1": {
+          "theta": 17.7396,
+          "alpha": 279.862,
+          "beta": 18.8511
+        },
+        "O2": {
+          "theta": 17.3367,
+          "alpha": 313.835,
+          "beta": 17.2695
+        }
+      },
+      "regions": {
+        "frontal": {
+          "theta": 13.2632,
+          "alpha": 21.2589,
+          "beta": 6.97613
+        },
+        "parietal": {
+          "theta": 21.0991,
+          "alpha": 138.553,
+          "beta": 15.2809
+        },
+        "temporal": {
+          "theta": 12.2599,
+          "alpha": 35.2286,
+          "beta": 7.87553
+        },
+        "occipital": {
+          "theta": 17.5382,
+          "alpha": 296.848,
+          "beta": 18.0603
+        }
+      },
+      "workload": 0.0957265,
+      "engagement": 0.105434,
+      "artifact_flag": false,
+      "artifact_channels": []
+    },
+    {
+      "index": 6,
+      "start_s": 30,
+      "end_s": 40,
+      "condition": "rest",
+      "channels": {
+        "Fp1": {
+          "theta": 20.8485,
+          "alpha": 28.3172,
+          "beta": 9.4573
+        },
+        "Fp2": {
+          "theta": 7.10528,
+          "alpha": 14.7103,
+          "beta": 7.20019
+        },
+        "F3": {
+          "theta": 22.2871,
+          "alpha": 20.5373,
+          "beta": 8.65248
+        },
+        "F4": {
+          "theta": 13.5033,
+          "alpha": 25.0182,
+          "beta": 9.25047
+        },
+        "F7": {
+          "theta": 6.17395,
+          "alpha": 10.9985,
+          "beta": 4.01428
+        },
+        "F8": {
+          "theta": 7.55649,
+          "alpha": 14.5033,
+          "beta": 6.10585
+        },
+        "Fz": {
+          "theta": 17.786,
+          "alpha": 25.7956,
+          "beta": 8.72555
+        },
+        "C3": {
+          "theta": 14.2683,
+          "alpha": 23.7389,
+          "beta": 8.59745
+        },
+        "C4": {
+          "theta": 12.8082,
+          "alpha": 30.7715,
+          "beta": 8.39846
+        },
+        "Cz": {
+          "theta": 12.8407,
+          "alpha": 21.2427,
+          "beta": 6.93359
+        },
+        "P3": {
+          "theta": 14.3641,
+          "alpha": 76.0082,
+          "beta": 13.5881
+        },
+        "P4": {
+          "theta": 17.6787,
+          "alpha": 117.361,
+          "beta": 15.7442
+        },
+        "Pz": {
+          "theta": 18.2865,
+          "alpha": 95.5566,
+          "beta": 15.9066
+        },
+        "T3": {
+          "theta": 10.7834,
+          "alpha": 13.7598,
+          "beta": 5.74565
+        },
+        "T4": {
+          "theta": 9.6262,
+          "alpha": 27.7943,
+          "beta": 8.56528
+        },
+        "T5": {
+          "theta": 5.69225,
+          "alpha": 19.4213,
+          "beta": 6.89804
+        },
+        "T6": {
+          "theta": 20.4119,
+          "alpha": 61.6863,
+          "beta": 10.8632
+        },
+        "O1": {
+          "theta": 15.986,
+          "alpha": 224.815,
+          "beta": 18.0991
+        },
+        "O2": {
+          "theta": 14.1801,
+          "alpha": 238.418,
+          "beta": 16.7287
+        }
+      },
+      "regions": {
+        "frontal": {
+          "theta": 13.6087,
+          "alpha": 19.9829,
+          "beta": 7.62945
+        },
+        "parietal": {
+          "theta": 16.7764,
+          "alpha": 96.3084,
+          "beta": 15.0796
+        },
+        "temporal": {
+          "theta": 11.6284,
+          "alpha": 30.6654,
+          "beta": 8.01803
+        },
+        "occipital": {
+          "theta": 15.0831,
+          "alpha": 231.617,
+          "beta": 17.4139
+        }
+      },
+      "workload": 0.141303,
+      "engagement": 0.133831,
+      "artifact_flag": false,
+      "artifact_channels": []
+    },
+    {
+      "index": 7,
+      "start_s": 35,
+      "end_s": 45,
+      "condition": "rest",
+      "channels": {
+        "Fp1": {
+          "theta": 24.9897,
+          "alpha": 36.3844,
+          "beta": 12.3425
+        },
+        "Fp2": {
+          "theta": 7.97476,
+          "alpha": 21.894,
+          "beta": 6.97048
+        },
+        "F3": {
+          "theta": 25.4643,
+          "alpha": 28.3251,
+          "beta": 10.4249
+        },
+        "F4": {
+          "theta": 18.5445,
+          "alpha": 32.8308,
+          "beta": 9.46813
+        },
+        "F7": {
+          "theta": 7.6221,
+          "alpha": 12.1037,
+          "beta": 4.60174
+        },
+        "F8": {
+          "theta": 8.78994,
+          "alpha": 20.2397,
+          "beta": 5.83354
+        },
+        "Fz": {
+          "theta": 19.0313,
+          "alpha": 33.6028,
+          "beta": 9.7033
+        },
+        "C3": {
+          "theta": 16.8371,
+          "alpha": 28.2864,
+          "beta": 10.2458
+        },
+        "C4": {
+          "theta": 14.5627,
+          "alpha": 42.7456,
+          "beta": 8.76627
+        },
+        "Cz": {
+          "theta": 15.4957,
+          "alpha": 25.4979,
+          "beta": 8.0964
+        },
+        "P3": {
+          "theta": 14.3722,
+          "alpha": 71.6323,
+          "beta": 14.0681
+        },
+        "P4": {
+          "theta": 14.8836,
+          "alpha": 127.249,
+          "beta": 15.7615
+        },
+        "Pz": {
+          "theta": 17.1552,
+          "alpha": 90.4806,
+          "beta": 15.7696
+        },
+        "T3": {
+          "theta": 12.489,
+          "alpha": 17.3675,
+          "beta": 7.09675
+        },
+        "T4": {
+          "theta": 15.292,
+          "alpha": 49.9254,
+          "beta": 8.55701
+        },
+        "T5": {
+          "theta": 5.79503,
+          "alpha": 17.7895,
+          "beta": 7.24491
+        },
+        "T6": {
+          "theta": 15.3213,
+          "alpha": 83.0584,
+          "beta": 12.5213
+        },
+        "O1": {
+          "theta": 11.4094,
+          "alpha": 203.057,
+          "beta": 15.5925
+        },
+        "O2": {
+          "theta": 9.97366,
+          "alpha": 224.113,
+          "beta": 15.0205
+        }
+      },
+      "regions": {
+        "frontal": {
+          "theta": 16.0595,
+          "alpha": 26.4829,
+          "beta": 8.4778
+        },
+        "parietal": {
+          "theta": 15.4704,
+          "alpha": 96.4539,
+          "beta": 15.1997
+        },
+        "temporal": {
+          "theta": 12.2243,
+          "alpha": 42.0352,
+          "beta": 8.85499
+        },
+        "occipital": {
+          "theta": 10.6915,
+          "alpha": 213.585,
+          "beta": 15.3065
+        }
+      },
+      "workload": 0.166499,
+      "engagement": 0.131605,
+      "artifact_flag": false,
+      "artifact_channels": []
+    },
+    {
+      "index": 8,
+      "start_s": 40,
+      "end_s": 50,
+      "condition": "rest",
+      "channels": {
+        "Fp1": {
+          "theta": 24.6831,
+          "alpha": 36.9703,
+          "beta": 12.1135
+        },
+        "Fp2": {
+          "theta": 7.54794,
+          "alpha": 21.5851,
+          "beta": 6.32948
+        },
+        "F3": {
+          "theta": 19.6946,
+          "alpha": 35.0862,
+          "beta": 8.68731
+        },
+        "F4": {
+          "theta": 16.9495,
+          "alpha": 29.2557,
+          "beta": 8.27328
+        },
+        "F7": {
+          "theta": 7.55555,
+          "alpha": 15.6241,
+          "beta": 4.2825
+        },
+        "F8": {
+          "theta": 9.0512,
+          "alpha": 20.5188,
+          "beta": 5.31446
+        },
+        "Fz": {
+          "theta": 18.3866,
+          "alpha": 33.3284,
+          "beta": 8.31867
+        },
+        "C3": {
+          "theta": 17.6556,
+          "alpha": 45.3049,
+          "beta": 8.94196
+        },
+        "C4": {
+          "theta": 15.9397,
+          "alpha": 49.2023,
+          "beta": 7.63964
+        },
+        "Cz": {
+          "theta": 16.0199,
+          "alpha": 35.847,
+          "beta": 7.0376
+        },
+        "P3": {
+          "theta": 15.2424,
+          "alpha": 89.1634,
+          "beta": 12.2722
+        },
+        "P4": {
+          "theta": 20.4968,
+          "alpha": 151.89,
+          "beta": 14.9672
+        },
+        "Pz": {
+          "theta": 25.1349,
+          "alpha": 121.006,
+          "beta": 13.9091
+        },
+        "T3": {
+          "theta": 10.2723,
+          "alpha": 24.4339,
+          "beta": 6.13754
+        },
+        "T4": {
+          "theta": 14.4412,
+          "alpha": 38.5172,
+          "beta": 7.52269
+        },
+        "T5": {
+          "theta": 5.17318,
+          "alpha": 20.4591,
+          "beta": 6.29262
+        },
+        "T6": {
+          "theta": 16.5845,
+          "alpha": 51.1884,
+          "beta": 10.8435
+        },
+        "O1": {
+          "theta": 12.1604,
+          "alpha": 197.336,
+          "beta": 16.7356
+        },
+        "O2": {
+          "theta": 12.3823,
+          "alpha": 229.969,
+          "beta": 18.1811
+        }
+      },
+      "regions": {
+        "frontal": {
+          "theta": 14.8384,
+          "alpha": 27.4813,
+          "beta": 7.61702
+        },
+        "parietal": {
+          "theta": 20.2913,
+          "alpha": 120.687,
+          "beta": 13.7162
+        },
+        "temporal": {
+          "theta": 11.6178,
+          "alpha": 33.6496,
+          "beta": 7.69909
+        },
+        "occipital": {
+          "theta": 12.2713,
+          "alpha": 213.653,
+          "beta": 17.4584
+        }
+      },
+      "workload": 0.12295,
+      "engagement": 0.118469,
+      "artifact_flag": false,
+      "artifact_channels": []
+    },
+    {
+      "index": 9,
+      "start_s": 45,
+      "end_s": 55,
+      "condition": "rest",
+      "channels": {
+        "Fp1": {
+          "theta": 20.8532,
+          "alpha": 27.3335,
+          "beta": 11.1136
+        },
+        "Fp2": {
+          "theta": 5.06918,
+          "alpha": 16.726,
+          "beta": 5.82746
+        },
+        "F3": {
+          "theta": 16.1558,
+          "alpha": 29.2372,
+          "beta": 8.16286
+        },
+        "F4": {
+          "theta": 12.0387,
+          "alpha": 26.1714,
+          "beta": 7.54299
+        },
+        "F7": {
+          "theta": 7.12141,
+          "alpha": 13.2021,
+          "beta": 3.82433
+        },
+        "F8": {
+          "theta": 6.48562,
+          "alpha": 13.6585,
+          "beta": 4.51382
+        },
+        "Fz": {
+          "theta": 14.5705,
+          "alpha": 26.3534,
+          "beta": 7.75758
+        },
+        "C3": {
+          "theta": 16.458,
+          "alpha": 47.3233,
+          "beta": 7.24241
+        },
+        "C4": {
+          "theta": 11.9833,
+          "alpha": 47.7737,
+          "beta": 7.54611
+        },
+        "Cz": {
+          "theta": 14.5285,
+          "alpha": 34.2831,
+          "beta": 6.26714
+        },
+        "P3": {
+          "theta": 10.7022,
+          "alpha": 82.1639,
+          "beta": 10.131
+        },
+        "P4": {
+          "theta": 15.3783,
+          "alpha": 154.715,
+          "beta": 13.5936
+        },
+        "Pz": {
+          "theta": 21.6679,
+          "alpha": 109.028,
+          "beta": 11.883
+        },
+        "T3": {
+          "theta": 11.7768,
+          "alpha": 28.545,
+          "beta": 5.31407
+        },
+        "T4": {
+          "theta": 8.52484,
+          "alpha": 28.4929,
+          "beta": 6.15961
+        },
+        "T5": {
+          "theta": 4.05077,
+          "alpha": 17.8113,
+          "beta": 6.05248
+        },
+        "T6": {
+          "theta": 10.98,
+          "alpha": 51.0736,
+          "beta": 9.43067
+        },
+        "O1": {
+          "theta": 8.09459,
+          "alpha": 152.051,
+          "beta": 14.0044
+        },
+        "O2": {
+          "theta": 9.87242,
+          "alpha": 192.163,
+          "beta": 14.1931
+        }
+      },
+      "regions": {
+        "frontal": {
+          "theta": 11.7564,
+          "alpha": 21.8117,
+          "beta": 6.96323
+        },
+        "parietal": {
+          "theta": 15.9161,
+          "alpha": 115.302,
+          "beta": 11.8692
+        },
+        "temporal": {
+          "theta": 8.8331,
+          "alpha": 31.4807,
+          "beta": 6.73921
+        },
+        "occipital": {
+          "theta": 8.9835,
+          "alpha": 172.107,
+          "beta": 14.0988
+        }
+      },
+      "workload": 0.101961,
+      "engagement": 0.121091,
+      "artifact_flag": false,
+      "artifact_channels": []
+    },
+    {
+      "index": 10,
+      "start_s": 50,
+      "end_s": 60,
+      "condition": "rest",
+      "channels": {
+        "Fp1": {
+          "theta": 16.5464,
+          "alpha": 26.1143,
+          "beta": 9.61392
+        },
+        "Fp2": {
+          "theta": 4.68744,
+          "alpha": 14.5582,
+          "beta": 5.22988
+        },
+        "F3": {
+          "theta": 10.687,
+          "alpha": 18.9247,
+          "beta": 7.06922
+        },
+        "F4": {
+          "theta": 8.42081,
+          "alpha": 17.2048,
+          "beta": 6.5053
+        },
+        "F7": {
+          "theta": 4.83026,
+          "alpha": 8.65927,
+          "beta": 3.05148
+        },
+        "F8": {
+          "theta": 4.87382,
+          "alpha": 9.94033,
+          "beta": 3.98121
+        },
+        "Fz": {
+          "theta": 11.4146,
+          "alpha": 18.0748,
+          "beta": 6.29907
+        },
+        "C3": {
+          "theta": 12.6597,
+          "alpha": 27.986,
+          "beta": 7.83321
+        },
+        "C4": {
+          "theta": 9.93178,
+          "alpha": 30.4146,
+          "beta": 7.10085
+        },
+        "Cz": {
+          "theta": 11.5546,
+          "alpha": 21.7367,
+          "beta": 6.38848
+        },
+        "P3": {
+          "theta": 10.6603,
+          "alpha": 54.2914,
+          "beta": 11.4971
+        },
+        "P4": {
+          "theta": 12.7333,
+          "alpha": 115.537,
+          "beta": 12.0654
+        },
+        "Pz": {
+          "theta": 18.286,
+          "alpha": 72.2351,
+          "beta": 11.886
+        },
+        "T3": {
+          "theta": 9.34294,
+          "alpha": 18.194,
+          "beta": 6.10529
+        },
+        "T4": {
+          "theta": 6.77592,
+          "alpha": 20.3331,
+          "beta": 5.6729
+        },
+        "T5": {
+          "theta": 2.96766,
+          "alpha": 11.2411,
+          "beta": 5.76632
+        },
+        "T6": {
+          "theta": 8.27952,
+          "alpha": 66.398,
+          "beta": 9.31239
+        },
+        "O1": {
+          "theta": 8.9224,
+          "alpha": 114.727,
+          "beta": 11.187
+        },
+        "O2": {
+          "theta": 11.0464,
+          "alpha": 154.281,
+          "beta": 10.5327
+        }
+      },
+      "regions": {
+        "frontal": {
+          "theta": 8.78004,
+          "alpha": 16.2109,
+          "beta": 5.9643
+        },
+        "parietal": {
+          "theta": 13.8932,
+          "alpha": 80.6879,
+          "beta": 11.8162
+        },
+        "temporal": {
+          "theta": 6.84151,
+          "alpha": 29.0415,
+          "beta": 6.71422
+        },
+        "occipital": {
+          "theta": 9.98439,
+          "alpha": 134.504,
+          "beta": 10.8599
+        }
+      },
+      "workload": 0.108815,
+      "engagement": 0.141132,
+      "artifact_flag": false,
+      "artifact_channels": []
+    },
+    {
+      "index": 11,
+      "start_s": 55,
+      "end_s": 65,
+      "condition": "transition",
+      "channels": {
+        "Fp1": {
+          "theta": 10.6457,
+          "alpha": 20.0225,
+          "beta": 7.85609
+        },
+        "Fp2": {
+          "theta": 6.0745,
+          "alpha": 10.591,
+          "beta": 5.93118
+        },
+        "F3": {
+          "theta": 9.1261,
+          "alpha": 13.9592,
+          "beta": 6.27925
+        },
+        "F4": {
+          "theta": 9.41551,
+          "alpha": 12.8954,
+          "beta": 7.01067
+        },
+        "F7": {
+          "theta": 7.69293,
+          "alpha": 8.5941,
+          "beta": 4.12104
+        },
+        "F8": {
+          "theta": 5.1124,
+          "alpha": 7.89013,
+          "beta": 3.57955
+        },
+        "Fz": {
+          "theta": 10.4383,
+          "alpha": 14.1483,
+          "beta": 7.03353
+        },
+        "C3": {
+          "theta": 10.0216,
+          "alpha": 15.5282,
+          "beta": 7.63991
+        },
+        "C4": {
+          "theta": 9.46752,
+          "alpha": 24.7595,
+          "beta": 7.4659
+        },
+        "Cz": {
+          "theta": 10.5041,
+          "alpha": 15.0274,
+          "beta": 6.89771
+        },
+        "P3": {
+          "theta": 10.2352,
+          "alpha": 25.5306,
+          "beta": 9.41295
+        },
+        "P4": {
+          "theta": 11.4042,
+          "alpha": 73.0202,
+          "beta": 11.6721
+        },
+        "Pz": {
+          "theta": 20.3395,
+          "alpha": 41.005,
+          "beta": 11.2764
+        },
+        "T3": {
+          "theta": 5.47493,
+          "alpha": 7.96627,
+          "beta": 4.52278
+        },
+        "T4": {
+          "theta": 6.89869,
+          "alpha": 17.6269,
+          "beta": 6.62743
+        },
+        "T5": {
+          "theta": 5.23494,
+          "alpha": 6.37339,
+          "beta": 4.85273
+        },
+        "T6": {
+          "theta": 4.98828,
+          "alpha": 43.1084,
+          "beta": 9.30972
+        },
+        "O1": {
+          "theta": 7.44829,
+          "alpha": 50.0747,
+          "beta": 8.61835
+        },
+        "O2": {
+          "theta": 9.24644,
+          "alpha": 83.411,
+          "beta": 9.78762
+        }
+      },
+      "regions": {
+        "frontal": {
+          "theta": 8.35793,
+          "alpha": 12.5858,
+          "beta": 5.97304
+        },
+        "parietal": {
+          "theta": 13.993,
+          "alpha": 46.5186,
+          "beta": 10.7872
+        },
+        "temporal": {
+          "theta": 5.64921,
+          "alpha": 18.7687,
+          "beta": 6.32816
+        },
+        "occipital": {
+          "theta": 8.34737,
+          "alpha": 66.7428,
+          "beta": 9.20298
+        }
+      },
+      "workload": 0.179669,
+      "engagement": 0.204675,
+      "artifact_flag": false,
+      "artifact_channels": []
+    },
+    {
+      "index": 12,
+      "start_s": 60,
+      "end_s": 70,
+      "condition": "task",
+      "channels": {
+        "Fp1": {
+          "theta": 18.0517,
+          "alpha": 15.9528,
+          "beta": 12.1435
+        },
+        "Fp2": {
+          "theta": 15.3962,
+          "alpha": 13.9988,
+          "beta": 14.6878
+        },
+        "F3": {
+          "theta": 17.0103,
+          "alpha": 20.8801,
+          "beta": 7.82717
+        },
+        "F4": {
+          "theta": 16.1379,
+          "alpha": 22.3647,
+          "beta": 10.0155
+        },
+        "F7": {
+          "theta": 13.5443,
+          "alpha": 10.0941,
+          "beta": 6.41113
+        },
+        "F8": {
+          "theta": 7.14347,
+          "alpha": 10.3423,
+          "beta": 4.11868
+        },
+        "Fz": {
+          "theta": 17.384,
+          "alpha": 22.1081,
+          "beta": 8.76454
+        },
+        "C3": {
+          "theta": 14.7716,
+          "alpha": 23.1471,
+          "beta": 8.92137
+        },
+        "C4": {
+          "theta": 15.4555,
+          "alpha": 37.3082,
+          "beta": 11.0111
+        },
+        "Cz": {
+          "theta": 16.9878,
+          "alpha": 25.3534,
+          "beta": 9.13304
+        },
+        "P3": {
+          "theta": 10.8014,
+          "alpha": 38.9605,
+          "beta": 10.9013
+        },
+        "P4": {
+          "theta": 10.1967,
+          "alpha": 104.065,
+          "beta": 14.7845
+        },
+        "Pz": {
+          "theta": 19.6362,
+          "alpha": 66.0974,
+          "beta": 13.2062
+        },
+        "T3": {
+          "theta": 9.55077,
+          "alpha": 8.93916,
+          "beta": 5.16638
+        },
+        "T4": {
+          "theta": 10.4267,
+          "alpha": 21.2217,
+          "beta": 8.74397
+        },
+        "T5": {
+          "theta": 9.17224,
+          "alpha": 8.53693,
+          "beta": 6.68779
+        },
+        "T6": {
+          "theta": 6.54167,
+          "alpha": 48.8813,
+          "beta": 11.6733
+        },
+        "O1": {
+          "theta": 6.85588,
+          "alpha": 153.917,
+          "beta": 13.3213
+        },
+        "O2": {
+          "theta": 7.52289,
+          "alpha": 183.73,
+          "beta": 13.2335
+        }
+      },
+      "regions": {
+        "frontal": {
+          "theta": 14.9526,
+          "alpha": 16.5344,
+          "beta": 9.13833
+        },
+        "parietal": {
+          "theta": 13.5448,
+          "alpha": 69.7076,
+          "beta": 12.964
+        },
+        "temporal": {
+          "theta": 8.92285,
+          "alpha": 21.8948,
+          "beta": 8.06787
+        },
+        "occipital": {
+          "theta": 7.18939,
+          "alpha": 168.823,
+          "beta": 13.2774
+        }
+      },
+      "workload": 0.214504,
+      "engagement": 0.171013,
+      "artifact_flag": false,
+      "artifact_channels": []
+    },
+    {
+      "index": 13,
+      "start_s": 65,
+      "end_s": 75,
+      "condition": "task",
+      "channels": {
+        "Fp1": {
+          "theta": 19.0369,
+          "alpha": 17.0113,
+          "beta": 9.52045
+        },
+        "Fp2": {
+          "theta": 17.0273,
+          "alpha": 14.2091,
+          "beta": 7.123
+        },
+        "F3": {
+          "theta": 20.5191,
+          "alpha": 22.2478,
+          "beta": 7.72148
+        },
+        "F4": {
+          "theta": 20.8851,
+          "alpha": 24.7771,
+          "beta": 8.78327
+        },
+        "F7": {
+          "theta": 13.1108,
+          "alpha": 11.2919,
+          "beta": 6.64732
+        },
+        "F8": {
+          "theta": 8.20214,
+          "alpha": 12.5999,
+          "beta": 4.21379
+        },
+        "Fz": {
+          "theta": 24.3119,
+          "alpha": 24.9052,
+          "beta": 9.09521
+        },
+        "C3": {
+          "theta": 15.5313,
+          "alpha": 24.8082,
+          "beta": 9.11011
+        },
+        "C4": {
+          "theta": 18.065,
+          "alpha": 37.6427,
+          "beta": 11.6567
+        },
+        "Cz": {
+          "theta": 20.4551,
+          "alpha": 27.4113,
+          "beta": 9.419
+        },
+        "P3": {
+          "theta": 10.3382,
+          "alpha": 57.3092,
+          "beta": 11.5644
+        },
+        "P4": {
+          "theta": 13.7286,
+          "alpha": 136.891,
+          "beta": 16.9814
+        },
+        "Pz": {
+          "theta": 17.1341,
+          "alpha": 97.357,
+          "beta": 14.4743
+        },
+        "T3": {
+          "theta": 10.6414,
+          "alpha": 10.5339,
+          "beta": 6.20703
+        },
+        "T4": {
+          "theta": 11.4955,
+          "alpha": 22.2297,
+          "beta": 9.10212
+        },
+        "T5": {
+          "theta": 9.50351,
+          "alpha": 10.3813,
+          "beta": 6.77317
+        },
+        "T6": {
+          "theta": 9.23421,
+          "alpha": 58.2284,
+          "beta": 11.8685
+        },
+        "O1": {
+          "theta": 7.28012,
+          "alpha": 202.49,
+          "beta": 12.8173
+        },
+        "O2": {
+          "theta": 8.294,
+          "alpha": 238.435,
+          "beta": 13.0363
+        }
+      },
+      "regions": {
+        "frontal": {
+          "theta": 17.5848,
+          "alpha": 18.1489,
+          "beta": 7.58636
+        },
+        "parietal": {
+          "theta": 13.7336,
+          "alpha": 97.1858,
+          "beta": 14.34
+        },
+        "temporal": {
+          "theta": 10.2187,
+          "alpha": 25.3433,
+          "beta": 8.4877
+        },
+        "occipital": {
+          "theta": 7.78706,
+          "alpha": 220.463,
+          "beta": 12.9268
+        }
+      },
+      "workload": 0.18094,
+      "engagement": 0.13196,
+      "artifact_flag": false,
+      "artifact_channels": []
+    },
+    {
+      "index": 14,
+      "start_s": 70,
+      "end_s": 80,
+      "condition": "task",
+      "channels": {
+        "Fp1": {
+          "theta": 22.2409,
+          "alpha": 20.577,
+          "beta": 10.57
+        },
+        "Fp2": {
+          "theta": 17.6525,
+          "alpha": 16.7355,
+          "beta": 7.84055
+        },
+        "F3": {
+          "theta": 18.8088,
+          "alpha": 28.0265,
+          "beta": 8.86756
+        },
+        "F4": {
+          "theta": 19.437,
+          "alpha": 23.0012,
+          "beta": 9.65319
+        },
+        "F7": {
+          "theta": 14.7199,
+          "alpha": 15.4843,
+          "beta": 6.52175
+        },
+        "F8": {
+          "theta": 8.59378,
+          "alpha": 12.5335,
+          "beta": 4.53745
+        },
+        "Fz": {
+          "theta": 22.8498,
+          "alpha": 27.9478,
+          "beta": 10.39
+        },
+        "C3": {
+          "theta": 14.0933,
+          "alpha": 27.9351,
+          "beta": 9.83107
+        },
+        "C4": {
+          "theta": 17.2722,
+          "alpha": 26.6132,
+          "beta": 10.2198
+        },
+        "Cz": {
+          "theta": 19.0147,
+          "alpha": 27.1258,
+          "beta": 10.0722
+        },
+        "P3": {
+          "theta": 11.6607,
+          "alpha": 54.5632,
+          "beta": 11.1661
+        },
+        "P4": {
+          "theta": 18.8722,
+          "alpha": 99.2895,
+          "beta": 14.0504
+        },
+        "Pz": {
+          "theta": 16.9629,
+          "alpha": 73.6325,
+          "beta": 14.0281
+        },
+        "T3": {
+          "theta": 10.4968,
+          "alpha": 17.8889,
+          "beta": 6.96437
+        },
+        "T4": {
+          "theta": 12.2275,
+          "alpha": 16.9365,
+          "beta": 8.34291
+        },
+        "T5": {
+          "theta": 8.82859,
+          "alpha": 15.1305,
+          "beta": 7.0101
+        },
+        "T6": {
+          "theta": 11.6834,
+          "alpha": 43.8131,
+          "beta": 9.86296
+        },
+        "O1": {
+          "theta": 10.6004,
+          "alpha": 163.939,
+          "beta": 11.8367
+        },
+        "O2": {
+          "theta": 9.37138,
+          "alpha": 207.722,
+          "beta": 12.1753
+        }
+      },
+      "regions": {
+        "frontal": {
+          "theta": 17.7575,
+          "alpha": 20.6151,
+          "beta": 8.34007
+        },
+        "parietal": {
+          "theta": 15.832,
+          "alpha": 75.8284,
+          "beta": 13.0815
+        },
+        "temporal": {
+          "theta": 10.8091,
+          "alpha": 23.4422,
+          "beta": 8.04509
+        },
+        "occipital": {
+          "theta": 9.98589,
+          "alpha": 185.83,
+          "beta": 12.006
+        }
+      },
+      "workload": 0.234181,
+      "engagement": 0.143456,
+      "artifact_flag": false,
+      "artifact_channels": []
+    },
+    {
+      "index": 15,
+      "start_s": 75,
+      "end_s": 85,
+      "condition": "task",
+      "channels": {
+        "Fp1": {
+          "theta": 25.6553,
+          "alpha": 25.9576,
+          "beta": 11.0276
+        },
+        "Fp2": {
+          "theta": 15.5138,
+          "alpha": 21.9713,
+          "beta": 8.60372
+        },
+        "F3": {
+          "theta": 14.6266,
+          "alpha": 35.2678,
+          "beta": 9.56658
+        },
+        "F4": {
+          "theta": 16.9441,
+          "alpha": 34.6801,
+          "beta": 11.2759
+        },
+        "F7": {
+          "theta": 12.9118,
+          "alpha": 19.3784,
+          "beta": 6.6096
+        },
+        "F8": {
+          "theta": 7.38548,
+          "alpha": 16.8125,
+          "beta": 5.24086
+        },
+        "Fz": {
+          "theta": 18.4994,
+          "alpha": 38.6914,
+          "beta": 11.3059
+        },
+        "C3": {
+          "theta": 12.8263,
+          "alpha": 40.2754,
+          "beta": 11.0411
+        },
+        "C4": {
+          "theta": 13.9566,
+          "alpha": 41.6277,
+          "beta": 12.6098
+        },
+        "Cz": {
+          "theta": 13.7084,
+          "alpha": 41.7113,
+          "beta": 12.0428
+        },
+        "P3": {
+          "theta": 14.984,
+          "alpha": 82.2643,
+          "beta": 13.6881
+        },
+        "P4": {
+          "theta": 19.0357,
+          "alpha": 199.253,
+          "beta": 18.2284
+        },
+        "Pz": {
+          "theta": 18.0533,
+          "alpha": 127.865,
+          "beta": 16.5744
+        },
+        "T3": {
+          "theta": 10.3653,
+          "alpha": 25.7225,
+          "beta": 7.21335
+        },
+        "T4": {
+          "theta": 10.3811,
+          "alpha": 23.9162,
+          "beta": 9.09257
+        },
+        "T5": {
+          "theta": 9.3786,
+          "alpha": 21.1846,
+          "beta": 7.71684
+        },
+        "T6": {
+          "theta": 12.2473,
+          "alpha": 67.8043,
+          "beta": 12.2451
+        },
+        "O1": {
+          "theta": 14.3955,
+          "alpha": 234.134,
+          "beta": 18.9971
+        },
+        "O2": {
+          "theta": 12.5766,
+          "alpha": 327.594,
+          "beta": 18.985
+        }
+      },
+      "regions": {
+        "frontal": {
+          "theta": 15.9338,
+          "alpha": 27.537,
+          "beta": 9.09003
+        },
+        "parietal": {
+          "theta": 17.3577,
+          "alpha": 136.461,
+          "beta": 16.1636
+        },
+        "temporal": {
+          "theta": 10.5931,
+          "alpha": 34.6569,
+          "beta": 9.06697
+        },
+        "occipital": {
+          "theta": 13.4861,
+          "alpha": 280.864,
+          "beta": 18.991
+        }
+      },
+      "workload": 0.116764,
+      "engagement": 0.121379,
+      "artifact_flag": false,
+      "artifact_channels": []
+    },
+    {
+      "index": 16,
+      "start_s": 80,
+      "end_s": 90,
+      "condition": "task",
+      "channels": {
+        "Fp1": {
+          "theta": 26.3129,
+          "alpha": 14.9455,
+          "beta": 9.63311
+        },
+        "Fp2": {
+          "theta": 21.7155,
+          "alpha": 14.815,
+          "beta": 8.0026
+        },
+        "F3": {
+          "theta": 15.1111,
+          "alpha": 23.413,
+          "beta": 7.08936
+        },
+        "F4": {
+          "theta": 16.0526,
+          "alpha": 27.073,
+          "beta": 8.8473
+        },
+        "F7": {
+          "theta": 12.9448,
+          "alpha": 13.3892,
+          "beta": 5.53564
+        },
+        "F8": {
+          "theta": 8.7959,
+          "alpha": 11.8438,
+          "beta": 4.47062
+        },
+        "Fz": {
+          "theta": 20.9169,
+          "alpha": 27.4244,
+          "beta": 8.76773
+        },
+        "C3": {
+          "theta": 13.3436,
+          "alpha": 29.7108,
+          "beta": 8.7561
+        },
+        "C4": {
+          "theta": 10.3716,
+          "alpha": 38.6818,
+          "beta": 9.89911
+        },
+        "Cz": {
+          "theta": 14.5645,
+          "alpha": 32.9858,
+          "beta": 9.65305
+        },
+        "P3": {
+          "theta": 14.6357,
+          "alpha": 59.1688,
+          "beta": 11.8342
+        },
+        "P4": {
+          "theta": 13.1119,
+          "alpha": 173.913,
+          "beta": 19.3471
+        },
+        "Pz": {
+          "theta": 16.7269,
+          "alpha": 104.824,
+          "beta": 13.54
+        },
+        "T3": {
+          "theta": 12.1408,
+          "alpha": 17.1412,
+          "beta": 5.27941
+        },
+        "T4": {
+          "theta": 7.2505,
+          "alpha": 22.1069,
+          "beta": 7.78369
+        },
+        "T5": {
+          "theta": 10.6816,
+          "alpha": 16.2283,
+          "beta": 6.73309
+        },
+        "T6": {
+          "theta": 9.07969,
+          "alpha": 61.4744,
+          "beta": 10.6145
+        },
+        "O1": {
+          "theta": 11.7429,
+          "alpha": 169.761,
+          "beta": 14.9445
+        },
+        "O2": {
+          "theta": 11.5188,
+          "alpha": 247.192,
+          "beta": 15.4215
+        }
+      },
+      "regions": {
+        "frontal": {
+          "theta": 17.4071,
+          "alpha": 18.9863,
+          "beta": 7.47805
+        },
+        "parietal": {
+          "theta": 14.8249,
+          "alpha": 112.635,
+          "beta": 14.9071
+        },
+        "temporal": {
+          "theta": 9.78815,
+          "alpha": 29.2377,
+          "beta": 7.60268
+        },
+        "occipital": {
+          "theta": 11.6308,
+          "alpha": 208.476,
+          "beta": 15.183
+        }
+      },
+      "workload": 0.154544,
+      "engagement": 0.12797,
+      "artifact_flag": false,
+      "artifact_channels": []
+    },
+    {
+      "index": 17,
+      "start_s": 85,
+      "end_s": 95,
+      "condition": "task",
+      "channels": {
+        "Fp1": {
+          "theta": 22.4727,
+          "alpha": 10.6856,
+          "beta": 8.89224
+        },
+        "Fp2": {
+          "theta": 18.038,
+          "alpha": 11.0355,
+          "beta": 6.28319
+        },
+        "F3": {
+          "theta": 12.4466,
+          "alpha": 14.7632,
+          "beta": 7.06779
+        },
+        "F4": {
+          "theta": 12.0373,
+          "alpha": 15.7213,
+          "beta": 8.29589
+        },
+        "F7": {
+          "theta": 11.8767,
+          "alpha": 11.0775,
+          "beta": 5.79086
+        },
+        "F8": {
+          "theta": 7.73368,
+          "alpha": 8.2275,
+          "beta": 3.9273
+        },
+        "Fz": {
+          "theta": 15.5448,
+          "alpha": 15.5054,
+          "beta": 7.93123
+        },
+        "C3": {
+          "theta": 10.0778,
+          "alpha": 18.062,
+          "beta": 8.0993
+        },
+        "C4": {
+          "theta": 8.72236,
+          "alpha": 24.527,
+          "beta": 9.10776
+        },
+        "Cz": {
+          "theta": 13.8378,
+          "alpha": 18.7448,
+          "beta": 8.61603
+        },
+        "P3": {
+          "theta": 9.34054,
+          "alpha": 25.8524,
+          "beta": 9.50512
+        },
+        "P4": {
+          "theta": 9.90865,
+          "alpha": 62.202,
+          "beta": 13.7269
+        },
+        "Pz": {
+          "theta": 15.0866,
+          "alpha": 42.6646,
+          "beta": 11.5223
+        },
+        "T3": {
+          "theta": 10.2698,
+          "alpha": 10.4454,
+          "beta": 5.01897
+        },
+        "T4": {
+          "theta": 6.73519,
+          "alpha": 18.9909,
+          "beta": 7.5258
+        },
+        "T5": {
+          "theta": 8.47546,
+          "alpha": 8.85111,
+          "beta": 6.37226
+        },
+        "T6": {
+          "theta": 7.87357,
+          "alpha": 32.4378,
+          "beta": 8.90635
+        },
+        "O1": {
+          "theta": 8.36344,
+          "alpha": 73.7779,
+          "beta": 9.15232
+        },
+        "O2": {
+          "theta": 8.25539,
+          "alpha": 96.4677,
+          "beta": 9.29223
+        }
+      },
+      "regions": {
+        "frontal": {
+          "theta": 14.3071,
+          "alpha": 12.4309,
+          "beta": 6.88407
+        },
+        "parietal": {
+          "theta": 11.4452,
+          "alpha": 43.573,
+          "beta": 11.5848
+        },
+        "temporal": {
+          "theta": 8.33851,
+          "alpha": 17.6813,
+          "beta": 6.95584
+        },
+        "occipital": {
+          "theta": 8.30942,
+          "alpha": 85.1228,
+          "beta": 9.22227
+        }
+      },
+      "workload": 0.328348,
+      "engagement": 0.200899,
+      "artifact_flag": false,
+      "artifact_channels": []
+    },
+    {
+      "index": 18,
+      "start_s": 90,
+      "end_s": 100,
+      "condition": "task",
+      "channels": {
+        "Fp1": {
+          "theta": 22.3399,
+          "alpha": 16.0433,
+          "beta": 8.87036
+        },
+        "Fp2": {
+          "theta": 17.2651,
+          "alpha": 15.2965,
+          "beta": 7.1201
+        },
+        "F3": {
+          "theta": 13.5061,
+          "alpha": 20.5233,
+          "beta": 8.24267
+        },
+        "F4": {
+          "theta": 14.4939,
+          "alpha": 23.1156,
+          "beta": 9.36933
+        },
+        "F7": {
+          "theta": 15.6991,
+          "alpha": 13.0536,
+          "beta": 7.4353
+        },
+        "F8": {
+          "theta": 8.22911,
+          "alpha": 10.5954,
+          "beta": 4.61708
+        },
+        "Fz": {
+          "theta": 16.3099,
+          "alpha": 22.7647,
+          "beta": 9.01764
+        },
+        "C3": {
+          "theta": 11.1684,
+          "alpha": 22.9461,
+          "beta": 8.47514
+        },
+        "C4": {
+          "theta": 10.1836,
+          "alpha": 32.6003,
+          "beta": 10.8759
+        },
+        "Cz": {
+          "theta": 14.9,
+          "alpha": 25.0574,
+          "beta": 9.57408
+        },
+        "P3": {
+          "theta": 8.3384,
+          "alpha": 55.9684,
+          "beta": 9.59889
+        },
+        "P4": {
+          "theta": 12.1126,
+          "alpha": 129.387,
+          "beta": 14.7583
+        },
+        "Pz": {
+          "theta": 13.1725,
+          "alpha": 87.1601,
+          "beta": 13.4631
+        },
+        "T3": {
+          "theta": 8.26757,
+          "alpha": 13.2296,
+          "beta": 5.5188
+        },
+        "T4": {
+          "theta": 9.24852,
+          "alpha": 23.9099,
+          "beta": 9.38772
+        },
+        "T5": {
+          "theta": 8.15218,
+          "alpha": 12.8117,
+          "beta": 5.81422
+        },
+        "T6": {
+          "theta": 8.73259,
+          "alpha": 60.5329,
+          "beta": 11.2284
+        },
+        "O1": {
+          "theta": 8.72109,
+          "alpha": 186.371,
+          "beta": 10.5667
+        },
+        "O2": {
+          "theta": 8.78935,
+          "alpha": 213.553,
+          "beta": 11.3955
+        }
+      },
+      "regions": {
+        "frontal": {
+          "theta": 15.4062,
+          "alpha": 17.3418,
+          "beta": 7.81035
+        },
+        "parietal": {
+          "theta": 11.2078,
+          "alpha": 90.8385,
+          "beta": 12.6067
+        },
+        "temporal": {
+          "theta": 8.60021,
+          "alpha": 27.621,
+          "beta": 7.98729
+        },
+        "occipital": {
+          "theta": 8.75522,
+          "alpha": 199.962,
+          "beta": 10.9811
+        }
+      },
+      "workload": 0.1696,
+      "engagement": 0.133374,
+      "artifact_flag": false,
+      "artifact_channels": []
+    },
+    {
+      "index": 19,
+      "start_s": 95,
+      "end_s": 105,
+      "condition": "task",
+      "channels": {
+        "Fp1": {
+          "theta": 16.9334,
+          "alpha": 11.8107,
+          "beta": 8.95559
+        },
+        "Fp2": {
+          "theta": 19.9874,
+          "alpha": 14.0502,
+          "beta": 7.45663
+        },
+        "F3": {
+          "theta": 19.9078,
+          "alpha": 19.4613,
+          "beta": 8.20386
+        },
+        "F4": {
+          "theta": 16.5403,
+          "alpha": 23.0487,
+          "beta": 9.81272
+        },
+        "F7": {
+          "theta": 18.9785,
+          "alpha": 9.13199,
+          "beta": 6.50904
+        },
+        "F8": {
+          "theta": 9.40522,
+          "alpha": 10.2625,
+          "beta": 4.34045
+        },
+        "Fz": {
+          "theta": 22.2916,
+          "alpha": 23.1834,
+          "beta": 9.5872
+        },
+        "C3": {
+          "theta": 15.796,
+          "alpha": 19.5281,
+          "beta": 7.30509
+        },
+        "C4": {
+          "theta": 13.4221,
+          "alpha": 25.7606,
+          "beta": 10.1599
+        },
+        "Cz": {
+          "theta": 20.2739,
+          "alpha": 22.8688,
+          "beta": 8.51227
+        },
+        "P3": {
+          "theta": 9.55987,
+          "alpha": 39.7902,
+          "beta": 8.15835
+        },
+        "P4": {
+          "theta": 13.0897,
+          "alpha": 87.024,
+          "beta": 13.1373
+        },
+        "Pz": {
+          "theta": 16.1081,
+          "alpha": 59.1001,
+          "beta": 10.6603
+        },
+        "T3": {
+          "theta": 9.07034,
+          "alpha": 11.1283,
+          "beta": 5.04691
+        },
+        "T4": {
+          "theta": 9.97122,
+          "alpha": 20.6159,
+          "beta": 9.06027
+        },
+        "T5": {
+          "theta": 10.1474,
+          "alpha": 13.1287,
+          "beta": 5.7028
+        },
+        "T6": {
+          "theta": 7.00432,
+          "alpha": 57.5843,
+          "beta": 11.5538
+        },
+        "O1": {
+          "theta": 7.68702,
+          "alpha": 139.689,
+          "beta": 9.24241
+        },
+        "O2": {
+          "theta": 7.81871,
+          "alpha": 179.372,
+          "beta": 9.88904
+        }
+      },
+      "regions": {
+        "frontal": {
+          "theta": 17.7206,
+          "alpha": 15.8498,
+          "beta": 7.83793
+        },
+        "parietal": {
+          "theta": 12.9192,
+          "alpha": 61.9714,
+          "beta": 10.652
+        },
+        "temporal": {
+          "theta": 9.04833,
+          "alpha": 25.6143,
+          "beta": 7.84094
+        },
+        "occipital": {
+          "theta": 7.75286,
+          "alpha": 159.53,
+          "beta": 9.56573
+        }
+      },
+      "workload": 0.285948,
+      "engagement": 0.147196,
+      "artifact_flag": false,
+      "artifact_channels": []
+    },
+    {
+      "index": 20,
+      "start_s": 100,
+      "end_s": 110,
+      "condition": "task",
+      "channels": {
+        "Fp1": {
+          "theta": 21.2535,
+          "alpha": 16.0652,
+          "beta": 10.4831
+        },
+        "Fp2": {
+          "theta": 21.925,
+          "alpha": 16.9423,
+          "beta": 7.26045
+        },
+        "F3": {
+          "theta": 26.445,
+          "alpha": 22.9996,
+          "beta": 7.6387
+        },
+        "F4": {
+          "theta": 19.3857,
+          "alpha": 26.642,
+          "beta": 8.91066
+        },
+        "F7": {
+          "theta": 21.6849,
+          "alpha": 12.1673,
+          "beta": 6.66399
+        },
+        "F8": {
+          "theta": 10.6813,
+          "alpha": 11.1795,
+          "beta": 4.04585
+        },
+        "Fz": {
+          "theta": 26.0975,
+          "alpha": 25.9956,
+          "beta": 9.43955
+        },
+        "C3": {
+          "theta": 19.161,
+          "alpha": 22.689,
+          "beta": 8.25004
+        },
+        "C4": {
+          "theta": 16.0652,
+          "alpha": 31.2659,
+          "beta": 9.61237
+        },
+        "Cz": {
+          "theta": 22.7542,
+          "alpha": 25.9507,
+          "beta": 8.70729
+        },
+        "P3": {
+          "theta": 12.5614,
+          "alpha": 36.7291,
+          "beta": 10.12
+        },
+        "P4": {
+          "theta": 17.8647,
+          "alpha": 113.231,
+          "beta": 13.8293
+        },
+        "Pz": {
+          "theta": 21.3192,
+          "alpha": 61.4891,
+          "beta": 10.4636
+        },
+        "T3": {
+          "theta": 11.4594,
+          "alpha": 13.2617,
+          "beta": 5.76174
+        },
+        "T4": {
+          "theta": 11.5257,
+          "alpha": 24.0468,
+          "beta": 7.79245
+        },
+        "T5": {
+          "theta": 8.8551,
+          "alpha": 9.89413,
+          "beta": 6.47768
+        },
+        "T6": {
+          "theta": 13.9801,
+          "alpha": 71.8207,
+          "beta": 11.657
+        },
+        "O1": {
+          "theta": 10.1712,
+          "alpha": 114.653,
+          "beta": 10.0082
+        },
+        "O2": {
+          "theta": 10.4792,
+          "alpha": 183.677,
+          "beta": 9.65373
+        }
+      },
+      "regions": {
+        "frontal": {
+          "theta": 21.0676,
+          "alpha": 18.8559,
+          "beta": 7.77747
+        },
+        "parietal": {
+          "theta": 17.2484,
+          "alpha": 70.483,
+          "beta": 11.4709
+        },
+        "temporal": {
+          "theta": 11.4551,
+          "alpha": 29.7558,
+          "beta": 7.92222
+        },
+        "occipital": {
+          "theta": 10.3252,
+          "alpha": 149.165,
+          "beta": 9.83097
+        }
+      },
+      "workload": 0.298903,
+      "engagement": 0.136589,
+      "artifact_flag": false,
+      "artifact_channels": []
+    },
+    {
+      "index": 21,
+      "start_s": 105,
+      "end_s": 115,
+      "condition": "task",
+      "channels": {
+        "Fp1": {
+          "theta": 26.9313,
+          "alpha": 18.4461,
+          "beta": 10.0019
+        },
+        "Fp2": {
+          "theta": 20.2208,
+          "alpha": 16.9063,
+          "beta": 7.41257
+        },
+        "F3": {
+          "theta": 26.7141,
+          "alpha": 25.4346,
+          "beta": 7.46268
+        },
+        "F4": {
+          "theta": 19.3866,
+          "alpha": 28.894,
+          "beta": 9.90928
+        },
+        "F7": {
+          "theta": 18.7598,
+          "alpha": 13.4861,
+          "beta": 7.37177
+        },
+        "F8": {
+          "theta": 9.04574,
+          "alpha": 11.0031,
+          "beta": 4.81352
+        },
+        "Fz": {
+          "theta": 23.499,
+          "alpha": 26.1814,
+          "beta": 10.8581
+        },
+        "C3": {
+          "theta": 22.8113,
+          "alpha": 28.8108,
+          "beta": 9.34735
+        },
+        "C4": {
+          "theta": 18.3617,
+          "alpha": 38.7735,
+          "beta": 11.2865
+        },
+        "Cz": {
+          "theta": 22.1748,
+          "alpha": 30.0598,
+          "beta": 10.7886
+        },
+        "P3": {
+          "theta": 15.5016,
+          "alpha": 59.1926,
+          "beta": 10.9879
+        },
+        "P4": {
+          "theta": 20.0244,
+          "alpha": 104.666,
+          "beta": 16.4516
+        },
+        "Pz": {
+          "theta": 23.4886,
+          "alpha": 64.7095,
+          "beta": 12.2382
+        },
+        "T3": {
+          "theta": 13.6643,
+          "alpha": 17.3543,
+          "beta": 5.50449
+        },
+        "T4": {
+          "theta": 14.4367,
+          "alpha": 27.5401,
+          "beta": 8.25054
+        },
+        "T5": {
+          "theta": 9.22299,
+          "alpha": 15.8576,
+          "beta": 6.10078
+        },
+        "T6": {
+          "theta": 16.8099,
+          "alpha": 74.373,
+          "beta": 10.1681
+        },
+        "O1": {
+          "theta": 11.2693,
+          "alpha": 166.527,
+          "beta": 11.5229
+        },
+        "O2": {
+          "theta": 11.1279,
+          "alpha": 176.489,
+          "beta": 11.7566
+        }
+      },
+      "regions": {
+        "frontal": {
+          "theta": 20.6511,
+          "alpha": 20.0502,
+          "beta": 8.2614
+        },
+        "parietal": {
+          "theta": 19.6716,
+          "alpha": 76.1894,
+          "beta": 13.2259
+        },
+        "temporal": {
+          "theta": 13.5335,
+          "alpha": 33.7813,
+          "beta": 7.50599
+        },
+        "occipital": {
+          "theta": 11.1986,
+          "alpha": 171.508,
+          "beta": 11.6397
+        }
+      },
+      "workload": 0.271049,
+      "engagement": 0.133797,
+      "artifact_flag": false,
+      "artifact_channels": []
+    },
+    {
+      "index": 22,
+      "start_s": 110,
+      "end_s": 120,
+      "condition": "task",
+      "channels": {
+        "Fp1": {
+          "theta": 23.8606,
+          "alpha": 16.5718,
+          "beta": 9.08137
+        },
+        "Fp2": {
+          "theta": 19.714,
+          "alpha": 16.3781,
+          "beta": 7.20472
+        },
+        "F3": {
+          "theta": 20.6385,
+          "alpha": 23.8679,
+          "beta": 7.33624
+        },
+        "F4": {
+          "theta": 18.4809,
+          "alpha": 25.043,
+          "beta": 10.6852
+        },
+        "F7": {
+          "theta": 14.7423,
+          "alpha": 12.8746,
+          "beta": 5.67514
+        },
+        "F8": {
+          "theta": 8.40073,
+          "alpha": 9.62637,
+          "beta": 4.48418
+        },
+        "Fz": {
+          "theta": 22.4294,
+          "alpha": 24.5209,
+          "beta": 10.122
+        },
+        "C3": {
+          "theta": 17.8083,
+          "alpha": 28.4529,
+          "beta": 9.08332
+        },
+        "C4": {
+          "theta": 17.6745,
+          "alpha": 36.1865,
+          "beta": 11.9139
+        },
+        "Cz": {
+          "theta": 18.764,
+          "alpha": 30.4872,
+          "beta": 10.9877
+        },
+        "P3": {
+          "theta": 13.615,
+          "alpha": 68.2415,
+          "beta": 10.5053
+        },
+        "P4": {
+          "theta": 17.009,
+          "alpha": 97.1564,
+          "beta": 18.2476
+        },
+        "Pz": {
+          "theta": 19.0947,
+          "alpha": 76.288,
+          "beta": 12.7578
+        },
+        "T3": {
+          "theta": 12.8757,
+          "alpha": 15.9387,
+          "beta": 4.7627
+        },
+        "T4": {
+          "theta": 11.8823,
+          "alpha": 21.2867,
+          "beta": 8.49624
+        },
+        "T5": {
+          "theta": 12.4163,
+          "alpha": 19.9769,
+          "beta": 5.99965
+        },
+        "T6": {
+          "theta": 10.8648,
+          "alpha": 61.7549,
+          "beta": 11.5768
+        },
+        "O1": {
+          "theta": 13.8161,
+          "alpha": 182.377,
+          "beta": 13.5456
+        },
+        "O2": {
+          "theta": 10.7894,
+          "alpha": 167.118,
+          "beta": 14.215
+        }
+      },
+      "regions": {
+        "frontal": {
+          "theta": 18.3238,
+          "alpha": 18.4118,
+          "beta": 7.79841
+        },
+        "parietal": {
+          "theta": 16.5729,
+          "alpha": 80.5619,
+          "beta": 13.8369
+        },
+        "temporal": {
+          "theta": 12.0098,
+          "alpha": 29.7393,
+          "beta": 7.70885
+        },
+        "occipital": {
+          "theta": 12.3028,
+          "alpha": 174.748,
+          "beta": 13.8803
+        }
+      },
+      "workload": 0.22745,
+      "engagement": 0.141968,
+      "artifact_flag": false,
+      "artifact_channels": []
+    }
+  ]
+}

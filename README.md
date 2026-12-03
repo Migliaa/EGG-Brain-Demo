@@ -4,8 +4,8 @@ A portfolio demo that turns an EEG session into a chaptered visual story about m
 attention, from rest to mental arithmetic. Every number comes from deterministic Python; a language
 model only narrates the detected events, and automated evals check the narrative against them.
 
-Status: project bootstrap, no application code yet. Milestones are in
-[`specs/roadmap.md`](specs/roadmap.md).
+Status: M1, the signal core, builds the three demo sessions in
+[`data/samples/`](data/samples/README.md). Milestones are in [`specs/roadmap.md`](specs/roadmap.md).
 
 ## Pipeline
 
@@ -32,7 +32,7 @@ and simplifications are in [`specs/mission.md`](specs/mission.md).
 ```
 python -m venv .venv
 .venv/Scripts/activate        # Windows; on Linux and macOS: source .venv/bin/activate
-pip install pytest ruff mypy
+pip install -e . pytest ruff mypy
 ruff check . && ruff format --check . && mypy && pytest -x -q
 ```
 

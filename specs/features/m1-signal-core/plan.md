@@ -70,7 +70,7 @@ No code in M1 opens a network connection: the user downloads the files into `dat
 src/schemas.py                 Metrics, SignalPreview and their parts (Pydantic v2, extra="forbid")
 src/signal_core/ingest.py      load_recording(path) -> Recording      19 channels, canonical order, µV
 src/signal_core/filtering.py   filter_recording(rec) -> Recording
-src/signal_core/session.py     build_session(rest, task) -> Session   raw and filtered, 500 and 50 Hz
+src/signal_core/session.py     build_session(subject_id, rest, task) -> Session   raw/filtered, 500/50 Hz
 src/signal_core/metrics.py     compute_metrics(session) -> Metrics
 src/signal_core/artifacts.py   flag_window(samples_uv) -> list of channel names
 src/signal_core/export.py      write_artifacts(metrics, preview, out_dir)

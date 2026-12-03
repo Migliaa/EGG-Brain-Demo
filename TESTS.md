@@ -106,6 +106,28 @@ All these tests use throwaway repositories.
 - `test_map_names_every_test` — no test missing, none stale, none defined twice
 - `test_map_check_reads_first_capture_group` — the patterns of the check can be changed
 
+### P7 — A PhysioNet `.edf` pair loads into the same filtered 120 s session every time, with 10–20 channel names normalized and each window flagged for artifacts by a fixed rule
+
+- `test_loader_normalizes_channel_names_into_canonical_order` — any case and file order, extra channels dropped
+- `test_session_joins_last_minute_of_rest_with_first_minute_of_task` — marked samples show both segments
+- `test_loader_rejects_unusable_recordings` — missing or double channel, wrong rate, short segment *(edge)*
+- `test_filter_keeps_alpha_and_removes_drift_and_line_noise` — 10 Hz kept, 0.2 Hz and 50 Hz removed
+- `test_artifact_window_is_flagged_with_its_channels` — above 150 µV peak-to-peak, not at it *(edge)*
+
+### P8 — The session is exported as schema-validated `metrics.json` and `signal_preview.json`, or not at all
+
+- `test_metrics_cover_the_session_in_23_windows` — window starts and conditions
+- `test_band_power_matches_known_sinusoids` — each sinusoid lands in its band with its power
+- `test_band_edge_frequency_belongs_to_the_upper_band` — a sinusoid at 8 Hz counts as alpha *(edge)*
+- `test_regional_ratios_ignore_central_channels` — hand-computed regions, workload and engagement
+- `test_preview_holds_fz_and_pz_at_50_hz` — four traces, no aliasing, drift only in raw
+- `test_invalid_values_write_no_artifacts` — a flat channel leaves no file *(edge)*
+- `test_committed_samples_match_the_schemas` — the three demo sessions in `data/samples/`
+
+### P9 — The same input produces byte-for-byte the same JSON artifacts
+
+- `test_separate_runs_write_identical_bytes` — other process, hash seed and input folder
+
 ## Not covered
 
 - The Git guardrail reads command text and stops mistakes, not evasion: Git run by a script file or
@@ -123,3 +145,12 @@ All these tests use throwaway repositories.
   spec files exist, not that anyone approved them.
 - Hooks are exercised through their command-line interface and a fake virtualenv; the Claude Code
   runtime that calls them is not part of the suite.
+- Byte identity holds per platform and installed versions; `scipy` is not pinned.
+- Tests use synthetic recordings; the committed samples are validated against the schemas, not
+  recomputed. A channel stuck at a constant value other than zero is not recognized as flat.
+
+## Mutation check
+
+2026-12-03 · uncommitted M1 code on top of `88b91b0` · `artifacts.py`, `metrics.py`, `session.py`,
+`ingest.py`, `schemas.py` · 15 mutations, 13 caught. The 2 survivors, both band edges in
+`metrics.py`, led to `test_band_edge_frequency_belongs_to_the_upper_band`, which catches them.
