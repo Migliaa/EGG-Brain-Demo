@@ -35,6 +35,22 @@ Each stage reads the files of the previous one and nothing else from it.
 | `story.json` | M3 | chapters with evidence references |
 | `eval_report.json` | M4 | grounding and faithfulness verdicts |
 
+### `events.json`
+
+| Block | Content |
+|---|---|
+| `session` | subject, duration, boundary, window and step, SHA-256 of the source `metrics.json` |
+| `detection` | log scale, thresholds, minimum window counts, variance floor |
+| `quality` | `ok`, `low_quality` or `insufficient_baseline`, with clean and flagged window counts |
+| `baseline_stats` | clean rest windows used; mean, standard deviation and status of each log series |
+| `windows` | the 23 windows with workload, engagement and regional Z-scores, null where unusable |
+| `events` | `event_id`, type, metric, interval, evidence windows, peak value, signed threshold, primary region, confidence |
+
+An event cites only clean windows that have a score for its metric. For a `state_transition`,
+`peak_value` is the mean Z after the boundary minus the mean Z before it, and the sign of
+`threshold_used` names the threshold crossed, which on a return to baseline differs from the
+direction of the shift.
+
 ## Target layout
 
 ```

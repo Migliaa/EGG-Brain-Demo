@@ -131,6 +131,32 @@ All these tests use throwaway repositories.
 
 - `test_separate_runs_write_identical_bytes` — other process, hash seed and input folder
 
+### P10 — Every Z-score is measured against the subject's own clean rest windows, and a baseline that cannot support it yields a stated status instead of a number
+
+- `test_baseline_uses_only_clean_rest_windows` — flagged, transition and task windows do not move the statistics
+- `test_scores_are_log_z_scores_and_null_on_flagged_windows` — workload, engagement and regions, on the log scale
+- `test_too_few_clean_rest_windows_yield_no_scores` — 3 clean rest windows against 4 *(edge)*
+- `test_series_without_variance_is_degenerate` — a constant series has no score, the others keep theirs *(edge)*
+- `test_session_with_many_flagged_windows_is_low_quality` — 7 clean windows in rest or task against 8 *(edge)*
+
+### P11 — Events come only from sustained clean windows crossing a fixed threshold, so an artifact is never promoted to an event
+
+- `test_consecutive_windows_beyond_threshold_form_one_event` — one window is not enough, Z exactly 2 counts *(edge)*
+- `test_engagement_drop_is_detected` — a sustained fall
+- `test_flagged_windows_never_support_an_event` — an excursion in flagged windows, and a run split by one *(edge)*
+- `test_state_transition_needs_two_clean_windows_on_each_side` — step, return, session ends, flagged or noisy pairs *(edge)*
+- `test_primary_region_follows_the_largest_move` — each workload region wins in turn, ties, downward moves
+- `test_confidence_follows_quality_and_strength` — the three levels at their boundaries *(edge)*
+- `test_events_are_numbered_in_time_order` — start, then type, then metric
+- `test_schema_refuses_events_on_unusable_windows` — flagged, unscored or missing windows, no baseline *(edge)*
+- `test_invalid_metrics_write_no_events` — a broken or missing `metrics.json` keeps the previous file *(edge)*
+- `test_failed_publication_keeps_the_previous_events` — a rename that fails leaves nothing staged *(edge)*
+
+### P12 — The committed `events.json` of the three demo sessions is byte for byte what the detector produces from their committed `metrics.json`
+
+- `test_committed_events_are_reproduced_from_committed_metrics` — two processes with other hash seeds
+- `test_demo_sessions_show_their_declared_behaviour` — a clear rise, no event, and a low-quality session
+
 ## Not covered
 
 - The Git guardrail reads command text and stops mistakes, not evasion: Git run by a script file or
@@ -154,9 +180,21 @@ All these tests use throwaway repositories.
 - Tests use synthetic recordings; the committed samples are validated against the schemas, not
   recomputed. A channel stuck at a constant value other than zero is not recognized as flat.
 
+- No demo session has an engagement drop, so that event is exercised by synthetic values only.
+- A baseline of few overlapping windows (4 in `Subject01`) gives a weak standard deviation that can
+  inflate Z; `low_quality` lowers confidence but does not correct it.
+- Baseline windows are also eligible for events, which makes events during rest less likely than on
+  independent data.
+- The threshold of 2 and the minimum of 2 windows are conventions; `Subject05` stays below them by a
+  narrow margin (two isolated windows at 2.08 and 2.01).
+
 ## Mutation check
 
 2026-12-03 · M1 code with the fixes from the PR review, uncommitted on top of `d8947fa` ·
 `artifacts.py`, `metrics.py`, `session.py`, `ingest.py`, `export.py`, `schemas.py` · 22 mutations,
 22 caught. A first run of 15 had left both band edges in `metrics.py` uncovered, which led to
 `test_band_edge_frequency_belongs_to_the_upper_band`.
+
+2026-12-03 · M2 code, uncommitted on top of `7508c19` · `event_detector/baseline.py`, `detect.py`,
+`report.py` · 20 mutations, 20 caught. A first run had left the rename in `report.py` uncovered,
+which led to `test_failed_publication_keeps_the_previous_events`.

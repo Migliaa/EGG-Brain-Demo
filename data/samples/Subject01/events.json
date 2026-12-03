@@ -1,0 +1,975 @@
+{
+  "schema_version": 1,
+  "session": {
+    "subject_id": "Subject01",
+    "duration_s": 120,
+    "boundary_s": 60,
+    "window_s": 10,
+    "step_s": 5,
+    "metrics_sha256": "cf174b73f4f726b54c2dad7c4948866a2c12c8cc18ec405942146623d79b73f5"
+  },
+  "detection": {
+    "scale": "ln",
+    "z_threshold": 2.0,
+    "min_consecutive_windows": 2,
+    "transition_windows": 2,
+    "min_baseline_windows": 4,
+    "min_clean_windows": 8,
+    "std_floor": 1e-6
+  },
+  "quality": {
+    "status": "low_quality",
+    "clean_rest_windows": 4,
+    "rest_windows": 11,
+    "clean_task_windows": 4,
+    "task_windows": 11,
+    "flagged_windows": 14
+  },
+  "baseline_stats": {
+    "window_indices": [
+      2,
+      5,
+      6,
+      7
+    ],
+    "workload": {
+      "mean": -0.842281,
+      "std": 0.24697,
+      "status": "ok"
+    },
+    "engagement": {
+      "mean": -0.768283,
+      "std": 0.238369,
+      "status": "ok"
+    },
+    "regions": {
+      "frontal": {
+        "theta": {
+          "mean": 2.51713,
+          "std": 0.205463,
+          "status": "ok"
+        },
+        "alpha": {
+          "mean": 2.60366,
+          "std": 0.283726,
+          "status": "ok"
+        },
+        "beta": {
+          "mean": 2.59523,
+          "std": 0.055922,
+          "status": "ok"
+        },
+        "engagement": {
+          "mean": -0.661408,
+          "std": 0.263961,
+          "status": "ok"
+        }
+      },
+      "parietal": {
+        "theta": {
+          "mean": 2.88471,
+          "std": 0.2203,
+          "status": "ok"
+        },
+        "alpha": {
+          "mean": 3.35941,
+          "std": 0.401967,
+          "status": "ok"
+        },
+        "beta": {
+          "mean": 2.8802,
+          "std": 0.0467006,
+          "status": "ok"
+        },
+        "engagement": {
+          "mean": -0.971589,
+          "std": 0.294161,
+          "status": "ok"
+        }
+      },
+      "temporal": {
+        "theta": {
+          "mean": 2.01478,
+          "std": 0.242946,
+          "status": "ok"
+        },
+        "alpha": {
+          "mean": 2.4522,
+          "std": 0.264894,
+          "status": "ok"
+        },
+        "beta": {
+          "mean": 2.43983,
+          "std": 0.0672052,
+          "status": "ok"
+        },
+        "engagement": {
+          "mean": -0.515902,
+          "std": 0.180027,
+          "status": "ok"
+        }
+      },
+      "occipital": {
+        "theta": {
+          "mean": 2.42899,
+          "std": 0.209762,
+          "status": "ok"
+        },
+        "alpha": {
+          "mean": 3.84319,
+          "std": 0.338369,
+          "status": "ok"
+        },
+        "beta": {
+          "mean": 3.15039,
+          "std": 0.0951452,
+          "status": "ok"
+        },
+        "engagement": {
+          "mean": -0.915821,
+          "std": 0.20187,
+          "status": "ok"
+        }
+      }
+    }
+  },
+  "windows": [
+    {
+      "index": 0,
+      "start_s": 0,
+      "end_s": 10,
+      "condition": "rest",
+      "artifact_flag": true,
+      "workload_z": null,
+      "engagement_z": null,
+      "regions": {
+        "frontal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "parietal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "temporal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "occipital": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        }
+      }
+    },
+    {
+      "index": 1,
+      "start_s": 5,
+      "end_s": 15,
+      "condition": "rest",
+      "artifact_flag": true,
+      "workload_z": null,
+      "engagement_z": null,
+      "regions": {
+        "frontal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "parietal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "temporal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "occipital": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        }
+      }
+    },
+    {
+      "index": 2,
+      "start_s": 10,
+      "end_s": 20,
+      "condition": "rest",
+      "artifact_flag": false,
+      "workload_z": 0.335,
+      "engagement_z": 1.211,
+      "regions": {
+        "frontal": {
+          "theta_z": -1.386,
+          "alpha_z": -0.933,
+          "beta_z": 0.775,
+          "engagement_z": 1.211
+        },
+        "parietal": {
+          "theta_z": -1.398,
+          "alpha_z": -0.914,
+          "beta_z": 0.448,
+          "engagement_z": 1.271
+        },
+        "temporal": {
+          "theta_z": -1.376,
+          "alpha_z": -0.986,
+          "beta_z": -0.763,
+          "engagement_z": 1.352
+        },
+        "occipital": {
+          "theta_z": -1.169,
+          "alpha_z": -0.686,
+          "beta_z": -0.89,
+          "engagement_z": 0.77
+        }
+      }
+    },
+    {
+      "index": 3,
+      "start_s": 15,
+      "end_s": 25,
+      "condition": "rest",
+      "artifact_flag": true,
+      "workload_z": null,
+      "engagement_z": null,
+      "regions": {
+        "frontal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "parietal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "temporal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "occipital": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        }
+      }
+    },
+    {
+      "index": 4,
+      "start_s": 20,
+      "end_s": 30,
+      "condition": "rest",
+      "artifact_flag": true,
+      "workload_z": null,
+      "engagement_z": null,
+      "regions": {
+        "frontal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "parietal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "temporal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "occipital": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        }
+      }
+    },
+    {
+      "index": 5,
+      "start_s": 25,
+      "end_s": 35,
+      "condition": "rest",
+      "artifact_flag": false,
+      "workload_z": 1.239,
+      "engagement_z": 0.425,
+      "regions": {
+        "frontal": {
+          "theta_z": -0.079,
+          "alpha_z": -0.739,
+          "beta_z": -0.614,
+          "engagement_z": 0.305
+        },
+        "parietal": {
+          "theta_z": 0.424,
+          "alpha_z": -0.802,
+          "beta_z": -1.297,
+          "engagement_z": 0.306
+        },
+        "temporal": {
+          "theta_z": 0.543,
+          "alpha_z": -0.734,
+          "beta_z": -0.49,
+          "engagement_z": 0.144
+        },
+        "occipital": {
+          "theta_z": 0.335,
+          "alpha_z": -1.007,
+          "beta_z": -0.637,
+          "engagement_z": 0.945
+        }
+      }
+    },
+    {
+      "index": 6,
+      "start_s": 30,
+      "end_s": 40,
+      "condition": "rest",
+      "artifact_flag": false,
+      "workload_z": -1.025,
+      "engagement_z": -0.735,
+      "regions": {
+        "frontal": {
+          "theta_z": 0.755,
+          "alpha_z": 0.532,
+          "beta_z": 0.922,
+          "engagement_z": -0.376
+        },
+        "parietal": {
+          "theta_z": 0.93,
+          "alpha_z": 1.016,
+          "beta_z": 1.04,
+          "engagement_z": -0.945
+        },
+        "temporal": {
+          "theta_z": 0.899,
+          "alpha_z": 0.802,
+          "beta_z": 1.461,
+          "engagement_z": -0.618
+        },
+        "occipital": {
+          "theta_z": 1.183,
+          "alpha_z": 1.048,
+          "beta_z": 1.328,
+          "engagement_z": -1.005
+        }
+      }
+    },
+    {
+      "index": 7,
+      "start_s": 35,
+      "end_s": 45,
+      "condition": "rest",
+      "artifact_flag": false,
+      "workload_z": -0.549,
+      "engagement_z": -0.901,
+      "regions": {
+        "frontal": {
+          "theta_z": 0.71,
+          "alpha_z": 1.141,
+          "beta_z": -1.083,
+          "engagement_z": -1.14
+        },
+        "parietal": {
+          "theta_z": 0.044,
+          "alpha_z": 0.7,
+          "beta_z": -0.191,
+          "engagement_z": -0.632
+        },
+        "temporal": {
+          "theta_z": -0.067,
+          "alpha_z": 0.919,
+          "beta_z": -0.208,
+          "engagement_z": -0.878
+        },
+        "occipital": {
+          "theta_z": -0.35,
+          "alpha_z": 0.645,
+          "beta_z": 0.199,
+          "engagement_z": -0.71
+        }
+      }
+    },
+    {
+      "index": 8,
+      "start_s": 40,
+      "end_s": 50,
+      "condition": "rest",
+      "artifact_flag": true,
+      "workload_z": null,
+      "engagement_z": null,
+      "regions": {
+        "frontal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "parietal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "temporal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "occipital": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        }
+      }
+    },
+    {
+      "index": 9,
+      "start_s": 45,
+      "end_s": 55,
+      "condition": "rest",
+      "artifact_flag": true,
+      "workload_z": null,
+      "engagement_z": null,
+      "regions": {
+        "frontal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "parietal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "temporal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "occipital": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        }
+      }
+    },
+    {
+      "index": 10,
+      "start_s": 50,
+      "end_s": 60,
+      "condition": "rest",
+      "artifact_flag": true,
+      "workload_z": null,
+      "engagement_z": null,
+      "regions": {
+        "frontal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "parietal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "temporal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "occipital": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        }
+      }
+    },
+    {
+      "index": 11,
+      "start_s": 55,
+      "end_s": 65,
+      "condition": "transition",
+      "artifact_flag": false,
+      "workload_z": 5.593,
+      "engagement_z": -0.457,
+      "regions": {
+        "frontal": {
+          "theta_z": 2.845,
+          "alpha_z": -1.078,
+          "beta_z": -5.84,
+          "engagement_z": -2.052
+        },
+        "parietal": {
+          "theta_z": -1.63,
+          "alpha_z": -1.982,
+          "beta_z": -6.295,
+          "engagement_z": 1.089
+        },
+        "temporal": {
+          "theta_z": -0.367,
+          "alpha_z": -1.822,
+          "beta_z": -4.593,
+          "engagement_z": 0.034
+        },
+        "occipital": {
+          "theta_z": -1.062,
+          "alpha_z": -2.222,
+          "beta_z": -3.494,
+          "engagement_z": 1.471
+        }
+      }
+    },
+    {
+      "index": 12,
+      "start_s": 60,
+      "end_s": 70,
+      "condition": "task",
+      "artifact_flag": true,
+      "workload_z": null,
+      "engagement_z": null,
+      "regions": {
+        "frontal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "parietal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "temporal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "occipital": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        }
+      }
+    },
+    {
+      "index": 13,
+      "start_s": 65,
+      "end_s": 75,
+      "condition": "task",
+      "artifact_flag": true,
+      "workload_z": null,
+      "engagement_z": null,
+      "regions": {
+        "frontal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "parietal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "temporal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "occipital": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        }
+      }
+    },
+    {
+      "index": 14,
+      "start_s": 70,
+      "end_s": 80,
+      "condition": "task",
+      "artifact_flag": false,
+      "workload_z": 4.299,
+      "engagement_z": -0.611,
+      "regions": {
+        "frontal": {
+          "theta_z": 3.259,
+          "alpha_z": 0.772,
+          "beta_z": -4.162,
+          "engagement_z": -2.616
+        },
+        "parietal": {
+          "theta_z": 0.96,
+          "alpha_z": -0.976,
+          "beta_z": 4.007,
+          "engagement_z": 1.061
+        },
+        "temporal": {
+          "theta_z": 1.922,
+          "alpha_z": -0.41,
+          "beta_z": 1.248,
+          "engagement_z": -0.381
+        },
+        "occipital": {
+          "theta_z": 2.209,
+          "alpha_z": -1.732,
+          "beta_z": 0.213,
+          "engagement_z": 1.496
+        }
+      }
+    },
+    {
+      "index": 15,
+      "start_s": 75,
+      "end_s": 85,
+      "condition": "task",
+      "artifact_flag": false,
+      "workload_z": 4.514,
+      "engagement_z": -0.995,
+      "regions": {
+        "frontal": {
+          "theta_z": 3.556,
+          "alpha_z": 0.869,
+          "beta_z": -4.108,
+          "engagement_z": -2.784
+        },
+        "parietal": {
+          "theta_z": 1.47,
+          "alpha_z": -0.956,
+          "beta_z": 2.106,
+          "engagement_z": 0.538
+        },
+        "temporal": {
+          "theta_z": 2.179,
+          "alpha_z": -0.482,
+          "beta_z": 1.424,
+          "engagement_z": -0.456
+        },
+        "occipital": {
+          "theta_z": 2.339,
+          "alpha_z": -1.354,
+          "beta_z": -0.717,
+          "engagement_z": 0.622
+        }
+      }
+    },
+    {
+      "index": 16,
+      "start_s": 80,
+      "end_s": 90,
+      "condition": "task",
+      "artifact_flag": true,
+      "workload_z": null,
+      "engagement_z": null,
+      "regions": {
+        "frontal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "parietal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "temporal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "occipital": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        }
+      }
+    },
+    {
+      "index": 17,
+      "start_s": 85,
+      "end_s": 95,
+      "condition": "task",
+      "artifact_flag": true,
+      "workload_z": null,
+      "engagement_z": null,
+      "regions": {
+        "frontal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "parietal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "temporal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "occipital": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        }
+      }
+    },
+    {
+      "index": 18,
+      "start_s": 90,
+      "end_s": 100,
+      "condition": "task",
+      "artifact_flag": false,
+      "workload_z": 4.331,
+      "engagement_z": -0.53,
+      "regions": {
+        "frontal": {
+          "theta_z": 4.38,
+          "alpha_z": 0.824,
+          "beta_z": 0.479,
+          "engagement_z": -2.191
+        },
+        "parietal": {
+          "theta_z": -0.486,
+          "alpha_z": -0.422,
+          "beta_z": 6.558,
+          "engagement_z": 1.564
+        },
+        "temporal": {
+          "theta_z": 1.608,
+          "alpha_z": 0.551,
+          "beta_z": 2.764,
+          "engagement_z": -0.322
+        },
+        "occipital": {
+          "theta_z": 3.06,
+          "alpha_z": -0.681,
+          "beta_z": 0.592,
+          "engagement_z": 0.254
+        }
+      }
+    },
+    {
+      "index": 19,
+      "start_s": 95,
+      "end_s": 105,
+      "condition": "task",
+      "artifact_flag": false,
+      "workload_z": 2.85,
+      "engagement_z": -1.147,
+      "regions": {
+        "frontal": {
+          "theta_z": 3.051,
+          "alpha_z": 0.486,
+          "beta_z": -4.769,
+          "engagement_z": -2.523
+        },
+        "parietal": {
+          "theta_z": 0.651,
+          "alpha_z": -0.192,
+          "beta_z": 1.167,
+          "engagement_z": 0.17
+        },
+        "temporal": {
+          "theta_z": 1.225,
+          "alpha_z": -0.471,
+          "beta_z": -1.53,
+          "engagement_z": -0.889
+        },
+        "occipital": {
+          "theta_z": 2.134,
+          "alpha_z": -0.492,
+          "beta_z": -0.363,
+          "engagement_z": -0.08
+        }
+      }
+    },
+    {
+      "index": 20,
+      "start_s": 100,
+      "end_s": 110,
+      "condition": "task",
+      "artifact_flag": true,
+      "workload_z": null,
+      "engagement_z": null,
+      "regions": {
+        "frontal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "parietal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "temporal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "occipital": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        }
+      }
+    },
+    {
+      "index": 21,
+      "start_s": 105,
+      "end_s": 115,
+      "condition": "task",
+      "artifact_flag": true,
+      "workload_z": null,
+      "engagement_z": null,
+      "regions": {
+        "frontal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "parietal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "temporal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "occipital": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        }
+      }
+    },
+    {
+      "index": 22,
+      "start_s": 110,
+      "end_s": 120,
+      "condition": "task",
+      "artifact_flag": true,
+      "workload_z": null,
+      "engagement_z": null,
+      "regions": {
+        "frontal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "parietal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "temporal": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        },
+        "occipital": {
+          "theta_z": null,
+          "alpha_z": null,
+          "beta_z": null,
+          "engagement_z": null
+        }
+      }
+    }
+  ],
+  "events": [
+    {
+      "event_id": "evt-001",
+      "type": "workload_peak",
+      "metric": "workload",
+      "start_s": 70,
+      "end_s": 85,
+      "window_indices": [
+        14,
+        15
+      ],
+      "peak_value": 4.514,
+      "threshold_used": 2.0,
+      "primary_region": "frontal",
+      "confidence": "low"
+    },
+    {
+      "event_id": "evt-002",
+      "type": "workload_peak",
+      "metric": "workload",
+      "start_s": 90,
+      "end_s": 105,
+      "window_indices": [
+        18,
+        19
+      ],
+      "peak_value": 4.331,
+      "threshold_used": 2.0,
+      "primary_region": "frontal",
+      "confidence": "low"
+    }
+  ]
+}
