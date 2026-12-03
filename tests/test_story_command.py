@@ -105,6 +105,62 @@ def test_failed_generation_keeps_the_previous_stories(
     assert all((out / name).read_bytes() == b"previous story" for name in FILES)
 
 
+def test_failed_first_publication_leaves_no_story(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    events = write_events_file(tmp_path / "input")
+    replace = Path.replace
+
+    def refuse_coach(source: Path, target: Path) -> Path:
+        if target.name == "story.coach.json":
+            raise PermissionError(f"cannot replace {target.name}")
+        return replace(source, target)
+
+    monkeypatch.setattr(Path, "replace", refuse_coach)
+
+    status = main(arguments(events, tmp_path / "out"), connect_to(StubModel()), NO_ENV_FILE)
+
+    assert status == 1
+    assert list((tmp_path / "out").iterdir()) == []
+
+
+def test_failed_restore_keeps_the_previous_stories_on_disk(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    events = write_events_file(tmp_path / "input")
+    out = tmp_path / "out"
+    out.mkdir()
+    for name in FILES:
+        (out / name).write_bytes(f"previous {name}".encode())
+    replace = Path.replace
+    refused: list[Path] = []
+
+    def fail_from_the_second_story(source: Path, target: Path) -> Path:
+        if refused or target.name == "story.coach.json":
+            refused.append(source)
+            raise OSError(f"no space left for {target.name}")
+        return replace(source, target)
+
+    write_bytes = Path.write_bytes
+
+    def truncate_published_files(target: Path, data: bytes) -> int:
+        if target.parent != out:
+            return write_bytes(target, data)
+        write_bytes(target, b"")
+        raise OSError(f"no space left for {target.name}")
+
+    monkeypatch.setattr(Path, "replace", fail_from_the_second_story)
+    monkeypatch.setattr(Path, "write_bytes", truncate_published_files)
+
+    status = main(arguments(events, out), connect_to(StubModel()), NO_ENV_FILE)
+
+    (backups,) = [path for path in out.iterdir() if path.is_dir()]
+    assert status == 1
+    assert str(backups) in capsys.readouterr().err
+    assert (backups / "story.researcher.json").read_bytes() == b"previous story.researcher.json"
+    assert (out / "story.coach.json").read_bytes() == b"previous story.coach.json"
+
+
 MARKERS = {
     "AZURE_OPENAI_ENDPOINT": "https://endpoint-marker.example",
     "AZURE_OPENAI_API_KEY": "key-marker",

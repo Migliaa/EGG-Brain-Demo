@@ -37,7 +37,7 @@ so the absence of an event is not evidence that a metric stayed flat.
 | Draft checks | refused: chapter ids differing from the plan, empty or over-long text (title 80, narrative 900 characters), an `evt-` id not among the chapter's references, a clinical term (stems `diagnos`, `disorder`, `disease`, `patient`, `symptom`, `clinic`, `treatment`, `therap`, `medical`, `adhd`, `dyscalculia`, `anxiety`, `depress`, `impair`) |
 | Provenance | `events_sha256`, `served_model` as returned by the service, `prompt_version` |
 | Failure | invalid input, missing setting, API error, content filter, refusal, truncated or invalid reply: exit 1 with a message; no retry beyond the SDK's own on transport errors |
-| Publication | all requested profiles are generated and validated first, then staged and renamed |
+| Publication | all requested profiles are generated and validated first, then staged and renamed; previous files are copied aside before the first rename and restored by renaming, and a copy that cannot be restored stays on disk, its folder named in the error |
 | Files | `story.researcher.json` and `story.coach.json` in the session folder; `session_id` is the subject id |
 | Client | `StoryModel` protocol; one adapter module is the only importer of the SDK; tests inject a stub |
 | Provider | a model deployed on Azure AI Foundry, called through `openai==3.63.0` |

@@ -171,6 +171,8 @@ The model is replaced by a stub or a fake SDK client, so no test needs the netwo
 - `test_story_departing_from_its_events_is_refused` — a stored story with altered evidence, notice, hash or prose
 - `test_story_schema_refuses_impossible_stories` — overlapping or disordered chapters, doubled event, wrong notices *(edge)*
 - `test_failed_generation_keeps_the_previous_stories` — bad input, model error, second profile or rename failing *(edge)*
+- `test_failed_first_publication_leaves_no_story` — nothing to restore, nothing left *(edge)*
+- `test_failed_restore_keeps_the_previous_stories_on_disk` — disk full during publication and restore *(edge)*
 - `test_unusable_model_reply_is_an_error` — refusal, filter, truncation, other content, API and network errors *(edge)*
 - `test_usable_reply_records_the_served_model` — the model named by the service is kept
 - `test_model_is_asked_for_a_strict_schema` — deployment, strict schema, no sampling parameter
@@ -239,7 +241,8 @@ The model is replaced by a stub or a fake SDK client, so no test needs the netwo
   or in register; the clinical word list catches words, not implications.
 - No test calls Azure AI Foundry, so a deployment that refuses the strict schema is seen only when a
   story is generated.
-- A rollback that itself fails while stories are being replaced can leave a mix of old and new files.
+- A restore that fails, or a process killed while stories are replaced, can leave a mix of old and
+  new files; the previous ones are then in a `previous-stories-*` folder, to be put back by hand.
 
 ## Mutation check
 
@@ -259,4 +262,4 @@ on top of `bd8b427`.
 survivors (nested and late episodes, `part_of` metric and direction, chapter of a crossing). The
 survivor removes the chapter id comparison in `build_story`, which `check_story` repeats: only the
 error message changes. The reading of `.env`, the `/openai/v1` suffix, the SDK headers and prompt
-version 3 are later than this run.
+version 3 and the publication through copies on disk are later than this run.

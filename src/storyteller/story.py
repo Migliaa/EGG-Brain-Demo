@@ -1,6 +1,7 @@
 from collections.abc import Sequence
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from shutil import copy2, rmtree
+from tempfile import TemporaryDirectory, mkdtemp
 
 from schemas import Events, Profile, Story
 from storyteller.model import StoryModel
@@ -62,21 +63,39 @@ def build_story(events: Events, events_sha256: str, profile: Profile, model: Sto
     return story
 
 
+def _restore(replaced: Sequence[Path], backups: Path) -> list[str]:
+    unrestored = []
+    for target in replaced:
+        backup = backups / target.name
+        try:
+            if backup.exists():
+                backup.replace(target)
+            else:
+                target.unlink()
+        except OSError:
+            unrestored.append(target.name)
+    return unrestored
+
+
 def _publish(staging: Path, out_dir: Path, file_names: Sequence[str]) -> None:
-    replaced: dict[Path, bytes | None] = {}
+    backups = Path(mkdtemp(prefix="previous-stories-", dir=out_dir))
+    replaced: list[Path] = []
     try:
         for file_name in file_names:
-            target = out_dir / file_name
-            previous = target.read_bytes() if target.exists() else None
-            (staging / file_name).replace(target)
-            replaced[target] = previous
-    except OSError:
-        for target, previous in replaced.items():
-            if previous is None:
-                target.unlink()
-            else:
-                target.write_bytes(previous)
+            if (out_dir / file_name).exists():
+                copy2(out_dir / file_name, backups / file_name)
+        for file_name in file_names:
+            (staging / file_name).replace(out_dir / file_name)
+            replaced.append(out_dir / file_name)
+    except OSError as error:
+        if unrestored := _restore(replaced, backups):
+            raise OSError(
+                f"{error}; could not restore {', '.join(unrestored)}: "
+                f"the previous files are kept in {backups}"
+            ) from error
+        rmtree(backups)
         raise
+    rmtree(backups)
 
 
 def write_stories(stories: Sequence[Story], out_dir: Path) -> None:

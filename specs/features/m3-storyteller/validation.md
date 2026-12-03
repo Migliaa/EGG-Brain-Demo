@@ -12,6 +12,7 @@ and Windows.
 | | `test_draft_departing_from_the_plan_is_refused` | missing, extra or repeated chapter, empty or over-long text, foreign `evt-` id and each clinical stem are refused |
 | | `test_story_departing_from_its_events_is_refused` | a stored story with an unknown event, altered timestamp or value, dropped reference, missing notice or other hash fails the check |
 | | `test_failed_generation_keeps_the_previous_stories` | invalid or missing input, model error, refused draft on the second profile or failed rename exit 1 with a message and change no file |
+| | `test_failed_restore_keeps_the_previous_stories_on_disk` | when the restore fails too, the previous files stay on disk and the message names where |
 | | `test_unusable_model_reply_is_an_error` | through a fake SDK client: refusal, content filter, truncation, invalid JSON and API error raise; the served model is recorded |
 | | `test_model_is_asked_for_a_strict_schema` | the request names the deployment and a strict schema with every field required, no additional properties and no length keyword |
 | | `test_connection_settings_come_from_the_environment` | each missing setting and a non-`https` endpoint are refused by variable name; the client targets `<endpoint>/openai/v1/`, also when the endpoint already ends with that path |
