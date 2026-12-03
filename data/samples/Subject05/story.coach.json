@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "session_id": "Subject05",
+  "profile": "coach",
+  "quality_status": "ok",
+  "generation": {
+    "provider": "azure-ai-foundry",
+    "served_model": "gpt-6.1-terra-2026-10-26",
+    "prompt_version": "2",
+    "events_sha256": "d8fcb7cbfe004109ec2cdaa2fa87110133c0f2441c197ca310e207d25e9fad13"
+  },
+  "notices": [
+    {
+      "kind": "spliced_session",
+      "text": "This session joins a rest recording and a mental arithmetic recording of the same subject: the change at 60 s is not continuous in time."
+    },
+    {
+      "kind": "non_clinical",
+      "text": "This is a demonstration on public research data. It is not a medical assessment and offers no health advice."
+    }
+  ],
+  "chapters": [
+    {
+      "chapter_id": "ch-01",
+      "title": "At rest",
+      "start_s": 0,
+      "end_s": 60,
+      "narrative": "During rest, from 0 to 60 seconds, the signal may have briefly moved beyond the cutoff. No sustained change met the detection rule.",
+      "evidence_refs": []
+    },
+    {
+      "chapter_id": "ch-02",
+      "title": "Mental arithmetic",
+      "start_s": 60,
+      "end_s": 120,
+      "narrative": "During mental arithmetic, from 60 to 120 seconds, the signal may have briefly moved beyond the cutoff. No sustained change met the detection rule.",
+      "evidence_refs": []
+    }
+  ]
+}

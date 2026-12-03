@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "session_id": "Subject08",
+  "profile": "researcher",
+  "quality_status": "ok",
+  "generation": {
+    "provider": "azure-ai-foundry",
+    "served_model": "gpt-6.1-terra-2026-10-26",
+    "prompt_version": "2",
+    "events_sha256": "97677d71c163be35beae9289f199f08975c9ee647cd4bf5913e57e6c686ef8f7"
+  },
+  "notices": [
+    {
+      "kind": "spliced_session",
+      "text": "This session joins a rest recording and a mental arithmetic recording of the same subject: the change at 60 s is not continuous in time."
+    },
+    {
+      "kind": "non_clinical",
+      "text": "This is a demonstration on public research data. It is not a medical assessment and offers no health advice."
+    }
+  ],
+  "chapters": [
+    {
+      "chapter_id": "ch-01",
+      "title": "Rest baseline",
+      "start_s": 0,
+      "end_s": 45,
+      "narrative": "During this rest chapter, no sustained change met the detection rule.",
+      "evidence_refs": []
+    },
+    {
+      "chapter_id": "ch-02",
+      "title": "Across the task boundary",
+      "start_s": 45,
+      "end_s": 120,
+      "narrative": "The rest and mental arithmetic segments came from separate recordings. At the boundary at 60 s, workload suggests an upward shift: evt-001 has a mean_z_shift of 3.551, with the larger metric change in the parietal region and high confidence. This is a difference between mean Z-scores, not a momentary value. The same phenomenon appears in the accepted workload peak, evt-002, with an extreme_z of 5.915 at 105 s, also parietal and high confidence. The threshold used was 2.0. Brief threshold excursions elsewhere in the chapter did not meet the detection rule.",
+      "evidence_refs": [
+        {
+          "event_id": "evt-001",
+          "timestamp_s": 60,
+          "metric_value": 3.551,
+          "value_kind": "mean_z_shift"
+        },
+        {
+          "event_id": "evt-002",
+          "timestamp_s": 105,
+          "metric_value": 5.915,
+          "value_kind": "extreme_z"
+        }
+      ]
+    }
+  ]
+}
