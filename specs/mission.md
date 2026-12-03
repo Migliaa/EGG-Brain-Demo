@@ -30,9 +30,14 @@ An interactive demo that turns an EEG session into a chaptered visual story abou
   in 3D. Ocular (EOG) and other artifacts are flagged by a deterministic per-window threshold; ICA is
   out of scope. The central channels `C3, C4, Cz` belong to no region and are excluded from the
   regional metrics.
-- **Spliced session.** The demo session joins a rest recording and an arithmetic recording of the
+- **Spliced session.** Each demo session joins a rest recording and an arithmetic recording of the
   same subject, so the transition at `t=60s` is real in task condition but not continuous in time,
   and the product says so.
+- **Independent sessions.** The demo holds several sessions, one per subject, that are never joined
+  or presented as one population.
+- **Already cleaned source.** The authors of the dataset released the recordings after artifact
+  removal (ICA and a 50 Hz notch), so the "raw" trace is the released signal, not the electrode
+  signal.
 
 ## Non-goals
 
