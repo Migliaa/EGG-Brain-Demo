@@ -17,16 +17,21 @@ signal, not the electrode signal.
 From the repository root, with the project installed in the virtualenv:
 
 ```bash
-mkdir -p data/raw
-for subject in Subject08 Subject05 Subject01; do
-  for part in 1 2; do
-    curl -fo "data/raw/${subject}_${part}.edf" \
-      "https://physionet.org/files/eegmat/1.0.0/${subject}_${part}.edf"
+(
+  set -e
+  mkdir -p data/raw
+  for subject in Subject08 Subject05 Subject01; do
+    for part in 1 2; do
+      curl -fo "data/raw/${subject}_${part}.edf" \
+        "https://physionet.org/files/eegmat/1.0.0/${subject}_${part}.edf"
+    done
+    python -m signal_core --rest "data/raw/${subject}_1.edf" --task "data/raw/${subject}_2.edf" \
+      --subject "$subject" --out "data/samples/${subject}"
   done
-  python -m signal_core --rest "data/raw/${subject}_1.edf" --task "data/raw/${subject}_2.edf" \
-    --subject "$subject" --out "data/samples/${subject}"
-done
+)
 ```
+
+The block stops at the first command that fails.
 
 The SHA-256 of each source file is recorded in `metrics.json` and listed by PhysioNet in
 [`SHA256SUMS.txt`](https://physionet.org/files/eegmat/1.0.0/SHA256SUMS.txt).
