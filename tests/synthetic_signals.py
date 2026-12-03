@@ -1,4 +1,4 @@
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 
 import numpy as np
@@ -44,11 +44,16 @@ def edf_field(value: object, width: int) -> bytes:
 
 
 def write_edf(
-    path: Path, labels: Sequence[str], samples_uv: FloatArray, rate_hz: int = SOURCE_RATE_HZ
+    path: Path,
+    labels: Sequence[str],
+    samples_uv: FloatArray,
+    rate_hz: int = SOURCE_RATE_HZ,
+    slower_rates_hz: Mapping[str, int] | None = None,
 ) -> Path:
     channels, samples = samples_uv.shape
     assert channels == len(labels) and samples % rate_hz == 0
     records = samples // rate_hz
+    rates = [(slower_rates_hz or {}).get(label, rate_hz) for label in labels]
     header = [
         edf_field(0, 8),
         edf_field("synthetic", 80),
@@ -70,13 +75,18 @@ def write_edf(
         ([-DIGITAL_LIMIT] * channels, 8),
         ([DIGITAL_LIMIT] * channels, 8),
         ([""] * channels, 80),
-        ([rate_hz] * channels, 8),
+        (rates, 8),
         ([""] * channels, 32),
     ]
     header += [edf_field(value, width) for values, width in per_signal for value in values]
     digital = np.round(samples_uv * DIGITAL_LIMIT / PHYSICAL_LIMIT_UV).astype("<i2")
-    blocks = digital.reshape(channels, records, rate_hz).transpose(1, 0, 2)
-    path.write_bytes(b"".join(header) + blocks.tobytes())
+    traces = [trace[:: rate_hz // rate] for trace, rate in zip(digital, rates, strict=True)]
+    blocks = [
+        trace[record * rate : (record + 1) * rate].tobytes()
+        for record in range(records)
+        for trace, rate in zip(traces, rates, strict=True)
+    ]
+    path.write_bytes(b"".join(header + blocks))
     return path
 
 

@@ -43,7 +43,11 @@ def drifting(samples: int) -> FloatArray:
 
 
 def test_preview_holds_fz_and_pz_at_50_hz() -> None:
-    session = build_session("Subject99", recording(drifting(35000)), recording(drifting(31000)))
+    session = build_session(
+        "Subject99",
+        recording(drifting(35000), "Subject99_1.edf"),
+        recording(drifting(31000), "Subject99_2.edf"),
+    )
 
     preview = build_preview(session)
 
@@ -74,6 +78,24 @@ def test_invalid_values_write_no_artifacts(
     assert status == 1
     assert "Pz" in capsys.readouterr().err
     assert not (tmp_path / "out").exists()
+
+
+@pytest.mark.parametrize("previous", [b"previous metrics", None])
+def test_failed_publication_keeps_the_previous_artifacts(
+    tmp_path: Path, previous: bytes | None
+) -> None:
+    rest, task = write_pair(tmp_path / "input")
+    out = tmp_path / "out"
+    (out / "signal_preview.json").mkdir(parents=True)
+    if previous is not None:
+        (out / "metrics.json").write_bytes(previous)
+
+    status = main(arguments(rest, task, out))
+
+    assert status == 1
+    left = {path.name: path.read_bytes() for path in out.iterdir() if path.is_file()}
+    assert left == ({} if previous is None else {"metrics.json": previous})
+    assert [path.name for path in out.iterdir() if path.is_dir()] == ["signal_preview.json"]
 
 
 def test_committed_samples_match_the_schemas() -> None:

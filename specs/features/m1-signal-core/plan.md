@@ -44,6 +44,9 @@ No code in M1 opens a network connection: the user downloads the files into `dat
 | Regional power | mean of the channel band powers in the region |
 | Workload | mean frontal theta / mean parietal alpha |
 | Engagement | beta / (alpha + theta), each averaged over the 16 channels that belong to a region |
+| Same subject | the two files must be named `<subject>_1.edf` and `<subject>_2.edf`, as in the dataset, so recordings of different subjects cannot be joined by mistake |
+| Sampling rate | each of the 19 channels is checked in the EDF header, because MNE silently upsamples slower channels |
+| Publication | both files are staged first; if replacing one fails, the previous ones are restored |
 | Window condition | `rest`, `transition` (the single window starting at 55 s) or `task` |
 | Preview | anti-aliased resampling to 50 Hz of the full recording, then cropping |
 | Determinism | identical bytes for identical input and installed versions on one platform; fixed field order, LF, 6 significant digits for metrics, 3 decimals for preview samples, no timestamps or paths |

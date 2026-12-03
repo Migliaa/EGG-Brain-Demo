@@ -33,6 +33,14 @@ def _require_full_segment(condition: str, recording: Recording) -> None:
         )
 
 
+def _require_subject_file(condition: str, recording: Recording, expected: str) -> None:
+    if recording.file_name != expected:
+        raise RecordingError(
+            f"{condition} recording of {expected.rsplit('_', 1)[0]} must be named {expected}, "
+            f"got {recording.file_name}"
+        )
+
+
 def _join(rest: FloatArray, task: FloatArray) -> FloatArray:
     return np.hstack([rest[:, -SEGMENT_SAMPLES:], task[:, :SEGMENT_SAMPLES]])
 
@@ -64,6 +72,8 @@ def _segment(
 
 
 def build_session(subject_id: str, rest: Recording, task: Recording) -> Session:
+    _require_subject_file("rest", rest, f"{subject_id}_1.edf")
+    _require_subject_file("task", task, f"{subject_id}_2.edf")
     _require_full_segment("rest", rest)
     _require_full_segment("task", task)
     filtered_rest = filter_recording(rest).samples_uv

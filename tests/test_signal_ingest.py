@@ -74,12 +74,60 @@ def test_loader_rejects_unusable_recordings(tmp_path: Path) -> None:
     with pytest.raises(RecordingError, match="250 Hz"):
         load_recording(slow)
 
-    full = load_recording(write_edf(tmp_path / "full.edf", DATASET_LABELS, samples))
-    short = load_recording(write_edf(tmp_path / "short.edf", DATASET_LABELS, dataset_samples(59)))
-    with pytest.raises(RecordingError, match=r"rest recording short\.edf lasts 59 s"):
-        build_session("Subject99", short, full)
-    with pytest.raises(RecordingError, match=r"task recording short\.edf lasts 59 s"):
-        build_session("Subject99", full, short)
+    long, short = on_every_channel(np.zeros(30000)), on_every_channel(np.zeros(29500))
+    with pytest.raises(RecordingError, match=r"rest recording Subject99_1\.edf lasts 59 s"):
+        build_session(
+            "Subject99", recording(short, "Subject99_1.edf"), recording(long, "Subject99_2.edf")
+        )
+    with pytest.raises(RecordingError, match=r"task recording Subject99_2\.edf lasts 59 s"):
+        build_session(
+            "Subject99", recording(long, "Subject99_1.edf"), recording(short, "Subject99_2.edf")
+        )
+
+
+def test_loader_rejects_a_required_channel_recorded_at_another_rate(tmp_path: Path) -> None:
+    mixed = write_edf(
+        tmp_path / "mixed.edf",
+        DATASET_LABELS,
+        dataset_samples(60),
+        slower_rates_hz={"EEG Fz": 250},
+    )
+
+    with pytest.raises(RecordingError, match="channel Fz is sampled at 250 Hz"):
+        load_recording(mixed)
+
+    unused = write_edf(
+        tmp_path / "unused.edf",
+        DATASET_LABELS,
+        dataset_samples(60),
+        slower_rates_hz={"ECG ECG": 250},
+    )
+    assert load_recording(unused).sampling_rate_hz == 500
+
+    faster = write_edf(
+        tmp_path / "faster.edf",
+        DATASET_LABELS,
+        dataset_samples(60, 1000),
+        1000,
+        slower_rates_hz=dict.fromkeys(DATASET_LABELS[:-1], 500),
+    )
+    with pytest.raises(RecordingError, match="1000 Hz"):
+        load_recording(faster)
+
+
+@pytest.mark.parametrize(
+    ("rest_name", "task_name"),
+    [
+        ("Subject05_1.edf", "Subject99_2.edf"),
+        ("Subject99_1.edf", "Subject05_2.edf"),
+        ("Subject99_2.edf", "Subject99_1.edf"),
+    ],
+)
+def test_session_rejects_files_not_named_after_its_subject(rest_name: str, task_name: str) -> None:
+    samples = on_every_channel(np.zeros(30000))
+
+    with pytest.raises(RecordingError, match=r"of Subject99 must be named Subject99_[12]\.edf"):
+        build_session("Subject99", recording(samples, rest_name), recording(samples, task_name))
 
 
 def test_filter_keeps_alpha_and_removes_drift_and_line_noise() -> None:

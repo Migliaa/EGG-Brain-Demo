@@ -36,8 +36,8 @@ def test_metrics_cover_the_session_in_23_windows() -> None:
 def test_band_power_matches_known_sinusoids() -> None:
     session = build_session(
         "Subject99",
-        recording(on_every_channel(rhythms(35000, 8, 6, 4))),
-        recording(on_every_channel(rhythms(31000, 8, 6, 4))),
+        recording(on_every_channel(rhythms(35000, 8, 6, 4)), "Subject99_1.edf"),
+        recording(on_every_channel(rhythms(31000, 8, 6, 4)), "Subject99_2.edf"),
     )
 
     for window in compute_metrics(session).windows:
@@ -50,8 +50,8 @@ def test_band_power_matches_known_sinusoids() -> None:
 def test_band_edge_frequency_belongs_to_the_upper_band() -> None:
     session = build_session(
         "Subject99",
-        recording(on_every_channel(sinusoid(8, 10, 35000))),
-        recording(on_every_channel(sinusoid(8, 10, 31000))),
+        recording(on_every_channel(sinusoid(8, 10, 35000)), "Subject99_1.edf"),
+        recording(on_every_channel(sinusoid(8, 10, 31000)), "Subject99_2.edf"),
     )
 
     powers = compute_metrics(session).windows[0].channels["Fz"]

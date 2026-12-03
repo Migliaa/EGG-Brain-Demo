@@ -111,6 +111,8 @@ All these tests use throwaway repositories.
 - `test_loader_normalizes_channel_names_into_canonical_order` — any case and file order, extra channels dropped
 - `test_session_joins_last_minute_of_rest_with_first_minute_of_task` — marked samples show both segments
 - `test_loader_rejects_unusable_recordings` — missing or double channel, wrong rate, short segment *(edge)*
+- `test_loader_rejects_a_required_channel_recorded_at_another_rate` — a slower channel is not upsampled *(edge)*
+- `test_session_rejects_files_not_named_after_its_subject` — another subject or swapped files *(edge)*
 - `test_filter_keeps_alpha_and_removes_drift_and_line_noise` — 10 Hz kept, 0.2 Hz and 50 Hz removed
 - `test_artifact_window_is_flagged_with_its_channels` — above 150 µV peak-to-peak, not at it *(edge)*
 
@@ -122,6 +124,7 @@ All these tests use throwaway repositories.
 - `test_regional_ratios_ignore_central_channels` — hand-computed regions, workload and engagement
 - `test_preview_holds_fz_and_pz_at_50_hz` — four traces, no aliasing, drift only in raw
 - `test_invalid_values_write_no_artifacts` — a flat channel leaves no file *(edge)*
+- `test_failed_publication_keeps_the_previous_artifacts` — a file that cannot be replaced *(edge)*
 - `test_committed_samples_match_the_schemas` — the three demo sessions in `data/samples/`
 
 ### P9 — The same input produces byte-for-byte the same JSON artifacts
@@ -146,11 +149,14 @@ All these tests use throwaway repositories.
 - Hooks are exercised through their command-line interface and a fake virtualenv; the Claude Code
   runtime that calls them is not part of the suite.
 - Byte identity holds per platform and installed versions; `scipy` is not pinned.
+- A process killed between the two replacements can leave one new and one old artifact.
+- The subject is checked on file names, so a file renamed by hand is believed.
 - Tests use synthetic recordings; the committed samples are validated against the schemas, not
   recomputed. A channel stuck at a constant value other than zero is not recognized as flat.
 
 ## Mutation check
 
-2026-12-03 · uncommitted M1 code on top of `88b91b0` · `artifacts.py`, `metrics.py`, `session.py`,
-`ingest.py`, `schemas.py` · 15 mutations, 13 caught. The 2 survivors, both band edges in
-`metrics.py`, led to `test_band_edge_frequency_belongs_to_the_upper_band`, which catches them.
+2026-12-03 · M1 code with the fixes from the PR review, uncommitted on top of `d8947fa` ·
+`artifacts.py`, `metrics.py`, `session.py`, `ingest.py`, `export.py`, `schemas.py` · 22 mutations,
+22 caught. A first run of 15 had left both band edges in `metrics.py` uncovered, which led to
+`test_band_edge_frequency_belongs_to_the_upper_band`.
