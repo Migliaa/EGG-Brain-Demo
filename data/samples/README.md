@@ -1,13 +1,25 @@
 # Demo sessions
 
 Three independent sessions, one per subject, each made of the last 60 s of rest and the first 60 s of
-mental arithmetic. Each folder holds `metrics.json` and `signal_preview.json`.
+mental arithmetic. Each folder holds `metrics.json`, `signal_preview.json` and `events.json`.
 
 | Folder | Role | Why this subject | Windows flagged for artifacts |
 |---|---|---|---|
 | `Subject08` | default | clear workload rise and no flagged window; selected on this result, so it says nothing about the typical response | 0 of 23 |
 | `Subject05` | low variation | modest workload rise and flat engagement, so the default is not read as typical | 0 of 23 |
 | `Subject01` | many artifacts | exercises signal-quality handling; its workload and engagement come mostly from flagged windows | 14 of 23 |
+
+## Detected events
+
+| Folder | Session status | Events in `events.json` |
+|---|---|---|
+| `Subject08` | `ok` | state transition of workload at 60 s (45–75 s) and workload peak 60–120 s, both parietal, high confidence |
+| `Subject05` | `ok` | none: two isolated windows cross the threshold and no two consecutive ones do |
+| `Subject01` | `low_quality`, 4 of 11 clean windows in rest and in task | workload peaks 70–85 s and 90–105 s, frontal, low confidence |
+
+The transition at 60 s falls where the two recordings are spliced, and it describes the same rise as
+the peak that follows it. The baseline of `Subject01` rests on four overlapping windows that cover
+30 s of signal. No session contains an engagement drop.
 
 The source recordings were already cleaned by their authors, so the `raw` traces are the released
 signal, not the electrode signal.
@@ -27,11 +39,13 @@ From the repository root, with the project installed in the virtualenv:
     done
     python -m signal_core --rest "data/raw/${subject}_1.edf" --task "data/raw/${subject}_2.edf" \
       --subject "$subject" --out "data/samples/${subject}"
+    python -m event_detector --metrics "data/samples/${subject}/metrics.json"       --out "data/samples/${subject}"
   done
 )
 ```
 
-The block stops at the first command that fails.
+The block stops at the first command that fails. The events alone can be rebuilt from the committed
+`metrics.json`, without downloading the recordings, with the `event_detector` command.
 
 The SHA-256 of each source file is recorded in `metrics.json` and listed by PhysioNet in
 [`SHA256SUMS.txt`](https://physionet.org/files/eegmat/1.0.0/SHA256SUMS.txt).

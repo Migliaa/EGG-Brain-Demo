@@ -11,7 +11,7 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
 package-dir = { "" = "src" }
-packages = ["signal_core"]
+packages = ["signal_core", "event_detector"]
 py-modules = ["schemas"]
 
 [dependency-groups]
@@ -29,7 +29,7 @@ select = ["E", "F", "I", "B", "BLE", "ERA", "SIM", "FIX", "TD", "UP"]
 strict = true
 warn_unused_ignores = true
 mypy_path = ["src", "stubs"]
-packages = ["signal_core"]
+packages = ["signal_core", "event_detector"]
 modules = ["schemas"]
 
 [tool.pytest.ini_options]

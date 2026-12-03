@@ -1,8 +1,10 @@
+from collections.abc import Mapping
 from typing import Annotated, Literal, Self
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, field_validator, model_validator
 
-REGIONS = {
+RegionName = Literal["frontal", "parietal", "temporal", "occipital"]
+REGIONS: dict[RegionName, tuple[str, ...]] = {
     "frontal": ("Fp1", "Fp2", "F3", "F4", "F7", "F8", "Fz"),
     "parietal": ("P3", "P4", "Pz"),
     "temporal": ("T3", "T4", "T5", "T6"),
@@ -136,3 +138,143 @@ class SignalPreview(Contract):
     boundary_s: Literal[60]
     unit: Literal["uV"]
     channels: PreviewChannels
+
+
+ZScore = Sample | None
+Statistic = Annotated[float, Field(allow_inf_nan=False), AfterValidator(_six_significant_digits)]
+EventMetric = Literal["workload", "engagement"]
+EventType = Literal["workload_peak", "engagement_drop", "state_transition"]
+Confidence = Literal["low", "medium", "high"]
+
+
+class EventsSession(Contract):
+    subject_id: str = Field(min_length=1)
+    duration_s: Literal[120]
+    boundary_s: Literal[60]
+    window_s: int
+    step_s: int
+    metrics_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+
+
+class Detection(Contract):
+    scale: Literal["ln"]
+    z_threshold: float
+    min_consecutive_windows: int
+    transition_windows: int
+    min_baseline_windows: int
+    min_clean_windows: int
+    std_floor: float
+
+
+class SessionQuality(Contract):
+    status: Literal["ok", "low_quality", "insufficient_baseline"]
+    clean_rest_windows: int = Field(ge=0)
+    rest_windows: int = Field(ge=0)
+    clean_task_windows: int = Field(ge=0)
+    task_windows: int = Field(ge=0)
+    flagged_windows: int = Field(ge=0)
+
+
+class SeriesStats(Contract):
+    mean: Statistic | None
+    std: Statistic | None
+    status: Literal["ok", "degenerate", "insufficient"]
+
+    @model_validator(mode="after")
+    def statistics_match_status(self) -> Self:
+        missing = self.status == "insufficient"
+        if (self.mean is None) != missing or (self.std is None) != missing:
+            raise ValueError("mean and std are null exactly when the series is insufficient")
+        return self
+
+
+class RegionStats(Contract):
+    theta: SeriesStats
+    alpha: SeriesStats
+    beta: SeriesStats
+    engagement: SeriesStats
+
+
+def _require_every_region(by_region: Mapping[RegionName, object]) -> None:
+    if tuple(by_region) != tuple(REGIONS):
+        raise ValueError(f"regions must be {', '.join(REGIONS)}, in this order")
+
+
+class BaselineStats(Contract):
+    window_indices: list[int]
+    workload: SeriesStats
+    engagement: SeriesStats
+    regions: dict[RegionName, RegionStats]
+
+    @model_validator(mode="after")
+    def regions_are_complete(self) -> Self:
+        _require_every_region(self.regions)
+        return self
+
+
+class RegionScores(Contract):
+    theta_z: ZScore
+    alpha_z: ZScore
+    beta_z: ZScore
+    engagement_z: ZScore
+
+
+class WindowScores(Contract):
+    index: int = Field(ge=0, lt=WINDOW_COUNT)
+    start_s: int
+    end_s: int
+    condition: Literal["rest", "transition", "task"]
+    artifact_flag: bool
+    workload_z: ZScore
+    engagement_z: ZScore
+    regions: dict[RegionName, RegionScores]
+
+    @model_validator(mode="after")
+    def flagged_window_has_no_score(self) -> Self:
+        _require_every_region(self.regions)
+        scores = [self.workload_z, self.engagement_z]
+        scores += [score for region in self.regions.values() for _, score in region]
+        if self.artifact_flag and any(score is not None for score in scores):
+            raise ValueError(f"window {self.index} is flagged and cannot hold a Z-score")
+        return self
+
+    def session_z(self, metric: EventMetric) -> float | None:
+        return self.workload_z if metric == "workload" else self.engagement_z
+
+
+class Event(Contract):
+    event_id: str = Field(pattern=r"^evt-[0-9]{3}$")
+    type: EventType
+    metric: EventMetric
+    start_s: int
+    end_s: int
+    window_indices: list[int] = Field(min_length=2)
+    peak_value: Sample
+    threshold_used: float
+    primary_region: RegionName
+    confidence: Confidence
+
+
+class Events(Contract):
+    schema_version: Literal[1]
+    session: EventsSession
+    detection: Detection
+    quality: SessionQuality
+    baseline_stats: BaselineStats
+    windows: list[WindowScores] = Field(min_length=WINDOW_COUNT, max_length=WINDOW_COUNT)
+    events: list[Event]
+
+    @model_validator(mode="after")
+    def events_rest_on_scored_windows(self) -> Self:
+        if [window.index for window in self.windows] != list(range(WINDOW_COUNT)):
+            raise ValueError("windows must be listed once each, in index order")
+        if self.quality.status == "insufficient_baseline" and self.events:
+            raise ValueError("a session with an insufficient baseline cannot hold events")
+        scored = {
+            metric: {w.index for w in self.windows if w.session_z(metric) is not None}
+            for metric in ("workload", "engagement")
+        }
+        for event in self.events:
+            if not set(event.window_indices) <= scored[event.metric]:
+                raise ValueError(f"{event.event_id} cites a window without a {event.metric} score")
+        return self
