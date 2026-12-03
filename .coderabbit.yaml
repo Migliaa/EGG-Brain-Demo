@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+tone_instructions: >-
+  Be brief: state the defect, a concrete failing case and the fix. No praise, preamble or
+  restatement of the diff.
+reviews:
+  profile: assertive
+  request_changes_workflow: true
+  high_level_summary: false
+  poem: false
+  in_progress_fortune: false
+  collapse_walkthrough: true
+  changed_files_summary: false
+  sequence_diagrams: false
+  estimate_code_review_effort: false
+  related_issues: false
+  related_prs: false
+  suggested_labels: false
+  suggested_reviewers: false
+  enable_prompt_for_ai_agents: false
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - main
+  path_instructions:
+    - path: "**/*.py"
+      instructions: |
+        Review against AGENTS.md. Flag any `# noqa`, `# type: ignore`, sleep-based waiting,
+        broad exception swallowing, hack/workaround/temporary comments, and comment density
+        above 5%. Flag weakened lint, type, or test configuration.
+    - path: "src/**"
+      instructions: |
+        The change must match a spec in specs/features/<name>/ (plan.md, requirements.md,
+        validation.md) and respect specs/mission.md and specs/tech-stack.md. Flag behavior not
+        covered by a requirement or outside the current milestone in specs/roadmap.md.
+    - path: "tests/**"
+      instructions: |
+        Tests must assert behavior from validation.md. Flag skipped, xfail, or tautological tests.
+  tools:
+    ruff:
+      enabled: true
+    gitleaks:
+      enabled: true
+chat:
+  auto_reply: true
+knowledge_base:
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - AGENTS.md
+      - specs/mission.md
+      - specs/tech-stack.md
+      - specs/roadmap.md
