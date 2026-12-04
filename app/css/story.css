@@ -390,6 +390,11 @@ main {
   stroke-width: 2;
 }
 
+.central:focus-visible circle {
+  stroke: var(--event);
+  stroke-width: 2;
+}
+
 .tag text {
   fill: var(--ink);
 }
