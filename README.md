@@ -6,8 +6,28 @@ model only narrates the detected events, and deterministic evals check its numbe
 against them.
 
 Status: M1–M4 build the three demo sessions in [`data/samples/`](data/samples/README.md), from the
-signal to a `researcher` and a `coach` story of each, with a grounding report per story. Milestones
-are in [`specs/roadmap.md`](specs/roadmap.md).
+signal to a `researcher` and a `coach` story of each, with a grounding report per story, and M5
+replays them in the Story View. Milestones are in [`specs/roadmap.md`](specs/roadmap.md).
+
+## Story View
+
+A static page in [`app/`](app/index.html): a 2D cortical map of four regions synchronized with a
+timeline and the story chapters, for the three sessions and both reader profiles. From the
+repository root:
+
+```
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+then open <http://localhost:8000/app/>. If the page stays on "Loading" and the console says a module
+was refused for its type, Windows is serving `.js` files with the wrong type; use this instead:
+
+```
+python -c "import http.server as s; s.SimpleHTTPRequestHandler.extensions_map['.js'] = 'text/javascript'; s.test(s.SimpleHTTPRequestHandler, port=8000, bind='127.0.0.1')"
+```
+
+Publishing the root of `main` with GitHub Pages serves the same layout, and the root `index.html`
+redirects to the page. The fonts in `app/fonts/` are distributed under the SIL Open Font License.
 
 ## Pipeline
 
@@ -30,6 +50,8 @@ Scalp EEG measures macro-rhythms: the demo does not read thoughts and makes no d
 and simplifications are in [`specs/mission.md`](specs/mission.md).
 
 ## Development
+
+Tests also need Node 20 or later on the `PATH`.
 
 ```
 python -m venv .venv

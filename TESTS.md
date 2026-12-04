@@ -105,6 +105,7 @@ All these tests use throwaway repositories.
 
 - `test_map_names_every_test` — no test missing, none stale, none defined twice
 - `test_map_check_reads_first_capture_group` — the patterns of the check can be changed
+- `test_map_check_reads_javascript_tests` — a `node:test` case is a test of the suite
 
 ### P7 — A PhysioNet `.edf` pair loads into the same filtered 120 s session every time, with 10–20 channel names normalized and each window flagged for artifacts by a fixed rule
 
@@ -233,6 +234,33 @@ The model is replaced by a stub or a fake SDK client, so no test needs the netwo
 - `test_failed_evaluation_keeps_the_previous_reports` — bad input, second profile or rename failing *(edge)*
 - `test_a_folder_left_behind_does_not_fail_a_published_run` — cleanup fails after publication: warning, exit 0 *(edge)*
 
+### P18 — Timeline, cortical map, chapters and evidence references stay synchronized in both directions, and switching reader profile keeps the current moment
+
+These tests and those of P19 are `node:test` cases in `tests/js/`.
+
+- `test_active_window_follows_the_time` — window boundaries, and every committed evidence time shows its window
+- `test_map_shows_dominant_band_and_size_of_its_z` — strongest band, intensity from the size of Z, sign
+- `test_unscored_region_is_never_shown_as_zero` — flagged window or null Z, while a Z of 0 keeps its color *(edge)*
+- `test_chapters_and_evidence_follow_the_time` — chapter boundaries, gaps, pill names of both profiles and events on the timeline *(edge)*
+- `test_event_badge_appears_only_at_notable_moments` — silent at rest, shift from the boundary, artifacts first *(edge)*
+- `test_selecting_a_reference_moves_timeline_and_map` — time, pause and outlined region, until the next seek or play
+- `test_profile_switch_keeps_the_moment` — profile keeps everything, session all but the selection
+- `test_playback_starts_before_the_task_and_yields_to_the_reader` — opening moment, speed, scrubbing, the end and reduced motion
+
+### P19 — The three demo sessions replay with both profiles and their grounding reports from static files alone, with no backend and no model call, and the page never claims more than those files say
+
+- `test_every_demo_session_replays_from_committed_files` — every window of six stories, reading only `data/samples/`
+- `test_a_session_that_fails_names_its_file_and_spares_the_others` — missing, foreign, truncated or inconsistent file *(edge)*
+- `test_sessions_without_events_or_of_low_quality_say_so` — no event, no assessable baseline, low quality *(edge)*
+- `test_coach_labels_say_the_state_in_words_without_numbers` — a word per band and direction, `Near rest` just below the threshold *(edge)*
+- `test_observable_signal_says_why_a_window_reads_as_it_does` — artifact, brief, longer and sustained windows; a quiet window with a region past the threshold or one score missing, a fading nobody can see, a return to baseline *(edge)*
+- `test_badge_claims_no_more_than_the_report` — references summed, nothing to verify, failure, missing, mismatched, contradictory or malformed report *(edge)*
+- `test_site_loads_nothing_from_other_hosts` — no address of another host in the site's files
+
+## Other checks
+
+- `test_javascript_suite_passes` — `pytest` runs the JavaScript tests and fails without Node
+
 ## Not covered
 
 - The Git guardrail reads command text and stops mistakes, not evasion: Git run by a script file or
@@ -278,6 +306,14 @@ The model is replaced by a stub or a fake SDK client, so no test needs the netwo
   story is generated.
 - A restore that fails, or a process killed while stories are replaced, can leave a mix of old and
   new files; the previous ones are then in a `previous-stories-*` folder, to be put back by hand.
+- The page wiring in `app/js/ui/`, the markup and the styles are checked by hand in a browser, so a
+  DOM or layout regression passes the suite; that model prose is inserted as text is part of it.
+- The coach words and the sentences about the current window are written in the interface and no
+  grounding report covers them: tests pin their rule, not that a reader draws no more from them.
+- The badge trusts the report of its session and profile and does not recompute the file hashes in
+  the browser; P17 keeps the committed reports in step with the committed stories.
+- The search for other hosts reads the text of the site's files, so an address assembled at run
+  time is not seen; the content security policy of the page is the second barrier.
 
 ## Mutation check
 
@@ -302,3 +338,23 @@ version 3 and the publication through copies on disk are later than this run.
 2026-12-04 · M4 code at `3181910` · `evals/grounding.py`, `evals/__main__.py`, report contracts in
 `schemas.py` · 31 mutations, 31 caught. A run before the PR review had left 6 survivors (facts of a
 chapter, unplanned chapter, refused expression opening a range), now covered.
+
+2026-12-04 · M5 redesigned logic, uncommitted at the time, committed in `8452118` · `app/js/logic/words.js`,
+`signal.js`, `inspector.js`, `view.js`, `session.js` · 26 mutations, 26 caught after adding cases
+for 5 first survivors (a Z of exactly 2, a metric already in an event, opposite signs and the start
+of a run, the note on σ). `state.js` is unchanged since an earlier run of the same day that caught
+all its mutations.
+
+2026-12-04 · M5 copy rules, uncommitted at the time, committed in `8452118` · `app/js/logic/signal.js`,
+`inspector.js`, `session.js` · 17 mutations, 17 caught after adding a case for 1 first survivor (a
+window of a transition before the boundary). Earlier mutations of unchanged lines still apply.
+
+2026-12-04 · M5 review fixes, on top of `7896ae2` and uncommitted at the time ·
+`app/js/logic/signal.js` and the copy rules above · 19 mutations, 19 caught after adding cases for
+2 first survivors (a transition window past the threshold on the opposite side, or below it).
+
+2026-12-04 · M5 pull request review, on top of `f6795a4` and uncommitted at the time ·
+`app/js/logic/session.js`, `signal.js` · 11 mutations on the new lines, 11 caught after adding a
+case for 1 first survivor (a swing back exactly to the threshold); the 17 earlier ones that still
+apply are caught too.
+
