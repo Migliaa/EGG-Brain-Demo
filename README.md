@@ -16,14 +16,14 @@ timeline and the story chapters, for the three sessions and both reader profiles
 repository root:
 
 ```
-python -m http.server 8000
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
 then open <http://localhost:8000/app/>. If the page stays on "Loading" and the console says a module
 was refused for its type, Windows is serving `.js` files with the wrong type; use this instead:
 
 ```
-python -c "import http.server as s; s.SimpleHTTPRequestHandler.extensions_map['.js'] = 'text/javascript'; s.test(s.SimpleHTTPRequestHandler, port=8000)"
+python -c "import http.server as s; s.SimpleHTTPRequestHandler.extensions_map['.js'] = 'text/javascript'; s.test(s.SimpleHTTPRequestHandler, port=8000, bind='127.0.0.1')"
 ```
 
 Publishing the root of `main` with GitHub Pages serves the same layout, and the root `index.html`
