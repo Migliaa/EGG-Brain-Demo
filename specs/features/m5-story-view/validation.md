@@ -18,7 +18,7 @@ JavaScript tests and fails when Node is missing.
 | | `test_a_session_that_fails_names_its_file_and_spares_the_others` | a missing, foreign or inconsistent file is named; the other sessions load |
 | | `test_sessions_without_events_or_of_low_quality_say_so` | `Subject05` has no event and states it; `Subject01` says its recording is noisy with its clean window counts, over 14 hatched steps |
 | | `test_coach_labels_say_the_state_in_words_without_numbers` | the word of each band and direction, `Near rest` below 2, no number or sign in coach labels of any window |
-| | `test_observable_signal_says_why_a_window_reads_as_it_does` | the sentences of artifact, quiet, brief, longer and sustained windows; fading and quiet regions are claimed only where the data show them |
+| | `test_observable_signal_says_why_a_window_reads_as_it_does` | the sentences of artifact, quiet, brief, longer and sustained windows; fading and quiet regions are claimed only where the data show them; a return to baseline is sustained only on its elevated side |
 | | `test_badge_claims_no_more_than_the_report` | a pass with the summed references and no zero row, nothing to verify, failure with violations; a missing or mismatched report is never a pass |
 | | `test_site_loads_nothing_from_other_hosts` | no script, style, font, image or fetch in `app/` points to another host |
 | | `python -m http.server 8000`, then `/app/`, in a browser; screenshots in the PR | at 1280×720 and 1440×900 neither the page, the stage nor the inspector scrolls, and no width overflows; the three sessions and two profiles replay; 60 s is reached within 2 s of opening; map transitions, tooltips on hover and keyboard focus, popover and pills work; reduced motion starts paused; no console error |

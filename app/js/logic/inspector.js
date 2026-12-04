@@ -7,7 +7,7 @@ const SPLICE_NOTE =
   "Two separate 1-minute recordings of the same person (rest, then mental math), placed back-to-back at 01:00.";
 const DISCLAIMER = "Demo on public PhysioNet EEG data · Not a medical tool.";
 const SIGMA_NOTE =
-  "σ: standard deviations from this subject’s rest baseline. A transition quotes the mean shift across 01:00, a peak or drop its most extreme window; the two are not comparable.";
+  "σ: standard deviations from this subject’s rest baseline. A transition quotes the mean shift across its boundary, a peak or drop its most extreme window; the two are not comparable.";
 
 export function emptyMessage(events) {
   if (events.events.length > 0) {

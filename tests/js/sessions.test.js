@@ -195,12 +195,32 @@ test("test_observable_signal_says_why_a_window_reads_as_it_does", async () => {
 
   const falling = syntheticSession();
   falling.events.events = [
-    { event_id: "evt-001", type: "engagement_drop", metric: "engagement", start_s: 10, end_s: 25, window_indices: [2, 3], peak_value: -2.5, primary_region: "frontal", confidence: "high" },
+    { event_id: "evt-001", type: "engagement_drop", metric: "engagement", start_s: 10, end_s: 25, window_indices: [2, 3], peak_value: -2.5, threshold_used: -2, primary_region: "frontal", confidence: "high" },
   ];
   falling.events.windows[2].engagement_z = -2.5;
   assert.equal(
     viewAt({ Subject08: falling }, 10).inspector.signal.text,
     "Sustained drop in engagement — activity stayed low across consecutive windows, strongest in the frontal area.",
+  );
+
+  const returning = syntheticSession();
+  returning.events.events = [
+    { event_id: "evt-001", type: "state_transition", metric: "workload", start_s: 40, end_s: 75, window_indices: [8, 9, 12, 13], peak_value: -3, threshold_used: 2, primary_region: "frontal", confidence: "high" },
+  ];
+  for (const index of [8, 9]) {
+    returning.events.windows[index].workload_z = 3;
+  }
+  const returnAt = (time) => viewAt({ Subject08: returning }, time).inspector.signal.text;
+  assert.equal(
+    returnAt(40),
+    "Sustained rise in mental effort — activity stayed elevated across consecutive windows, strongest in the frontal area.",
+  );
+  returning.events.windows[12].workload_z = 1;
+  returning.events.windows[13].workload_z = -3;
+  assert.equal(returnAt(60), "Steady activity, close to this person’s normal resting state.");
+  assert.equal(
+    returnAt(65),
+    "Brief fluctuation in this window, but it faded quickly and did not form a sustained shift.",
   );
 
   const rising = syntheticSession();

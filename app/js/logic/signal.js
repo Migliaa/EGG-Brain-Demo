@@ -34,12 +34,18 @@ function runLength(windows, index, metric, threshold) {
   return last - first + 1;
 }
 
+function isPastThreshold(event, window, threshold) {
+  const z = window[`${event.metric}_z`];
+  return z !== null && Math.abs(z) >= threshold && Math.sign(z) === Math.sign(event.threshold_used);
+}
+
 function sustainedEvents(events, index) {
-  const { start_s: startS } = events.windows[index];
+  const window = events.windows[index];
   return events.events.filter(
     (event) =>
       event.window_indices.includes(index) &&
-      (event.type !== "state_transition" || startS >= events.session.boundary_s),
+      (event.type !== "state_transition" ||
+        isPastThreshold(event, window, events.detection.z_threshold)),
   );
 }
 
@@ -57,7 +63,7 @@ function ignoredCrossings(events, index, sustained) {
 function coachSustained(sustained) {
   const lead = sustained.find((event) => event.type !== "state_transition") ?? sustained[0];
   const noun = lead.metric === "workload" ? metricName(lead.metric) : lead.metric;
-  const [change, level] = lead.peak_value > 0 ? ["rise", "elevated"] : ["drop", "low"];
+  const [change, level] = lead.threshold_used > 0 ? ["rise", "elevated"] : ["drop", "low"];
   return `Sustained ${change} in ${noun} — activity stayed ${level} across consecutive windows, strongest in the ${lead.primary_region} area.`;
 }
 

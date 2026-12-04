@@ -253,7 +253,7 @@ These tests and those of P19 are `node:test` cases in `tests/js/`.
 - `test_a_session_that_fails_names_its_file_and_spares_the_others` — missing, foreign or inconsistent file *(edge)*
 - `test_sessions_without_events_or_of_low_quality_say_so` — no event, no assessable baseline, low quality *(edge)*
 - `test_coach_labels_say_the_state_in_words_without_numbers` — a word per band and direction, `Near rest` just below the threshold *(edge)*
-- `test_observable_signal_says_why_a_window_reads_as_it_does` — artifact, brief, longer and sustained windows; a quiet window with a region past the threshold, a fading nobody can see *(edge)*
+- `test_observable_signal_says_why_a_window_reads_as_it_does` — artifact, brief, longer and sustained windows; a quiet window with a region past the threshold, a fading nobody can see, a return to baseline *(edge)*
 - `test_badge_claims_no_more_than_the_report` — references summed, nothing to verify, failure, missing, mismatched or contradictory report *(edge)*
 - `test_site_loads_nothing_from_other_hosts` — no address of another host in the site's files
 
@@ -339,13 +339,17 @@ version 3 and the publication through copies on disk are later than this run.
 `schemas.py` · 31 mutations, 31 caught. A run before the PR review had left 6 survivors (facts of a
 chapter, unplanned chapter, refused expression opening a range), now covered.
 
-2026-12-04 · M5 redesigned logic, uncommitted on top of `c2e4574` · `app/js/logic/words.js`,
+2026-12-04 · M5 redesigned logic, uncommitted at the time, committed in `8452118` · `app/js/logic/words.js`,
 `signal.js`, `inspector.js`, `view.js`, `session.js` · 26 mutations, 26 caught after adding cases
 for 5 first survivors (a Z of exactly 2, a metric already in an event, opposite signs and the start
 of a run, the note on σ). `state.js` is unchanged since an earlier run of the same day that caught
 all its mutations.
 
-2026-12-04 · M5 copy rules, uncommitted on top of `c2e4574` · `app/js/logic/signal.js`,
+2026-12-04 · M5 copy rules, uncommitted at the time, committed in `8452118` · `app/js/logic/signal.js`,
 `inspector.js`, `session.js` · 17 mutations, 17 caught after adding a case for 1 first survivor (a
 window of a transition before the boundary). Earlier mutations of unchanged lines still apply.
+
+2026-12-04 · M5 review fixes, on top of `7896ae2` and uncommitted at the time ·
+`app/js/logic/signal.js` and the copy rules above · 19 mutations, 19 caught after adding cases for
+2 first survivors (a transition window past the threshold on the opposite side, or below it).
 
