@@ -27,3 +27,13 @@ def test_map_check_reads_first_capture_group(tmp_path: Path) -> None:
     (tmp_path / "TESTS.md").write_text("- `test_a`\n", encoding="utf-8")
     result = check_map(tmp_path, "--pattern", r"^def (test_\w+)(\()")
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_map_check_reads_javascript_tests(tmp_path: Path) -> None:
+    (tmp_path / "tests" / "js").mkdir(parents=True)
+    source = 'test("test_painted", () => {});'
+    (tmp_path / "tests" / "js" / "view.test.js").write_text(source, encoding="utf-8")
+    (tmp_path / "TESTS.md").write_text("", encoding="utf-8")
+    result = check_map(tmp_path)
+    assert result.returncode == 1
+    assert "not in TESTS.md: test_painted" in result.stdout

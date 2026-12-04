@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cognitive Load Storyteller</title>
+    <link rel="icon" href="favicon.svg">
+    <link rel="stylesheet" href="css/story.css">
+    <script type="module" src="js/ui/main.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Cognitive Load Storyteller</h1>
+      <button id="badge" class="badge" type="button" popovertarget="grounding">Loading…</button>
+      <label class="switch">
+        <input type="checkbox" role="switch" disabled>
+        <span>Pipeline Inspector <small>coming later</small></span>
+      </label>
+      <div id="grounding" class="popover" popover></div>
+    </header>
+
+    <main>
+      <section class="stage" aria-label="Cortical map and timeline">
+        <div id="profiles" class="segmented profiles" role="group" aria-label="Reader profile"></div>
+
+        <p id="status" class="status" role="status">Loading the three sessions…</p>
+
+        <div id="map" class="map" hidden>
+          <svg class="brain" viewBox="0 10 640 436" role="group" aria-label="Brain seen from above, front at the top">
+            <defs>
+              <path id="hemisphere" d="M316 30 C304 18 282 19 270 29 C254 25 233 36 228 53 C211 58 198 77 202 94 C187 105 180 129 188 146 C175 162 173 190 182 206 C171 223 172 251 184 266 C175 283 180 312 195 324 C190 344 201 370 218 380 C220 400 238 420 258 420 C267 436 291 443 304 434 C311 436 316 430 316 421 Z"/>
+              <path id="sulci" d="M314 208 C296 218 284 196 266 206 C248 216 232 194 204 198 M300 62 C286 80 294 102 272 114 C258 122 262 142 242 150 M236 76 C246 90 232 100 246 114 M188 240 C208 232 222 254 244 246 C260 240 266 256 282 250 M308 272 C290 284 298 304 274 314 C262 320 262 336 248 340 M302 366 C286 362 280 384 260 378 M214 292 C226 300 222 316 236 320"/>
+              <clipPath id="cortex">
+                <use href="#hemisphere"/>
+                <use href="#hemisphere" transform="matrix(-1 0 0 1 640 0)"/>
+              </clipPath>
+              <filter id="soft" filterUnits="userSpaceOnUse" x="0" y="0" width="640" height="460">
+                <feGaussianBlur stdDeviation="16"/>
+              </filter>
+              <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#A8908E" stroke-width="2"/>
+              </pattern>
+            </defs>
+
+            <g class="tissue">
+              <use href="#hemisphere"/>
+              <use href="#hemisphere" transform="matrix(-1 0 0 1 640 0)"/>
+            </g>
+
+            <g clip-path="url(#cortex)">
+              <g class="heat" data-heat="frontal">
+                <g filter="url(#soft)">
+                  <circle cx="284" cy="52" r="40"/>
+                  <circle cx="356" cy="52" r="40"/>
+                  <circle cx="214" cy="114" r="40"/>
+                  <circle cx="268" cy="126" r="48"/>
+                  <circle cx="320" cy="132" r="48"/>
+                  <circle cx="372" cy="126" r="48"/>
+                  <circle cx="426" cy="114" r="40"/>
+                </g>
+              </g>
+              <g class="heat" data-heat="parietal">
+                <g filter="url(#soft)">
+                  <circle cx="268" cy="314" r="46"/>
+                  <circle cx="320" cy="308" r="46"/>
+                  <circle cx="372" cy="314" r="46"/>
+                </g>
+              </g>
+              <g class="heat" data-heat="temporal">
+                <g filter="url(#soft)">
+                  <circle cx="196" cy="224" r="42"/>
+                  <circle cx="208" cy="302" r="34"/>
+                  <circle cx="444" cy="224" r="42"/>
+                  <circle cx="432" cy="302" r="34"/>
+                </g>
+              </g>
+              <g class="heat" data-heat="occipital">
+                <g filter="url(#soft)">
+                  <circle cx="282" cy="402" r="44"/>
+                  <circle cx="358" cy="402" r="44"/>
+                </g>
+              </g>
+              <rect class="veil" x="160" y="0" width="320" height="460" fill="url(#hatch)"/>
+            </g>
+
+            <g class="contour">
+              <use href="#hemisphere"/>
+              <use href="#hemisphere" transform="matrix(-1 0 0 1 640 0)"/>
+              <use class="fold" href="#sulci"/>
+              <use class="fold" href="#sulci" transform="matrix(-1 0 0 1 640 0)"/>
+            </g>
+
+            <g class="central" data-tooltip="Central electrodes C3, Cz and C4: outside the four regions, not scored." aria-label="Central electrodes C3, Cz and C4: outside the four regions, not scored.">
+              <circle cx="254" cy="222" r="3.5"/>
+              <circle cx="320" cy="222" r="3.5"/>
+              <circle cx="386" cy="222" r="3.5"/>
+            </g>
+
+            <g class="region" data-region="frontal" tabindex="0" role="img">
+              <path class="leader" d="M152 92 H196 L266 125"/>
+              <g class="electrodes">
+                <circle cx="284" cy="52" r="4"/>
+                <circle cx="356" cy="52" r="4"/>
+                <circle cx="214" cy="114" r="4"/>
+                <circle cx="268" cy="126" r="4"/>
+                <circle cx="320" cy="132" r="4"/>
+                <circle cx="372" cy="126" r="4"/>
+                <circle cx="426" cy="114" r="4"/>
+              </g>
+              <g class="tag left" transform="translate(142 92)">
+                <rect class="mark" x="-140" y="-23" width="148" height="48" rx="12"/>
+                <text class="name" y="-5">Frontal</text>
+                <text class="reading" y="16"></text>
+              </g>
+            </g>
+
+            <g class="region" data-region="temporal" tabindex="0" role="img">
+              <path class="leader" d="M446 222 L472 206 H488"/>
+              <g class="electrodes">
+                <circle cx="196" cy="224" r="4"/>
+                <circle cx="208" cy="302" r="4"/>
+                <circle cx="444" cy="224" r="4"/>
+                <circle cx="432" cy="302" r="4"/>
+              </g>
+              <g class="tag right" transform="translate(498 206)">
+                <rect class="mark" x="-8" y="-23" width="148" height="48" rx="12"/>
+                <text class="name" y="-5">Temporal</text>
+                <text class="reading" y="16"></text>
+              </g>
+            </g>
+
+            <g class="region" data-region="parietal" tabindex="0" role="img">
+              <path class="leader" d="M265 317 L238 336 H152"/>
+              <g class="electrodes">
+                <circle cx="268" cy="314" r="4"/>
+                <circle cx="320" cy="308" r="4"/>
+                <circle cx="372" cy="314" r="4"/>
+              </g>
+              <g class="tag left" transform="translate(142 336)">
+                <rect class="mark" x="-140" y="-23" width="148" height="48" rx="12"/>
+                <text class="name" y="-5">Parietal</text>
+                <text class="reading" y="16"></text>
+              </g>
+            </g>
+
+            <g class="region" data-region="occipital" tabindex="0" role="img">
+              <path class="leader" d="M361 403 L436 396 H488"/>
+              <g class="electrodes">
+                <circle cx="282" cy="402" r="4"/>
+                <circle cx="358" cy="402" r="4"/>
+              </g>
+              <g class="tag right" transform="translate(498 396)">
+                <rect class="mark" x="-8" y="-23" width="148" height="48" rx="12"/>
+                <text class="name" y="-5">Occipital</text>
+                <text class="reading" y="16"></text>
+              </g>
+            </g>
+          </svg>
+
+          <p class="moment" aria-live="polite"><span id="moment"></span></p>
+          <ul class="legend">
+            <li><i class="dot theta"></i>theta 4–8 Hz</li>
+            <li><i class="dot alpha"></i>alpha 8–13 Hz</li>
+            <li><i class="dot beta"></i>beta 13–30 Hz</li>
+          </ul>
+          <p id="map-note" class="note"></p>
+        </div>
+
+        <div id="timeline" class="timeline" aria-label="Timeline" hidden>
+          <div class="controls">
+            <button id="play" class="primary" type="button">Play</button>
+            <button id="restart" type="button">Restart</button>
+            <p class="clock mono"><span id="clock"></span> / <span id="duration"></span></p>
+            <div id="speeds" class="segmented speeds" role="group" aria-label="Playback speed"></div>
+          </div>
+          <div class="track">
+            <div class="phases">
+              <span>Rest</span>
+              <span class="task">Mental arithmetic</span>
+              <span class="keys">
+                <span><i class="line"></i>sustained event</span>
+                <span id="hatch-key"><i class="hatched"></i>artifact</span>
+              </span>
+            </div>
+            <div class="scrubline">
+              <div class="rail">
+                <div id="hatches"></div>
+                <div id="boundary" class="boundary"></div>
+                <div id="progress" class="progress"></div>
+              </div>
+              <input id="scrub" type="range" min="0" step="0.1" aria-label="Session time in seconds">
+            </div>
+            <div id="events" class="events"></div>
+          </div>
+        </div>
+
+        <div id="sessions" class="segmented sessions" role="group" aria-label="Session"></div>
+      </section>
+
+      <section id="inspector" class="inspector" aria-label="Current moment" hidden>
+        <div class="moment-head">
+          <p id="window" class="window mono" aria-label="Current 10-second window"></p>
+          <div id="chapters" class="chapters" role="group" aria-label="Chapters"></div>
+        </div>
+
+        <section class="block">
+          <h2>1. Baseline &amp; context</h2>
+          <p id="phase" class="phase"></p>
+          <p id="quality" class="quality"></p>
+          <p id="splice" class="note"></p>
+        </section>
+
+        <section class="block">
+          <h2>2. Observable signal</h2>
+          <p id="signal"></p>
+          <dl id="facts" class="facts"></dl>
+        </section>
+
+        <section class="block interpretation">
+          <h2>3. Cognitive interpretation</h2>
+          <article id="story" class="story" tabindex="0">
+            <p id="story-label" class="note"></p>
+            <h3 id="story-title"></h3>
+            <p id="story-text" class="prose"></p>
+          </article>
+          <p id="gap" class="note"></p>
+        </section>
+
+        <section class="block">
+          <h2>4. Evidence &amp; limits</h2>
+          <p id="no-evidence"></p>
+          <ul id="pills" class="pills"></ul>
+          <p id="footnote" class="note"></p>
+          <p id="disclaimer" class="note"></p>
+        </section>
+      </section>
+    </main>
+
+    <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  </body>
+</html>
