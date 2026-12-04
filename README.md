@@ -18,9 +18,9 @@ flowchart LR
     MJ --> M2[M2 event detector]
     M2 --> EJ[events.json]
     EJ --> M3[M3 storyteller]
-    M3 --> SJ[story.json]
+    M3 --> SJ["story.researcher.json<br/>story.coach.json"]
     SJ --> M4[M4 evals]
-    M4 --> RJ[eval_report.json<br/>per profile]
+    M4 --> RJ["eval_report.researcher.json<br/>eval_report.coach.json"]
     MJ & EJ & SJ & RJ --> UI[M5–M6 static site]
 ```
 
