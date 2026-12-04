@@ -353,6 +353,56 @@ class Story(Contract):
         return self
 
 
+Verdict = Literal["pass", "fail"]
+ViolationKind = Literal[
+    "story_contract", "event_id", "timestamp", "value", "unsupported_expression"
+]
+ProseField = Literal["title", "narrative"]
+
+
+class EvalInputs(Contract):
+    events_sha256: Sha256
+    story_sha256: Sha256
+
+
+class CheckedCounts(Contract):
+    values: int = Field(ge=0)
+    timestamps: int = Field(ge=0)
+    event_ids: int = Field(ge=0)
+    evidence_refs: int = Field(ge=0)
+
+
+class Violation(Contract):
+    kind: ViolationKind
+    chapter_id: str | None = Field(pattern=r"^ch-[0-9]{2}$")
+    field: ProseField | None
+    detail: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def location_fits_kind(self) -> Self:
+        whole_story = self.kind == "story_contract"
+        if (self.chapter_id is None) != whole_story or (self.field is None) != whole_story:
+            raise ValueError("only a story_contract violation has no chapter_id and no field")
+        return self
+
+
+class EvalReport(Contract):
+    schema_version: Literal[1]
+    session_id: str = Field(min_length=1)
+    profile: Profile
+    quality_status: QualityStatus
+    verdict: Verdict
+    inputs: EvalInputs
+    checked: CheckedCounts
+    violations: list[Violation]
+
+    @model_validator(mode="after")
+    def verdict_matches_violations(self) -> Self:
+        if (self.verdict == "pass") != (not self.violations):
+            raise ValueError("the verdict is pass exactly when there is no violation")
+        return self
+
+
 class ChapterDraft(Contract):
     chapter_id: str
     title: str

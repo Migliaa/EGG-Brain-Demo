@@ -104,9 +104,10 @@ def test_committed_samples_match_the_schemas() -> None:
         metrics = Metrics.model_validate_json((folder / "metrics.json").read_bytes())
         preview = SignalPreview.model_validate_json((folder / "signal_preview.json").read_bytes())
 
+        reports = ["eval_report.coach.json", "eval_report.researcher.json"]
         stories = ["story.coach.json", "story.researcher.json"]
         names = sorted(path.name for path in folder.iterdir())
-        assert names == ["events.json", *ARTIFACTS, *stories]
+        assert names == [*reports, "events.json", *ARTIFACTS, *stories]
         assert metrics.session.subject_id == preview.subject_id == subject
         assert [segment.source_file for segment in metrics.session.segments] == [
             f"{subject}_1.edf",

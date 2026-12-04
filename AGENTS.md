@@ -25,7 +25,7 @@ Run inside the activated `.venv` (`python -m venv .venv`, then `pip install -e .
   - `signal_core/` ingestion, filtering, band power (M1)
   - `event_detector/` baseline, Z-scores, events (M2)
   - `storyteller/` story generation from `events.json` (M3)
-  - `evals/` grounding and faithfulness checks (M4)
+  - `evals/` deterministic grounding checks (M4)
 - `stubs/` type declarations for the library calls used from packages without types
 - `app/` static site (M5–M6)
 - `data/samples/` precomputed JSON read by the site, one folder per session

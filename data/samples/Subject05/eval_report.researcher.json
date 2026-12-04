@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "session_id": "Subject05",
+  "profile": "researcher",
+  "quality_status": "ok",
+  "verdict": "pass",
+  "inputs": {
+    "events_sha256": "d8fcb7cbfe004109ec2cdaa2fa87110133c0f2441c197ca310e207d25e9fad13",
+    "story_sha256": "5fa8e9c5b5d7ec28f16c681921cd5d980680a9b2548bb4f47346b7bd793fc4b9"
+  },
+  "checked": {
+    "values": 0,
+    "timestamps": 0,
+    "event_ids": 0,
+    "evidence_refs": 0
+  },
+  "violations": []
+}

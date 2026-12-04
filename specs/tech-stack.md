@@ -15,9 +15,10 @@ A dependency not listed here needs an update to this file in the PR that adds it
 | `MNE-Python` | reading `.edf` files and filtering | M1 |
 | `NumPy` | numerical computation | M1 |
 | `Pydantic v2` | data contracts and structured outputs in `src/schemas.py` | M1 |
-| `openai` | story generation and judging through a model deployed on Azure AI Foundry | M3 |
+| `openai` | story generation through a model deployed on Azure AI Foundry | M3 |
 | `python-dotenv` | reading the model connection settings from the ignored `.env` file | M3 |
-| `Langfuse` | tracing and the binary LLM judge | M4 |
+
+M4 adds no dependency: its grounding checks are pure Python and need no network.
 
 ## Frontend (M5–M6)
 
@@ -34,7 +35,7 @@ Each stage reads the files of the previous one and nothing else from it.
 | `signal_preview.json` | M1 | raw and filtered `Fz` and `Pz` traces downsampled to 50 Hz |
 | `events.json` | M2 | detected events; the only input allowed to M3 |
 | `story.<profile>.json` | M3 | one story per reader profile: notices and chapters with evidence references |
-| `eval_report.json` | M4 | grounding and faithfulness verdicts |
+| `eval_report.<profile>.json` | M4 | grounding verdict, checked counts and violations of one story |
 
 ### `events.json`
 
@@ -88,3 +89,4 @@ data/samples/
 | Live backend | the demo must be static, with no cold start |
 | Frontend frameworks and build steps | two static pages do not need them |
 | Numerical computation by the language model | numbers come only from the deterministic core |
+| LLM judge and Langfuse | not needed for a static demo of six precomputed stories: grounding is checked deterministically and offline, at the price of no automated check of meaning or register |

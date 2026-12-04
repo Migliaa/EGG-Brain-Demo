@@ -48,8 +48,8 @@ An interactive demo that turns an EEG session into a chaptered visual story abou
 ## Data boundaries
 
 - The only source data is the public PhysioNet dataset "EEG During Mental Arithmetic Tasks".
-- Raw EEG samples never reach a language model, a judge or a tracing service; those receive only
-  event data and generated narrative.
-- API keys for the model provider and Langfuse come from environment variables or from the ignored
-  `.env` file, and never reach the repository or the static site.
+- Raw EEG samples never reach a language model or any other external service; the model receives
+  only event data.
+- API keys for the model provider come from environment variables or from the ignored `.env` file,
+  and never reach the repository or the static site.
 - The published site reads only precomputed JSON from `data/samples/` and calls no backend.

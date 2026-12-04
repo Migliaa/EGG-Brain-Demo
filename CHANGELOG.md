@@ -15,6 +15,8 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com/).
 - Model connection settings read from an ignored `.env` file, which replaces the machine's variables, or from the environment without it.
 - Six precomputed demo stories, one per session and reader profile.
 - Precomputed `events.json` for the three demo sessions, byte-identical to what the detector produces from their committed `metrics.json`.
+- A command line that checks each story of a session against its `events.json` without network or model and writes an `eval_report.<profile>.json` with the verdict, the checked counts and every violation, refusing unsupported numbers, times and event ids, derived expressions and broken story rules, and keeping the previous reports when a run cannot complete.
+- Six precomputed grounding reports, one per demo story, byte-identical to what the command produces from the committed events and stories.
 
 ### Changed
 

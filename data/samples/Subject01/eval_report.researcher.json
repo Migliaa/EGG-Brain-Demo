@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "session_id": "Subject01",
+  "profile": "researcher",
+  "quality_status": "low_quality",
+  "verdict": "pass",
+  "inputs": {
+    "events_sha256": "a9d63549f4adcc212e840e55be8237c1aac9cff3d16cdac9d218a591b3d98b8b",
+    "story_sha256": "8fc73d543966bbb4b03fc4e96b9940453f1006dd8114f37a7c6fa4bf0542b1fb"
+  },
+  "checked": {
+    "values": 4,
+    "timestamps": 6,
+    "event_ids": 2,
+    "evidence_refs": 2
+  },
+  "violations": []
+}
