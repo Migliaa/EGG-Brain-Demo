@@ -1,7 +1,8 @@
+import warnings
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 from shutil import copy2, rmtree
-from tempfile import TemporaryDirectory, mkdtemp
+from tempfile import mkdtemp
 
 from schemas import Events, Profile, Story
 from storyteller.model import StoryModel
@@ -77,6 +78,13 @@ def _restore(replaced: Sequence[Path], backups: Path) -> list[str]:
     return unrestored
 
 
+def _discard(folder: Path) -> None:
+    try:
+        rmtree(folder)
+    except OSError as error:
+        warnings.warn(f"could not remove {folder}: {error}", stacklevel=2)
+
+
 def _replace_all(
     staging: Path, out_dir: Path, file_names: Sequence[str], backup_prefix: str
 ) -> None:
@@ -95,17 +103,20 @@ def _replace_all(
                 f"{error}; could not restore {', '.join(unrestored)}: "
                 f"the previous files are kept in {backups}"
             ) from error
-        rmtree(backups)
+        _discard(backups)
         raise
-    rmtree(backups)
+    _discard(backups)
 
 
 def publish(documents: Mapping[str, str], out_dir: Path, backup_prefix: str) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=out_dir) as folder:
+    staging = Path(mkdtemp(dir=out_dir))
+    try:
         for file_name, document in documents.items():
-            (Path(folder) / file_name).write_bytes(f"{document}\n".encode())
-        _replace_all(Path(folder), out_dir, list(documents), backup_prefix)
+            (staging / file_name).write_bytes(f"{document}\n".encode())
+        _replace_all(staging, out_dir, list(documents), backup_prefix)
+    finally:
+        _discard(staging)
 
 
 def write_stories(stories: Sequence[Story], out_dir: Path) -> None:

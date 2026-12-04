@@ -231,6 +231,7 @@ The model is replaced by a stub or a fake SDK client, so no test needs the netwo
 - `test_evals_load_no_model_or_settings_library` — neither the model SDK nor the `.env` reader
 - `test_exit_code_tells_a_failed_verdict_from_a_failed_run` — 0 all pass, 1 a `fail`, one profile on request
 - `test_failed_evaluation_keeps_the_previous_reports` — bad input, second profile or rename failing *(edge)*
+- `test_a_folder_left_behind_does_not_fail_a_published_run` — cleanup fails after publication: warning, exit 0 *(edge)*
 
 ## Not covered
 

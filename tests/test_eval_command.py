@@ -1,5 +1,6 @@
 import hashlib
 import os
+import shutil
 import subprocess
 import sys
 from collections.abc import Callable
@@ -11,6 +12,7 @@ from pydantic import ValidationError
 
 from evals.__main__ import main
 from schemas import EvalReport, Profile
+from storyteller import story as publication
 from synthetic_events import an_event, events_with, shift_and_peak
 from synthetic_stories import Document, a_story, rewritten
 
@@ -143,6 +145,31 @@ def test_exit_code_tells_a_failed_verdict_from_a_failed_run(
 
     assert main(["--session", str(tmp_path), "--profile", "researcher"]) == 0
     assert [path.name for path in tmp_path.glob("eval_report.*")] == ["eval_report.researcher.json"]
+
+
+@pytest.mark.parametrize("leftover", ["copies of the previous reports", "staging folder"])
+def test_a_folder_left_behind_does_not_fail_a_published_run(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, leftover: str
+) -> None:
+    write_session(tmp_path)
+    for name in REPORTS:
+        (tmp_path / name).write_bytes(b"previous report")
+    remove: Callable[..., None] = shutil.rmtree
+
+    def refuse_one(folder: str | Path, **options: object) -> None:
+        holds_copies = Path(folder).name.startswith("previous-reports-")
+        if holds_copies == (leftover == "copies of the previous reports"):
+            raise PermissionError(f"{leftover} in use")
+        remove(folder, **options)
+
+    monkeypatch.setattr(shutil, "rmtree", refuse_one)
+    monkeypatch.setattr(publication, "rmtree", refuse_one)
+
+    with pytest.warns(UserWarning, match=f"could not remove .*{leftover} in use"):
+        status = main(["--session", str(tmp_path)])
+
+    assert status == 0
+    assert (verdict(tmp_path, "researcher"), verdict(tmp_path, "coach")) == ("pass", "pass")
 
 
 def missing_events(session: Path) -> None:
