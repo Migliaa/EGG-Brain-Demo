@@ -3,7 +3,7 @@ import { capitalize, metricName, sigma } from "./words.js";
 
 const METRICS = ["workload", "engagement"];
 const COACH_ARTIFACT =
-  "Signal unreadable here — movement or eye blinks contaminated this 10-second window, so it is skipped.";
+  "Signal unreadable here — it swung past the accepted limit during this 10-second window, so it is skipped.";
 const RESEARCHER_ARTIFACT =
   "Artifact-flagged window excluded from scoring — regional Z-scores suppressed to avoid EOG/EMG noise.";
 const COACH_QUIET = "Steady activity, close to this person’s normal resting state.";
@@ -56,7 +56,8 @@ function ignoredCrossings(events, index, sustained) {
     return z !== null && Math.abs(z) >= threshold && !sustained.some((e) => e.metric === metric);
   }).map((metric) => {
     const next = events.windows[index + 1]?.[`${metric}_z`] ?? null;
-    return { metric, faded: next !== null, length: runLength(events.windows, index, metric, threshold) };
+    const faded = next !== null && Math.abs(next) < threshold;
+    return { metric, faded, length: runLength(events.windows, index, metric, threshold) };
   });
 }
 
@@ -89,6 +90,20 @@ function regionOutsideRest(session, index) {
   });
 }
 
+const unscoredMetric = (window) => METRICS.find((metric) => window[`${metric}_z`] === null);
+const otherMetric = (metric) => METRICS.find((candidate) => candidate !== metric);
+
+function coachQuiet(session, index) {
+  const uneven = regionOutsideRest(session, index);
+  const missing = unscoredMetric(session.events.windows[index]);
+  if (!missing) {
+    return uneven ? COACH_QUIET_UNEVEN : COACH_QUIET;
+  }
+  const scored = capitalize(metricName(otherMetric(missing)));
+  const areas = uneven ? ", although some areas differ from it" : "";
+  return `${scored} is close to this person’s normal resting state${areas}; ${metricName(missing)} has no score in this window.`;
+}
+
 function coachText(session, index, sustained, crossings) {
   if (sustained.length > 0) {
     return coachSustained(sustained);
@@ -96,7 +111,7 @@ function coachText(session, index, sustained, crossings) {
   if (crossings.length > 0) {
     return coachCrossings(crossings);
   }
-  return regionOutsideRest(session, index) ? COACH_QUIET_UNEVEN : COACH_QUIET;
+  return coachQuiet(session, index);
 }
 
 function eventValue(session, profile, event) {
@@ -137,6 +152,12 @@ function researcherQuiet(session, index) {
   const outside = Object.values(events.windows[index].regions)
     .flatMap((scores) => Object.values(scores))
     .some((z) => z !== null && Math.abs(z) >= threshold);
+  const missing = unscoredMetric(events.windows[index]);
+  if (missing) {
+    const scored = `${capitalize(otherMetric(missing))} within normal resting range (|Z| < ${limit(events)})`;
+    const regions = outside ? " Some regional band scores exceed it." : "";
+    return `${scored}; ${missing} has no score.${regions}`;
+  }
   return outside
     ? `Workload and engagement within normal resting range (|Z| < ${limit(events)}); some regional band scores exceed it.`
     : `Within normal resting range — no region exceeds the |Z| ≥ ${limit(events)} threshold.`;

@@ -250,11 +250,11 @@ These tests and those of P19 are `node:test` cases in `tests/js/`.
 ### P19 — The three demo sessions replay with both profiles and their grounding reports from static files alone, with no backend and no model call, and the page never claims more than those files say
 
 - `test_every_demo_session_replays_from_committed_files` — every window of six stories, reading only `data/samples/`
-- `test_a_session_that_fails_names_its_file_and_spares_the_others` — missing, foreign or inconsistent file *(edge)*
+- `test_a_session_that_fails_names_its_file_and_spares_the_others` — missing, foreign, truncated or inconsistent file *(edge)*
 - `test_sessions_without_events_or_of_low_quality_say_so` — no event, no assessable baseline, low quality *(edge)*
 - `test_coach_labels_say_the_state_in_words_without_numbers` — a word per band and direction, `Near rest` just below the threshold *(edge)*
-- `test_observable_signal_says_why_a_window_reads_as_it_does` — artifact, brief, longer and sustained windows; a quiet window with a region past the threshold, a fading nobody can see, a return to baseline *(edge)*
-- `test_badge_claims_no_more_than_the_report` — references summed, nothing to verify, failure, missing, mismatched or contradictory report *(edge)*
+- `test_observable_signal_says_why_a_window_reads_as_it_does` — artifact, brief, longer and sustained windows; a quiet window with a region past the threshold or one score missing, a fading nobody can see, a return to baseline *(edge)*
+- `test_badge_claims_no_more_than_the_report` — references summed, nothing to verify, failure, missing, mismatched, contradictory or malformed report *(edge)*
 - `test_site_loads_nothing_from_other_hosts` — no address of another host in the site's files
 
 ## Other checks
@@ -352,4 +352,9 @@ window of a transition before the boundary). Earlier mutations of unchanged line
 2026-12-04 · M5 review fixes, on top of `7896ae2` and uncommitted at the time ·
 `app/js/logic/signal.js` and the copy rules above · 19 mutations, 19 caught after adding cases for
 2 first survivors (a transition window past the threshold on the opposite side, or below it).
+
+2026-12-04 · M5 pull request review, on top of `f6795a4` and uncommitted at the time ·
+`app/js/logic/session.js`, `signal.js` · 11 mutations on the new lines, 11 caught after adding a
+case for 1 first survivor (a swing back exactly to the threshold); the 17 earlier ones that still
+apply are caught too.
 

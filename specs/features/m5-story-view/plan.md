@@ -43,7 +43,7 @@ chapter stacked.
 | Timeline | thin ticks every 5 s, a line over each event interval (stacked on overlap), a hatched step for each flagged window; play, restart, speed and clock above it, session pills below |
 | Inspector | window interval and one mark per chapter, then `Baseline & context`, `Observable signal`, `Cognitive interpretation`, `Evidence & limits`; long model prose scrolls inside its panel |
 | Context | phase from the playhead and the 60 s boundary; one short line on signal quality, with the clean window counts for `researcher` and for a low quality session (the data quality notice verbatim when the baseline is insufficient); one fixed sentence on the two joined recordings |
-| Observable signal | from the current window. Flagged: coach names movement or blinks; researcher gives the exclusion, the channels over the limit and the limit. A window cited by an event is a sustained change (for a transition, only where the metric is past the threshold on the elevated side, before or after its boundary). A crossing no event cites is brief, with its fading claimed only when the next window is scored, or, over several windows, not counted. A quiet window says so; when a region (coach) or any regional score (researcher) is past the threshold, the sentence says that too. Researcher also gets both session scores and the cited event values |
+| Observable signal | from the current window. Flagged: coach says the signal swung past the accepted limit, without naming a cause; researcher gives the exclusion, the channels over the limit and the limit. A window cited by an event is a sustained change (for a transition, only where the metric is past the threshold on the elevated side, before or after its boundary). A crossing no event cites is brief, with its fading claimed only when the next window is scored and back under the threshold, or, over several windows, not counted. A quiet window says so; when a region (coach) or any regional score (researcher) is past the threshold, the sentence says that too, and it names a session score the window does not have. Researcher also gets both session scores and the cited event values |
 | Interpretation | title and narrative of the active chapter as stored, headed `AI summary` and its interval; in a gap, the time of the next chapter |
 | Evidence pills | every event of the session. Coach: plain name and interval, the id as a small tag. Researcher: name, region and value in σ rounded to two decimals, the stored value in the tooltip, and a note that a mean shift and a peak are not comparable |
 | Selecting | a pill or event line moves to its `timestamp_s`, pauses, outlines the label and electrodes of its `primary_region` and dims the other glows; a chapter mark moves to its `start_s` and pauses; the outline lasts until another seek or play |
@@ -56,7 +56,7 @@ chapter stacked.
 | Model prose | inserted as text, never as markup |
 | Interface copy | short sentences written in the interface; the closing line of the evidence section and the sentence on the joined recordings replace the wording of the story notices |
 | Loading | all three sessions at startup; a session that fails shows an error naming the file in the stage, whose session pills keep working |
-| Serving | any static server at the repository root; the page reads `../data/samples/`. Locally `python -m http.server 8000`, then `/app/`. A root `index.html` redirects to `app/` for GitHub Pages published from `main` |
+| Serving | any static server at the repository root; the page reads `../data/samples/`. Locally `python -m http.server 8000 --bind 127.0.0.1`, then `/app/`. A root `index.html` redirects to `app/` for GitHub Pages published from `main` |
 | Layout | from 1280×720 the page does not scroll: stage about 60%, inspector about 40%; one column below 900 px |
 | Visual direction | light and quiet: page `#FAF5F4`, stage `#FFFFFF` with a hairline `#EAE0DE`, ink `#2B2324`, selected controls in blush `#F2E4E1`, no pure black; theta `#6B5CE7`, alpha `#2A9D8F`, beta `#D9822B`, events `#B4566C`; Newsreader for titles and prose, Inter for text, JetBrains Mono for numbers, times and ids |
 | Fonts | self-hosted `woff2` with their licence in `app/fonts/`, system fallbacks |
@@ -124,8 +124,6 @@ No Python application code, contract or committed artifact changes.
 - Page wiring is not covered by CI, so a DOM regression is seen only by hand.
 - The coach words and the sentences of the observable signal are written in the interface: no
   grounding report covers them, and tests pin their rule, not that a reader draws no more from them.
-- An artifact flag records an amplitude, while the coach sentence names movement or blinks as its
-  cause.
 - The popover names meaning and direction as unchecked in one short line, without the fuller list of
   the mission and `data/samples/README.md` (register, over-interpretation).
 - A report that checked nothing carries the same badge as one that checked many references; the

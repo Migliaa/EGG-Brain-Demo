@@ -60,6 +60,15 @@ test("test_a_session_that_fails_names_its_file_and_spares_the_others", async () 
   );
   assert.equal(swapped.file, "data/samples/Subject08/metrics.json");
 
+  const truncated = await loadSession("Subject08", async (path) => {
+    const document = await readJsonFromDisk(path);
+    if (path.endsWith("metrics.json")) {
+      document.windows.pop();
+    }
+    return document;
+  });
+  assert.equal(truncated.file, "data/samples/Subject08/metrics.json");
+
   const uncited = await loadSession("Subject08", async (path) => {
     const document = await readJsonFromDisk(path);
     if (path.endsWith("events.json")) {
@@ -134,7 +143,7 @@ test("test_observable_signal_says_why_a_window_reads_as_it_does", async () => {
 
   assert.equal(
     textAt(51, "Subject01"),
-    "Signal unreadable here — movement or eye blinks contaminated this 10-second window, so it is skipped.",
+    "Signal unreadable here — it swung past the accepted limit during this 10-second window, so it is skipped.",
   );
   assert.deepEqual(signalAt(51, "Subject01").facts, []);
   const excluded = signalAt(51, "Subject01", "researcher");
@@ -236,10 +245,36 @@ test("test_observable_signal_says_why_a_window_reads_as_it_does", async () => {
   }
   rising.events.windows[11].engagement_z = 2;
   rising.events.windows[12].engagement_z = -3;
-  assert.equal(signalOf(55), brief);
+  assert.equal(
+    signalOf(55),
+    "Brief fluctuation in this window; the neighbouring signal cannot confirm a sustained shift.",
+  );
   assert.equal(signalOf(60), brief);
+  rising.events.windows[12].engagement_z = -2;
+  assert.match(signalOf(55), /cannot confirm/);
   rising.events.windows[22].engagement_z = 3;
   assert.match(signalOf(110), /cannot confirm/);
+
+  const partial = syntheticSession();
+  partial.events.windows[4].workload_z = null;
+  const partialAt = (profile) => viewAt({ Subject08: partial }, 20, { profile }).inspector.signal.text;
+  assert.equal(
+    partialAt("coach"),
+    "Engagement is close to this person’s normal resting state; mental effort has no score in this window.",
+  );
+  assert.equal(
+    partialAt("researcher"),
+    "Engagement within normal resting range (|Z| < 2.0); workload has no score.",
+  );
+  partial.events.windows[4].regions.frontal.theta_z = 3;
+  assert.equal(
+    partialAt("coach"),
+    "Engagement is close to this person’s normal resting state, although some areas differ from it; mental effort has no score in this window.",
+  );
+  assert.equal(
+    partialAt("researcher"),
+    "Engagement within normal resting range (|Z| < 2.0); workload has no score. Some regional band scores exceed it.",
+  );
 
   rising.events.windows[8].workload_z = null;
   rising.events.windows[8].engagement_z = null;

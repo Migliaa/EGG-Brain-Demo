@@ -61,6 +61,8 @@ test("test_badge_claims_no_more_than_the_report", async () => {
     report({ verdict: "unknown" }),
     report({ checked: { values: 1 } }),
     report({ violations: undefined }),
+    report({ verdict: "fail", violations: [null] }),
+    report({ verdict: "fail", violations: ["stale source hash"] }),
   ];
   for (const candidate of unproven) {
     const badge = badgeFor(candidate);

@@ -64,10 +64,14 @@ export async function loadSession(id, readJson) {
     readJson(`${DATA_ROOT}${id}/eval_report.${profile}.json`).catch(() => null);
 
   try {
-    const [metrics, events] = await Promise.all([
-      read("metrics.json", ofThisSubject),
-      read("events.json", ofThisSubject),
-    ]);
+    const events = await read("events.json", ofThisSubject);
+    const metrics = await read("metrics.json", (document) => {
+      ofThisSubject(document);
+      requireThat(
+        document.windows.length === events.windows.length,
+        "the file does not hold the windows of events.json",
+      );
+    });
     const stories = await Promise.all(
       PROFILES.map((profile) => read(`story.${profile}.json`, ofThisStory(profile, events))),
     );
@@ -152,6 +156,7 @@ function isReadableReport(report, sessionId, profile) {
     report?.session_id === sessionId &&
     report.profile === profile &&
     Array.isArray(report.violations) &&
+    report.violations.every((violation) => typeof violation === "object" && violation !== null) &&
     Object.keys(COUNT_LABELS).every((key) => Number.isInteger(report.checked?.[key])) &&
     ((report.verdict === "pass" && report.violations.length === 0) ||
       (report.verdict === "fail" && report.violations.length > 0))
