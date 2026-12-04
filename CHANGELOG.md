@@ -17,7 +17,10 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com/).
 - Precomputed `events.json` for the three demo sessions, byte-identical to what the detector produces from their committed `metrics.json`.
 - A command line that checks each story of a session against its `events.json` without network or model and writes an `eval_report.<profile>.json` with the verdict, the checked counts and every violation, refusing unsupported numbers, times and event ids, derived expressions and broken story rules, and keeping the previous reports when a run cannot complete.
 - Six precomputed grounding reports, one per demo story, byte-identical to what the command produces from the committed events and stories.
+- A static Story View that replays the three demo sessions with both reader profiles: a 2D cortical map of four regions, a timeline with artifact windows and events, and, for the current moment, its context, its signal in plain words or in scores, the story chapter and the events as evidence, synchronized in both directions.
+- A fact-check badge that shows the verdict, the checked references and any violation of the report of the shown story, says what the check does not cover, and never shows a pass when that report is missing or names another session or profile.
 
 ### Changed
 
+- Running the tests now also needs Node 20 or later.
 - Setup now installs the project and its pinned dependencies with `pip install -e . pytest ruff mypy`.
