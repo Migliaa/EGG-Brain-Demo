@@ -12,6 +12,7 @@ check fails, fix the cause; never route around it.
 ## Commands
 
 Run inside the activated `.venv` (`python -m venv .venv`, then `pip install -e . pytest ruff mypy`).
+`pytest` also runs the JavaScript tests, which need Node 20+ on the `PATH`.
 
 - Lint: `ruff check .` and `ruff format --check .`
 - Types: `mypy`
@@ -27,10 +28,12 @@ Run inside the activated `.venv` (`python -m venv .venv`, then `pip install -e .
   - `storyteller/` story generation from `events.json` (M3)
   - `evals/` deterministic grounding checks (M4)
 - `stubs/` type declarations for the library calls used from packages without types
-- `app/` static site (M5–M6)
+- `app/` static site (M5–M6), no build step: `js/logic/` holds every decision about what is shown,
+  `js/ui/` only paints it and dispatches actions
 - `data/samples/` precomputed JSON read by the site, one folder per session
 - `data/raw/` downloaded recordings, ignored by Git
-- `tests/` pytest suite, including the tests of the hooks
+- `tests/` pytest suite, including the tests of the hooks; `tests/js/` holds `node:test` cases
+  named `test_*`
 - `TESTS.md` map from properties to tests, kept in step by `scripts/check_tests_map.py`, which the
   test suite runs
 - `specs/` constitution (`mission.md`, `tech-stack.md`, `roadmap.md`), `specs/features/<name>/` and

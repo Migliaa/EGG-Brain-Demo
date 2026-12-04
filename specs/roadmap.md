@@ -58,6 +58,7 @@ human's explicit approval.
   Z-score, with plain-language tooltips.
 - Timeline with play and pause, synchronized both ways with the map and the chapters; reader profile
   selector; instant replay of precomputed sessions.
+- A compact grounding badge with the verdict and counts of the report of the shown story.
 
 ## M6 — Signal Pipeline Inspector and Trust & Evals drawer
 
@@ -66,4 +67,5 @@ human's explicit approval.
   metric toggle.
 - A discreet `Trust & Evals` header button opening a drawer on the current session: `events.json`
   and the story side by side with evidence highlighted, a grounding badge with the verdict, counts
-  and violations from `eval_report.<profile>.json`, and three declared design tradeoffs.
+  and violations from `eval_report.<profile>.json`, and three declared design tradeoffs. M5 already
+  shows the compact badge; the full drawer is M6.

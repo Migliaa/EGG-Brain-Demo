@@ -22,8 +22,14 @@ M4 adds no dependency: its grounding checks are pure Python and need no network.
 
 ## Frontend (M5–M6)
 
-Static site in `app/`: HTML, CSS, vanilla JavaScript, inline SVG and `Plotly.js`, fed by the JSON in
-`data/samples/` and deployable on GitHub Pages.
+Static site in `app/`: HTML, CSS, vanilla ES modules and inline SVG with no build step, fed by the
+JSON in `data/samples/` and deployable on GitHub Pages. It has no runtime package in M5.
+
+| Technology | Use | From |
+|---|---|---|
+| `Node.js` 20+ | running the JavaScript tests with `node:test`; never needed to serve the site | M5 |
+| Newsreader, Inter, JetBrains Mono | self-hosted `woff2` fonts in `app/fonts/`, SIL Open Font License | M5 |
+| `Plotly.js` | signal charts | M6 |
 
 ## Data contracts
 
