@@ -142,41 +142,6 @@ button:hover {
   color: var(--muted);
 }
 
-.switch {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--muted);
-  font-size: 12.5px;
-}
-
-.switch small {
-  margin-left: 4px;
-  font-size: 11px;
-  opacity: 0.85;
-}
-
-.switch input {
-  appearance: none;
-  position: relative;
-  width: 28px;
-  height: 16px;
-  margin: 0;
-  border-radius: 8px;
-  background: var(--hairline);
-}
-
-.switch input::before {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--surface);
-}
-
 .popover {
   position: fixed;
   inset: 50px 20px auto auto;

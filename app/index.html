@@ -7,20 +7,18 @@
     <title>Cognitive Load Storyteller</title>
     <link rel="icon" href="favicon.svg">
     <link rel="stylesheet" href="css/story.css">
+    <link rel="stylesheet" href="css/inspector.css">
     <script type="module" src="js/ui/main.js"></script>
   </head>
   <body>
     <header class="topbar">
       <h1>Cognitive Load Storyteller</h1>
       <button id="badge" class="badge" type="button" popovertarget="grounding">Loading…</button>
-      <label class="switch">
-        <input type="checkbox" role="switch" disabled>
-        <span>Pipeline Inspector <small>coming later</small></span>
-      </label>
+      <div id="views" class="segmented views" role="group" aria-label="View"></div>
       <div id="grounding" class="popover" popover></div>
     </header>
 
-    <main>
+    <main id="story-view">
       <section class="stage" aria-label="Cortical map and timeline">
         <div id="profiles" class="segmented profiles" role="group" aria-label="Reader profile"></div>
 
@@ -236,6 +234,54 @@
         </section>
       </section>
     </main>
+
+    <section id="pipeline" class="pipeline" aria-label="Pipeline Inspector" hidden>
+      <div class="bar">
+        <div id="pipeline-sessions" class="segmented sessions" role="group" aria-label="Session"></div>
+        <div id="channels" class="segmented" role="group" aria-label="Channel"></div>
+        <div id="metrics" class="segmented" role="group" aria-label="Metric of the Z-score chart"></div>
+        <div class="zoom" role="group" aria-label="Zoom">
+          <span id="zoom-label" class="mono"></span>
+          <button id="pan-back" type="button" aria-label="Pan earlier">←</button>
+          <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+          <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+          <button id="pan-forward" type="button" aria-label="Pan later">→</button>
+          <button id="zoom-reset" type="button">Reset</button>
+        </div>
+      </div>
+
+      <p id="pipeline-status" class="status failure" role="status" hidden></p>
+
+      <div id="traces" class="traces" hidden>
+        <svg class="defs" aria-hidden="true">
+          <defs>
+            <pattern id="flag-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="6"/>
+            </pattern>
+          </defs>
+        </svg>
+
+        <div id="charts" class="charts">
+          <figure class="chart">
+            <figcaption><b id="raw-title"></b> <span id="raw-note" class="note"></span></figcaption>
+            <svg id="raw-chart" role="img" aria-labelledby="raw-title"></svg>
+          </figure>
+          <figure class="chart">
+            <figcaption><b id="filtered-title"></b> <span id="filtered-note" class="note"></span></figcaption>
+            <svg id="filtered-chart" role="img" aria-labelledby="filtered-title"></svg>
+          </figure>
+          <figure class="chart">
+            <figcaption><b id="z-title"></b> <span id="z-note" class="note"></span> <span id="z-events" class="note"></span></figcaption>
+            <svg id="z-chart" role="group" aria-labelledby="z-title"></svg>
+          </figure>
+          <svg id="time-axis" class="time-axis" aria-hidden="true"></svg>
+        </div>
+
+        <svg id="overview" class="overview" role="img" aria-label="Whole session: drag to move the visible range"></svg>
+
+        <p id="readout" class="readout mono"></p>
+      </div>
+    </section>
 
     <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
   </body>

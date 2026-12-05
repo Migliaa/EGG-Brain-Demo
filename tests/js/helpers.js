@@ -32,8 +32,22 @@ export function syntheticSession() {
   return {
     ok: true,
     id: "Subject08",
+    preview: {
+      ok: true,
+      sampling_rate_hz: 50,
+      channels: Object.fromEntries(
+        ["Fz", "Pz"].map((channel) => [
+          channel,
+          { raw: Array(6000).fill(0), filtered: Array(6000).fill(0) },
+        ]),
+      ),
+    },
     metrics: {
+      session: { sampling_rate_hz: 500 },
       processing: {
+        filter_design: "zero-phase FIR",
+        bandpass_hz: [1, 40],
+        notch_hz: 50,
         bands_hz: { theta: [4, 8], alpha: [8, 13], beta: [13, 30] },
         artifact_threshold_uv: 150,
       },
@@ -50,6 +64,8 @@ export function syntheticSession() {
       detection: { z_threshold: 2, min_consecutive_windows: 2 },
       quality: { status: "ok", clean_rest_windows: 11, rest_windows: 11, clean_task_windows: 11, task_windows: 11 },
       baseline_stats: {
+        workload: { status: "ok" },
+        engagement: { status: "ok" },
         regions: perRegion(() => ({ theta: { status: "ok" }, alpha: { status: "ok" }, beta: { status: "ok" } })),
       },
       windows: starts.map((start) => ({

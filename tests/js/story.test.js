@@ -123,6 +123,11 @@ test("test_playback_starts_before_the_task_and_yields_to_the_reader", () => {
     playing: true,
     speed: 4,
     selectedEventId: null,
+    view: "story",
+    channel: "Fz",
+    metric: "workload",
+    range: { startS: 0, endS: 120 },
+    hoverS: null,
   };
   assert.deepEqual(initialState(false), opening);
   assert.deepEqual(initialState(true), { ...opening, playing: false });

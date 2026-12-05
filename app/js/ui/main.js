@@ -4,6 +4,7 @@ import { viewModel } from "../logic/view.js";
 import { brain } from "./brain.js";
 import { byId, installTooltips, setText, toggleGroup } from "./dom.js";
 import { inspector } from "./inspector.js";
+import { pipeline } from "./pipeline.js";
 import { timeline } from "./timeline.js";
 import { topbar } from "./topbar.js";
 
@@ -43,15 +44,14 @@ async function start() {
   const paintSessions = toggleGroup(byId("sessions"), (sessionId) =>
     dispatch({ type: "session", sessionId }),
   );
+  const paintViews = toggleGroup(byId("views"), (view) => dispatch({ type: "view", view }));
   const paintTopbar = topbar();
   const paintBrain = brain();
   const paintTimeline = timeline(dispatch);
   const paintInspector = inspector(dispatch);
+  const paintPipeline = pipeline(dispatch);
 
-  function paint() {
-    const view = viewModel(sessions, state);
-    document.body.classList.toggle("researcher", state.profile === "researcher");
-    paintTopbar(view.badge);
+  function paintStory(view) {
     paintProfiles(view.profiles);
     paintSessions(view.sessions);
     paintStatus(view.failure);
@@ -59,6 +59,22 @@ async function start() {
       paintBrain(view.map, view.moment);
       paintTimeline(view);
       paintInspector(view.inspector);
+    }
+  }
+
+  function paint() {
+    const view = viewModel(sessions, state);
+    const inStory = view.view === "story";
+    document.body.classList.toggle("researcher", state.profile === "researcher");
+    byId("story-view").hidden = !inStory;
+    byId("pipeline").hidden = inStory;
+    byId("badge").hidden = !inStory;
+    paintViews(view.views);
+    paintTopbar(view.badge);
+    if (inStory) {
+      paintStory(view);
+    } else {
+      paintPipeline(view);
     }
     refreshTooltip();
   }
@@ -77,6 +93,7 @@ async function start() {
     window.requestAnimationFrame(frame);
   }
 
+  window.addEventListener("resize", paint);
   paint();
   window.requestAnimationFrame(frame);
 }
