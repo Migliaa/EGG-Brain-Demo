@@ -2,7 +2,7 @@
 
 An interactive, zero-backend demo that turns noisy EEG recordings into a clear, verifiable story of mental effort — built for non-experts in 60 seconds, with full signal transparency underneath.
 
-**[Live Demo →](<INSERISCI_URL_VERCEL>)**
+**[Live Demo →](https://cognitive-load-storyteller.vercel.app/app/)**
 
 ---
 
