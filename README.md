@@ -6,8 +6,8 @@ model only narrates the detected events, and deterministic evals check its numbe
 against them.
 
 Status: M1–M4 build the three demo sessions in [`data/samples/`](data/samples/README.md), from the
-signal to a `researcher` and a `coach` story of each, with a grounding report per story, and M5
-replays them in the Story View. Milestones are in [`specs/roadmap.md`](specs/roadmap.md).
+signal to a `researcher` and a `coach` story of each, with a grounding report per story, M5 replays
+them in the Story View and M6 shows their signal in the Pipeline Inspector. Milestones are in [`specs/roadmap.md`](specs/roadmap.md).
 
 ## Story View
 
@@ -28,6 +28,16 @@ python -c "import http.server as s; s.SimpleHTTPRequestHandler.extensions_map['.
 
 Publishing the root of `main` with GitHub Pages serves the same layout, and the root `index.html`
 redirects to the page. The fonts in `app/fonts/` are distributed under the SIL Open Font License.
+
+## Pipeline Inspector
+
+The second view of the same page, switched from the header: raw and filtered `Fz` or `Pz` and the
+workload or engagement Z-score of the session on one time axis, with the rest baseline band,
+thresholds, events and artifact windows. Drag on a chart to zoom, drag the strip below to move,
+click to set the moment shown by the Story View. The released recordings were already cleaned by
+their authors, so the two traces differ mostly by slow drift.
+
+![Pipeline Inspector on the default session](specs/features/m6-pipeline-inspector/screenshots/subject08-1440.png)
 
 ## Pipeline
 
