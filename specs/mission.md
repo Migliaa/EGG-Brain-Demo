@@ -17,7 +17,7 @@ An interactive demo that turns an EEG session into a chaptered visual story abou
 - Non-technical readers, recruiters and managers: understand within 60 seconds what is happening,
   through an animated 2D cortical map synchronized with narrative chapters (Story View).
 - Engineers and CTOs: verify the deterministic signal transformation (Signal Pipeline Inspector)
-  and the automated checks that the narrative is grounded (Trust & Evals drawer).
+  and the automated checks that the narrative is grounded (fact-check popover of the Story View).
 
 ## Principles
 
