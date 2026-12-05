@@ -1,5 +1,7 @@
 import { emptyMessage, eventViews, inspectorView } from "./inspector.js";
+import { pipelineView } from "./pipeline.js";
 import {
+  CHANNELS,
   PROFILES,
   REGION_IDS,
   SESSION_IDS,
@@ -9,7 +11,8 @@ import {
   regionReading,
 } from "./session.js";
 import { DURATION_S, SPEEDS } from "./state.js";
-import { clock, mapNote, momentWords, regionWords } from "./words.js";
+import { MIN_SPAN_S, withLanes } from "./trace.js";
+import { capitalize, clock, interval, mapNote, momentWords, regionWords } from "./words.js";
 
 const SESSION_PILLS = {
   Subject08: {
@@ -29,6 +32,8 @@ const SESSION_PILLS = {
   },
 };
 const PROFILE_LABELS = { coach: "Coach", researcher: "Researcher" };
+const VIEW_LABELS = { story: "Story View", pipeline: "Pipeline Inspector" };
+const METRICS = ["workload", "engagement"];
 
 function mapView(session, state, index) {
   const window = session.events.windows[index];
@@ -65,19 +70,6 @@ function momentView(session, index, events) {
   return shown ? { tone: "event", text: momentWords(shown.event) } : null;
 }
 
-function withLanes(events) {
-  const laneEnds = [];
-  const placed = [...events]
-    .sort((first, second) => first.startS - second.startS)
-    .map((event) => {
-      const free = laneEnds.findIndex((end) => end <= event.startS);
-      const lane = free === -1 ? laneEnds.length : free;
-      laneEnds[lane] = event.endS;
-      return { ...event, lane };
-    });
-  return { events: placed, laneCount: laneEnds.length };
-}
-
 function contentView(session, state) {
   if (!session.ok) {
     return {
@@ -110,8 +102,26 @@ function contentView(session, state) {
   };
 }
 
+const choices = (ids, chosen, label) =>
+  ids.map((id) => ({ id, label: label(id), selected: id === chosen }));
+
+function zoomView({ range }) {
+  const span = range.endS - range.startS;
+  return {
+    label: `${interval(range.startS, range.endS)} shown`,
+    canZoomIn: span > MIN_SPAN_S,
+    canZoomOut: span < DURATION_S,
+  };
+}
+
 export function viewModel(sessions, state) {
   return {
+    view: state.view,
+    views: choices(Object.keys(VIEW_LABELS), state.view, (id) => VIEW_LABELS[id]),
+    channels: choices(CHANNELS, state.channel, (id) => id),
+    metrics: choices(METRICS, state.metric, capitalize),
+    zoom: zoomView(state),
+    pipeline: state.view === "pipeline" ? pipelineView(sessions[state.sessionId], state) : null,
     timeS: state.timeS,
     durationS: DURATION_S,
     clock: clock(state.timeS),

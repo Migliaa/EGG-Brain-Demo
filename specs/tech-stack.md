@@ -29,7 +29,6 @@ JSON in `data/samples/` and deployable on GitHub Pages. It has no runtime packag
 |---|---|---|
 | `Node.js` 20+ | running the JavaScript tests with `node:test`; never needed to serve the site | M5 |
 | Newsreader, Inter, JetBrains Mono | self-hosted `woff2` fonts in `app/fonts/`, SIL Open Font License | M5 |
-| `Plotly.js` | signal charts | M6 |
 
 ## Data contracts
 

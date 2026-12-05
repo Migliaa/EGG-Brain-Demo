@@ -14,7 +14,7 @@ test("test_every_demo_session_replays_from_committed_files", async () => {
     read.push(new URL(path, APP_URL).href);
     return readJsonFromDisk(path);
   });
-  assert.equal(read.length, 18);
+  assert.equal(read.length, 21);
   assert.deepEqual(read.filter((url) => !url.startsWith(SAMPLES)), []);
 
   for (const sessionId of SESSION_IDS) {

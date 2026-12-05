@@ -20,6 +20,8 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com/).
 - A static Story View that replays the three demo sessions with both reader profiles: a 2D cortical map of four regions, a timeline with artifact windows and events, and, for the current moment, its context, its signal in plain words or in scores, the story chapter and the events as evidence, synchronized in both directions.
 - A fact-check badge that shows the verdict, the checked references and any violation of the report of the shown story, says what the check does not cover, and never shows a pass when that report is missing or names another session or profile.
 
+- A Pipeline Inspector view, switched from the header, with raw and filtered `Fz` or `Pz` and the workload or engagement Z-score on one time axis, baseline band, thresholds, events and artifact windows, zoom, pan, a readout at the pointed instant, and the session and current time shared with the Story View.
+
 ### Changed
 
 - Running the tests now also needs Node 20 or later.

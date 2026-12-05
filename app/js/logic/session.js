@@ -2,6 +2,7 @@ export const SESSION_IDS = ["Subject08", "Subject05", "Subject01"];
 export const PROFILES = ["coach", "researcher"];
 export const REGION_IDS = ["frontal", "parietal", "temporal", "occipital"];
 export const BANDS = ["theta", "alpha", "beta"];
+export const CHANNELS = ["Fz", "Pz"];
 export const REGION_CHANNELS = {
   frontal: ["Fp1", "Fp2", "F3", "F4", "F7", "F8", "Fz"],
   parietal: ["P3", "P4", "Pz"],
@@ -9,6 +10,7 @@ export const REGION_CHANNELS = {
   occipital: ["O1", "O2"],
 };
 export const DATA_ROOT = "../data/samples/";
+const PREVIEW_RATE_HZ = 50;
 
 const OPACITY_FLOOR = 0.25;
 const SATURATION_Z = 4;
@@ -33,6 +35,25 @@ function requireThat(condition, message) {
   if (!condition) {
     throw new Error(message);
   }
+}
+
+function checkPreview(preview, id, durationS) {
+  requireThat(preview.subject_id === id, "the file names another subject");
+  requireThat(
+    preview.sampling_rate_hz === PREVIEW_RATE_HZ &&
+      preview.duration_s === durationS &&
+      preview.unit === "uV",
+    "the file is not a 50 Hz preview of this session in µV",
+  );
+  const length = durationS * PREVIEW_RATE_HZ;
+  const isTrace = (trace) =>
+    Array.isArray(trace) && trace.length === length && trace.every(Number.isFinite);
+  requireThat(
+    CHANNELS.every((channel) =>
+      [preview.channels?.[channel]?.raw, preview.channels?.[channel]?.filtered].every(isTrace),
+    ),
+    `the file does not hold ${length} numbers for each trace of ${CHANNELS.join(" and ")}`,
+  );
 }
 
 export async function loadSession(id, readJson) {
@@ -63,6 +84,18 @@ export async function loadSession(id, readJson) {
   const report = (profile) =>
     readJson(`${DATA_ROOT}${id}/eval_report.${profile}.json`).catch(() => null);
 
+  async function readPreview(durationS) {
+    try {
+      const check = (document) => checkPreview(document, id, durationS);
+      return { ok: true, ...(await read("signal_preview.json", check)) };
+    } catch (error) {
+      if (!(error instanceof SessionFileError)) {
+        throw error;
+      }
+      return { ok: false, file: error.file, message: error.message };
+    }
+  }
+
   try {
     const events = await read("events.json", ofThisSubject);
     const metrics = await read("metrics.json", (document) => {
@@ -78,7 +111,15 @@ export async function loadSession(id, readJson) {
     const reports = await Promise.all(PROFILES.map(report));
     const byProfile = (documents) =>
       Object.fromEntries(PROFILES.map((profile, index) => [profile, documents[index]]));
-    return { ok: true, id, metrics, events, stories: byProfile(stories), reports: byProfile(reports) };
+    return {
+      ok: true,
+      id,
+      metrics,
+      events,
+      preview: await readPreview(events.session.duration_s),
+      stories: byProfile(stories),
+      reports: byProfile(reports),
+    };
   } catch (error) {
     if (!(error instanceof SessionFileError)) {
       throw error;

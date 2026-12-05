@@ -257,6 +257,26 @@ These tests and those of P19 are `node:test` cases in `tests/js/`.
 - `test_badge_claims_no_more_than_the_report` — references summed, nothing to verify, failure, missing, mismatched, contradictory or malformed report *(edge)*
 - `test_site_loads_nothing_from_other_hosts` — no address of another host in the site's files
 
+### P20 — The raw EEG, filtered EEG and Z-score charts stay on one time axis whatever the channel, metric and zoom, and show baseline, thresholds, events and artifact windows as the files hold them
+
+An unscored window is never drawn as zero or bridged by a line, no sample extreme disappears at any
+zoom, and hovering reads the three charts at the same instant.
+
+- `test_charts_share_one_time_range` — zoom, pan, reset and switches keep one range inside 0–120 s *(edge)*
+- `test_traces_keep_every_extreme_at_any_zoom` — a single spike survives, voltage range unchanged by zoom *(edge)*
+- `test_z_chart_shows_baseline_thresholds_and_events` — band, thresholds from the file, cited windows, a transition as a shift
+- `test_flagged_window_is_never_a_score` — no step or joining line, a Z of 0 drawn, an unscorable series says why *(edge)*
+- `test_hover_reads_the_three_charts_at_one_instant` — samples, window and score or reason at 0, 59.98, 60 and 120 s *(edge)*
+
+### P21 — Moving between Story View and Pipeline Inspector keeps the session and the current time, with all data read from static files
+
+A time or event chosen in one view is the one shown by the other, and an unreadable
+`signal_preview.json` is named in the Inspector without taking the Story View down.
+
+- `test_switching_view_keeps_session_and_time` — both ways, entering pauses, the range moves to hold the time
+- `test_every_demo_session_feeds_the_inspector` — three sessions, two channels, two metrics, only `data/samples/`
+- `test_unreadable_preview_spares_the_story` — missing, foreign, short or non-numeric preview *(edge)*
+
 ## Other checks
 
 - `test_javascript_suite_passes` — `pytest` runs the JavaScript tests and fails without Node
@@ -315,7 +335,15 @@ These tests and those of P19 are `node:test` cases in `tests/js/`.
 - The search for other hosts reads the text of the site's files, so an address assembled at run
   time is not seen; the content security policy of the page is the second barrier.
 
+- Pointer and key handling and the SVG painting of the Inspector (`app/js/ui/charts.js`,
+  `pipeline.js`) are checked by hand in a browser, as are its layout and styles.
+
 ## Mutation check
+
+2026-12-05 · M6 logic, uncommitted on top of `6b200e2` · `app/js/logic/trace.js`, `pipeline.js` and
+the new lines of `state.js` and `session.js` · 33 mutations, 32 caught after adding a case for 1 first
+survivor (a flag held only by `metrics.json`). The survivor drops the null filter of the Z axis, which
+changes nothing because the axis always holds 0.
 
 2026-12-03 · M1 code with the fixes from the PR review, uncommitted on top of `d8947fa` ·
 `artifacts.py`, `metrics.py`, `session.py`, `ingest.py`, `export.py`, `schemas.py` · 22 mutations,

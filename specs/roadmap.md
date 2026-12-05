@@ -11,7 +11,7 @@ human's explicit approval.
 | M3 | Grounded storyteller | `src/storyteller/` |
 | M4 | Deterministic grounding evals | `src/evals/` |
 | M5 | Interactive Story View (page 1) | `app/` |
-| M6 | Signal Pipeline Inspector and Trust & Evals drawer (page 2) | `app/` |
+| M6 | Signal Pipeline Inspector (page 2) | `app/` |
 
 ## M1 — Ingestion and signal core
 
@@ -60,12 +60,12 @@ human's explicit approval.
   selector; instant replay of precomputed sessions.
 - A compact grounding badge with the verdict and counts of the report of the shown story.
 
-## M6 — Signal Pipeline Inspector and Trust & Evals drawer
+## M6 — Signal Pipeline Inspector
 
-- Three stacked Plotly charts with a shared time axis: raw EEG, filtered EEG, workload and
-  engagement Z-score with baseline band, thresholds and events; channel selector (`Fz`, `Pz`) and
-  metric toggle.
-- A discreet `Trust & Evals` header button opening a drawer on the current session: `events.json`
-  and the story side by side with evidence highlighted, a grounding badge with the verdict, counts
-  and violations from `eval_report.<profile>.json`, and three declared design tradeoffs. M5 already
-  shows the compact badge; the full drawer is M6.
+- Three stacked SVG charts with a shared time axis, drawn without a chart library: raw EEG, filtered
+  EEG, and the workload or engagement Z-score with baseline band, thresholds, events and artifact
+  windows; channel selector (`Fz`, `Pz`) and metric toggle.
+- No Trust & Evals drawer: with M4 cut to deterministic checks, the `Automated Fact-Check` popover of
+  M5 covers that scope with the verdict, counts and violations of `eval_report.<profile>.json`. The
+  side-by-side view of `events.json` and the story and the panel of design tradeoffs are dropped.
+  M6 is the last milestone.
